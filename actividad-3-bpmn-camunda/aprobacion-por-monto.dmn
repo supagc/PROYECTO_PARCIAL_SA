@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='utf-8'?>
+<dmn:definitions xmlns:dddc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:dmn="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_AprobacionSRM" name="Decisiones del SRM" namespace="https://srm.example.edu.gt/dmn" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
+  <dmn:decision id="aprobacion_por_monto_srm" name="Aprobación por monto del SRM">
+    <dmn:description>Matriz de simulación académica. Montos ya normalizados a GTQ. Aplicable a PUBLICACION, ADJUDICACION y ORDEN_COMPRA; una operación sin nivel aplicable requiere revisión.</dmn:description>
+    <dmn:decisionTable id="DecisionTable_Aprobacion" hitPolicy="UNIQUE">
+      <dmn:input id="Input_Tipo" label="Tipo de decisión">
+        <dmn:inputExpression id="Expression_Tipo" typeRef="string">
+          <dmn:text>tipoDecision</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="Input_Monto" label="Monto en GTQ">
+        <dmn:inputExpression id="Expression_Monto" typeRef="number">
+          <dmn:text>montoGTQ</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:output id="Output_Nivel" name="nivelAprobacion" label="Nivel de aprobación" typeRef="string" />
+      <dmn:rule id="Rule_1">
+        <dmn:description>Umbral ilustrativo</dmn:description>
+        <dmn:inputEntry id="Test_1_1">
+          <dmn:text>"PUBLICACION","ADJUDICACION","ORDEN_COMPRA"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="Test_1_2">
+          <dmn:text>[0..5000]</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="Result_1">
+          <dmn:text>"NIVEL_1"</dmn:text>
+        </dmn:outputEntry>
+      </dmn:rule>
+      <dmn:rule id="Rule_2">
+        <dmn:description>Umbral ilustrativo</dmn:description>
+        <dmn:inputEntry id="Test_2_1">
+          <dmn:text>"PUBLICACION","ADJUDICACION","ORDEN_COMPRA"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="Test_2_2">
+          <dmn:text>(5000..25000]</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="Result_2">
+          <dmn:text>"NIVEL_2"</dmn:text>
+        </dmn:outputEntry>
+      </dmn:rule>
+      <dmn:rule id="Rule_3">
+        <dmn:description>Umbral ilustrativo</dmn:description>
+        <dmn:inputEntry id="Test_3_1">
+          <dmn:text>"PUBLICACION","ADJUDICACION","ORDEN_COMPRA"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="Test_3_2">
+          <dmn:text>&gt; 25000</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="Result_3">
+          <dmn:text>"NIVEL_3"</dmn:text>
+        </dmn:outputEntry>
+      </dmn:rule>
+      <dmn:rule id="Rule_4">
+        <dmn:description>Monto negativo o ausente</dmn:description>
+        <dmn:inputEntry id="Test_4_1">
+          <dmn:text>"PUBLICACION","ADJUDICACION","ORDEN_COMPRA"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="Test_4_2">
+          <dmn:text>&lt; 0, null</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="Result_4">
+          <dmn:text>"REVISION_REQUERIDA"</dmn:text>
+        </dmn:outputEntry>
+      </dmn:rule>
+      <dmn:rule id="Rule_5">
+        <dmn:description>Tipo no contemplado</dmn:description>
+        <dmn:inputEntry id="Test_5_1">
+          <dmn:text>not("PUBLICACION","ADJUDICACION","ORDEN_COMPRA")</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="Test_5_2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="Result_5">
+          <dmn:text>"REVISION_REQUERIDA"</dmn:text>
+        </dmn:outputEntry>
+      </dmn:rule>
+    </dmn:decisionTable>
+  </dmn:decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="DMNDiagram_Aprobacion">
+      <dmndi:DMNShape id="DMNShape_Aprobacion" dmnElementRef="aprobacion_por_monto_srm">
+        <dddc:Bounds x="170" y="100" width="210" height="90" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</dmn:definitions>
