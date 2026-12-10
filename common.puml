@@ -1,0 +1,152 @@
+' =============================================================================
+' common.puml — Estilos compartidos del proyecto SRM (La Organización, S.A.)
+' Uso desde cualquier subcarpeta: !include ../common.puml
+' =============================================================================
+
+' Motor de layout interno (descomentar si no se tiene Graphviz instalado):
+' !pragma layout smetana
+
+' --- Paleta de colores corporativa ---
+!$COLOR_SRM_BG       = "#E8F1FA"
+!$COLOR_SRM_BORDER   = "#1B4F72"
+!$COLOR_SRM_DARK     = "#154360"
+!$COLOR_EXT_BG       = "#F4F6F7"
+!$COLOR_EXT_BORDER   = "#7F8C8D"
+!$COLOR_DATA_BG      = "#FEF9E7"
+!$COLOR_DATA_BORDER  = "#B7950B"
+!$COLOR_INFRA_BG     = "#EAFAF1"
+!$COLOR_INFRA_BORDER = "#1E8449"
+!$COLOR_ACCENT_BG    = "#FDEDEC"
+!$COLOR_ACCENT_BORDER= "#922B21"
+!$COLOR_TEXT         = "#1C2833"
+
+' --- Configuración general ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam defaultFontColor $COLOR_TEXT
+skinparam dpi 180
+
+' --- Títulos y notas ---
+skinparam title {
+  FontSize 16
+  FontStyle bold
+  FontColor $COLOR_SRM_DARK
+}
+
+skinparam note {
+  BackgroundColor #FFFDE7
+  BorderColor #D4AC0D
+  FontColor $COLOR_TEXT
+}
+
+' --- Componentes y paquetes ---
+skinparam component {
+  BackgroundColor $COLOR_SRM_BG
+  BorderColor $COLOR_SRM_BORDER
+  FontColor $COLOR_TEXT
+  ArrowColor $COLOR_SRM_BORDER
+}
+
+skinparam package {
+  BackgroundColor #FFFFFF
+  BorderColor $COLOR_SRM_BORDER
+  FontStyle bold
+  FontColor $COLOR_SRM_DARK
+}
+
+skinparam rectangle {
+  BackgroundColor $COLOR_SRM_BG
+  BorderColor $COLOR_SRM_BORDER
+  FontColor $COLOR_TEXT
+}
+
+' --- Clases ---
+skinparam class {
+  BackgroundColor $COLOR_SRM_BG
+  BorderColor $COLOR_SRM_BORDER
+  HeaderBackgroundColor #D4E6F1
+  FontColor $COLOR_TEXT
+  ArrowColor $COLOR_SRM_BORDER
+}
+
+' --- Casos de uso y actores ---
+skinparam actor {
+  BackgroundColor $COLOR_SRM_BG
+  BorderColor $COLOR_SRM_BORDER
+  FontColor $COLOR_TEXT
+}
+
+skinparam usecase {
+  BackgroundColor $COLOR_SRM_BG
+  BorderColor $COLOR_SRM_BORDER
+  FontColor $COLOR_TEXT
+}
+
+' --- Secuencia ---
+skinparam sequence {
+  ArrowColor $COLOR_SRM_BORDER
+  LifeLineBorderColor $COLOR_SRM_BORDER
+  LifeLineBackgroundColor #F8FBFD
+  ParticipantBorderColor $COLOR_SRM_BORDER
+  ParticipantBackgroundColor $COLOR_SRM_BG
+  ParticipantFontColor $COLOR_TEXT
+  ActorBorderColor $COLOR_SRM_BORDER
+  ActorBackgroundColor $COLOR_SRM_BG
+  BoxBorderColor $COLOR_EXT_BORDER
+  BoxBackgroundColor #F8F9F9
+}
+
+' --- Despliegue / Física ---
+skinparam node {
+  BackgroundColor $COLOR_INFRA_BG
+  BorderColor $COLOR_INFRA_BORDER
+  FontColor $COLOR_TEXT
+}
+
+skinparam database {
+  BackgroundColor $COLOR_DATA_BG
+  BorderColor $COLOR_DATA_BORDER
+  FontColor $COLOR_TEXT
+}
+
+skinparam cloud {
+  BackgroundColor $COLOR_EXT_BG
+  BorderColor $COLOR_EXT_BORDER
+  FontColor $COLOR_TEXT
+}
+
+' --- Estereotipos útiles para consistencia visual ---
+skinparam component<<SRM>> {
+  BackgroundColor $COLOR_SRM_BG
+  BorderColor $COLOR_SRM_BORDER
+}
+
+skinparam component<<Externo>> {
+  BackgroundColor $COLOR_EXT_BG
+  BorderColor $COLOR_EXT_BORDER
+}
+
+skinparam component<<Infra>> {
+  BackgroundColor $COLOR_INFRA_BG
+  BorderColor $COLOR_INFRA_BORDER
+}
+
+skinparam rectangle<<SRM>> {
+  BackgroundColor $COLOR_SRM_BG
+  BorderColor $COLOR_SRM_BORDER
+  BorderThickness 2
+}
+
+skinparam rectangle<<Externo>> {
+  BackgroundColor $COLOR_EXT_BG
+  BorderColor $COLOR_EXT_BORDER
+}
+
+skinparam rectangle<<Margen>> {
+  BackgroundColor $COLOR_INFRA_BG
+  BorderColor $COLOR_INFRA_BORDER
+  BorderThickness 2
+}
