@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_Plantilla" targetNamespace="https://srm.example.edu.gt/bpmn" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
+  <bpmn:process id="Process_Plantilla" name="Plantilla de piscinas y carriles del SRM" isExecutable="false">
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="Lane_1" name="Comprador">
+        <bpmn:flowNodeRef>Inicio</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Usuario</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_2" name="Sistema">
+        <bpmn:flowNodeRef>Servicio</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Fin</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_3" name="Aprobador" />
+      <bpmn:lane id="Lane_4" name="Bodega" />
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Inicio" name="Inicio">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Usuario" name="Tarea de usuario">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Servicio" name="Tarea de servicio">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Fin" name="Resultado">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Inicio" targetRef="Usuario" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Usuario" targetRef="Servicio" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Servicio" targetRef="Fin" />
+  </bpmn:process>
+  <bpmn:collaboration id="Collaboration">
+    <bpmn:participant id="Pool_SRM" name="Organización / SRM" processRef="Process_Plantilla" />
+    <bpmn:participant id="Pool_Proveedor" name="Proveedor" />
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="Diagram" name="Plantilla de piscinas y carriles del SRM">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collaboration">
+      <bpmndi:BPMNShape id="Pool_Proveedor_di" bpmnElement="Pool_Proveedor" isHorizontal="true">
+        <dc:Bounds x="45" y="32" width="860" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pool_SRM_di" bpmnElement="Pool_SRM" isHorizontal="true">
+        <dc:Bounds x="45" y="145" width="860" height="540" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true">
+        <dc:Bounds x="75" y="145" width="830" height="135" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true">
+        <dc:Bounds x="75" y="280" width="830" height="135" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_3_di" bpmnElement="Lane_3" isHorizontal="true">
+        <dc:Bounds x="75" y="415" width="830" height="135" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_4_di" bpmnElement="Lane_4" isHorizontal="true">
+        <dc:Bounds x="75" y="550" width="830" height="135" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Inicio_di" bpmnElement="Inicio">
+        <dc:Bounds x="132.0" y="197.0" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="82" y="238.0" width="136" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Usuario_di" bpmnElement="Usuario">
+        <dc:Bounds x="261.0" y="181.0" width="148" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Servicio_di" bpmnElement="Servicio">
+        <dc:Bounds x="476.0" y="316.0" width="148" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Fin_di" bpmnElement="Fin">
+        <dc:Bounds x="742.0" y="332.0" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="692" y="373.0" width="136" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="168.0" y="215.0" />
+        <di:waypoint x="261.0" y="215.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="409.0" y="215.0" />
+        <di:waypoint x="442.5" y="215.0" />
+        <di:waypoint x="442.5" y="350.0" />
+        <di:waypoint x="476.0" y="350.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="624.0" y="350.0" />
+        <di:waypoint x="742.0" y="350.0" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

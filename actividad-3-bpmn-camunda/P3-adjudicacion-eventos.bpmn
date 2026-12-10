@@ -1,0 +1,803 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" id="Definitions_Adjudicacion" targetNamespace="https://srm.example.edu.gt/bpmn" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
+  <bpmn:message id="Message_6" name="Notificación de resultados"/>
+  <bpmn:message id="Message_5" name="Acuse de versión"/>
+  <bpmn:message id="Message_4" name="Solicitud de ajuste del evento"/>
+  <bpmn:message id="Message_3" name="Pregunta de proveedor"/>
+  <bpmn:message id="Message_2" name="Acción sobre oferta"/>
+  <bpmn:message id="Message_1" name="EventoAbierto"/>
+  <bpmn:process id="Process_Adjudicacion" name="Adjudicación de eventos" isExecutable="false">
+    <bpmn:documentation>Modelo descriptivo BPMN 2.0. La demostración de ejecución de la Actividad 3 se entrega con el proceso ejecutable y su evidencia por separado.</bpmn:documentation>
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="Lane_1" name="Sistema">
+        <bpmn:flowNodeRef>Inicio</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Ventana</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Cierre</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Reinicio</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>FinInterrumpido</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Cerrar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Oficiales</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>HayOfertas</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Comparar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>DMN</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Acta</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Notificar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Fin</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_2" name="Comprador">
+        <bpmn:flowNodeRef>Evaluacion</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Resultado</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Desierto</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_3" name="Aprobador">
+        <bpmn:flowNodeRef>Autorizar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Autorizado</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Devuelta</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Inicio" name="Evento abierto">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Def_Inicio" messageRef="Message_1"/>
+    </bpmn:startEvent>
+    <bpmn:subProcess id="Ventana" name="Gestionar ventana del evento">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+      <bpmn:startEvent id="InicioVentana">
+        <bpmn:outgoing>Flow_5</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:eventBasedGateway id="Esperar" name="Esperar acción">
+        <bpmn:incoming>Flow_5</bpmn:incoming>
+        <bpmn:incoming>Flow_14</bpmn:incoming>
+        <bpmn:incoming>Flow_15</bpmn:incoming>
+        <bpmn:incoming>Flow_18</bpmn:incoming>
+        <bpmn:incoming>Flow_22</bpmn:incoming>
+        <bpmn:outgoing>Flow_6</bpmn:outgoing>
+        <bpmn:outgoing>Flow_7</bpmn:outgoing>
+        <bpmn:outgoing>Flow_8</bpmn:outgoing>
+      </bpmn:eventBasedGateway>
+      <bpmn:intermediateCatchEvent id="Oferta" name="Versión, cambio o retiro">
+        <bpmn:incoming>Flow_6</bpmn:incoming>
+        <bpmn:outgoing>Flow_9</bpmn:outgoing>
+        <bpmn:messageEventDefinition id="Def_Oferta" messageRef="Message_2"/>
+      </bpmn:intermediateCatchEvent>
+      <bpmn:serviceTask id="ValidarHora" name="Validar estado y hora en servidor">
+        <bpmn:documentation>Aceptar carga, cambio o retiro solo mientras el evento esté abierto y la hora del servidor sea estrictamente menor al cierre vigente. Aplicar el control en la misma operación de escritura.</bpmn:documentation>
+        <bpmn:incoming>Flow_9</bpmn:incoming>
+        <bpmn:outgoing>Flow_10</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:exclusiveGateway id="Acepta" name="¿Acción admitida?">
+        <bpmn:incoming>Flow_10</bpmn:incoming>
+        <bpmn:outgoing>Flow_11</bpmn:outgoing>
+        <bpmn:outgoing>Flow_12</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:serviceTask id="Registrar" name="Versionar o registrar retiro">
+        <bpmn:documentation>Guardar usuario, hora del servidor, archivos y precios. Conservar todas las versiones y el estado vigente. Las cotizaciones permanecen confidenciales antes del cierre. El registro se aplica en una transacción de servidor. Las solicitudes concurrentes se ordenan con el reloj de servidor y los acuses se emiten después de persistir la versión.</bpmn:documentation>
+        <bpmn:incoming>Flow_11</bpmn:incoming>
+        <bpmn:outgoing>Flow_13</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:sendTask id="Acuse" name="Emitir acuse de versión">
+        <bpmn:documentation>Para la carga aceptada emite número de versión, sello de tiempo y huella de archivos. Para retiro registra la operación en la bitácora y confirma resultado.</bpmn:documentation>
+        <bpmn:incoming>Flow_13</bpmn:incoming>
+        <bpmn:outgoing>Flow_14</bpmn:outgoing>
+      </bpmn:sendTask>
+      <bpmn:sendTask id="Rechazar" name="Registrar y avisar rechazo">
+        <bpmn:documentation>Cerrado, fuera de plazo o sin elegibilidad: rechazar sin modificar la oferta.</bpmn:documentation>
+        <bpmn:incoming>Flow_12</bpmn:incoming>
+        <bpmn:outgoing>Flow_15</bpmn:outgoing>
+      </bpmn:sendTask>
+      <bpmn:intermediateCatchEvent id="Consulta" name="Pregunta recibida">
+        <bpmn:incoming>Flow_7</bpmn:incoming>
+        <bpmn:outgoing>Flow_16</bpmn:outgoing>
+        <bpmn:messageEventDefinition id="Def_Consulta" messageRef="Message_3"/>
+      </bpmn:intermediateCatchEvent>
+      <bpmn:userTask id="ResolverConsulta" name="Redactar respuesta para invitados">
+        <bpmn:documentation>Solo durante el evento. La respuesta no revela quién preguntó.</bpmn:documentation>
+        <bpmn:incoming>Flow_16</bpmn:incoming>
+        <bpmn:outgoing>Flow_17</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:sendTask id="Responder" name="Publicar respuesta anónima">
+        <bpmn:documentation>Publicar a todos los invitados. Verificar vigencia; si ya cerró, no publicar en la ventana de consultas.</bpmn:documentation>
+        <bpmn:incoming>Flow_17</bpmn:incoming>
+        <bpmn:outgoing>Flow_18</bpmn:outgoing>
+      </bpmn:sendTask>
+      <bpmn:intermediateCatchEvent id="CambioEvento" name="Solicitud de ajuste">
+        <bpmn:incoming>Flow_8</bpmn:incoming>
+        <bpmn:outgoing>Flow_19</bpmn:outgoing>
+        <bpmn:messageEventDefinition id="Def_CambioEvento" messageRef="Message_4"/>
+      </bpmn:intermediateCatchEvent>
+      <bpmn:serviceTask id="VerificarPermiso" name="Verificar permiso y motivo">
+        <bpmn:documentation>Solo usuarios autorizados pueden ampliar plazo, suspender o cancelar. Motivo obligatorio.</bpmn:documentation>
+        <bpmn:incoming>Flow_19</bpmn:incoming>
+        <bpmn:outgoing>Flow_20</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:exclusiveGateway id="Permiso" name="¿Ajuste permitido?">
+        <bpmn:incoming>Flow_20</bpmn:incoming>
+        <bpmn:outgoing>Flow_21</bpmn:outgoing>
+        <bpmn:outgoing>Flow_22</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:serviceTask id="AplicarAjuste" name="Aplicar ajuste y notificar">
+        <bpmn:documentation>Registrar el cambio y notificar a todos los invitados. La ampliación actualiza fechaHoraCierre y finaliza este ciclo para iniciar una nueva ventana con temporizador reprogramado. Suspensión y cancelación bloquean el ingreso de ofertas.</bpmn:documentation>
+        <bpmn:incoming>Flow_21</bpmn:incoming>
+        <bpmn:outgoing>Flow_23</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:exclusiveGateway id="Continua" name="¿Continúa abierto?">
+        <bpmn:incoming>Flow_23</bpmn:incoming>
+        <bpmn:outgoing>Flow_24</bpmn:outgoing>
+        <bpmn:outgoing>Flow_25</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:endEvent id="FinAjuste" name="Suspendido o cancelado">
+        <bpmn:documentation>En suspensión, la reanudación se gestiona fuera de este diagrama mediante el flujo de administración de eventos.</bpmn:documentation>
+        <bpmn:incoming>Flow_24</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:endEvent id="FinReprograma" name="Reprogramar cierre">
+        <bpmn:incoming>Flow_25</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_5" sourceRef="InicioVentana" targetRef="Esperar"/>
+      <bpmn:sequenceFlow id="Flow_6" sourceRef="Esperar" targetRef="Oferta"/>
+      <bpmn:sequenceFlow id="Flow_7" sourceRef="Esperar" targetRef="Consulta"/>
+      <bpmn:sequenceFlow id="Flow_8" sourceRef="Esperar" targetRef="CambioEvento"/>
+      <bpmn:sequenceFlow id="Flow_9" sourceRef="Oferta" targetRef="ValidarHora"/>
+      <bpmn:sequenceFlow id="Flow_10" sourceRef="ValidarHora" targetRef="Acepta"/>
+      <bpmn:sequenceFlow id="Flow_11" sourceRef="Acepta" targetRef="Registrar" name="Sí"/>
+      <bpmn:sequenceFlow id="Flow_12" sourceRef="Acepta" targetRef="Rechazar" name="No"/>
+      <bpmn:sequenceFlow id="Flow_13" sourceRef="Registrar" targetRef="Acuse"/>
+      <bpmn:sequenceFlow id="Flow_14" sourceRef="Acuse" targetRef="Esperar"/>
+      <bpmn:sequenceFlow id="Flow_15" sourceRef="Rechazar" targetRef="Esperar"/>
+      <bpmn:sequenceFlow id="Flow_16" sourceRef="Consulta" targetRef="ResolverConsulta"/>
+      <bpmn:sequenceFlow id="Flow_17" sourceRef="ResolverConsulta" targetRef="Responder"/>
+      <bpmn:sequenceFlow id="Flow_18" sourceRef="Responder" targetRef="Esperar"/>
+      <bpmn:sequenceFlow id="Flow_19" sourceRef="CambioEvento" targetRef="VerificarPermiso"/>
+      <bpmn:sequenceFlow id="Flow_20" sourceRef="VerificarPermiso" targetRef="Permiso"/>
+      <bpmn:sequenceFlow id="Flow_21" sourceRef="Permiso" targetRef="AplicarAjuste" name="Sí"/>
+      <bpmn:sequenceFlow id="Flow_22" sourceRef="Permiso" targetRef="Esperar" name="No"/>
+      <bpmn:sequenceFlow id="Flow_23" sourceRef="AplicarAjuste" targetRef="Continua"/>
+      <bpmn:sequenceFlow id="Flow_24" sourceRef="Continua" targetRef="FinAjuste" name="No"/>
+      <bpmn:sequenceFlow id="Flow_25" sourceRef="Continua" targetRef="FinReprograma" name="Sí"/>
+    </bpmn:subProcess>
+    <bpmn:boundaryEvent id="Cierre" name="Fecha y hora de cierre" attachedToRef="Ventana">
+      <bpmn:outgoing>Flow_26</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="Def_Cierre">
+        <bpmn:timeDate id="Time_Cierre">= fechaHoraCierre</bpmn:timeDate>
+      </bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+    <bpmn:exclusiveGateway id="Reinicio" name="¿Plazo ampliado?">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="FinInterrumpido" name="Evento suspendido o cancelado">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Cerrar" name="Cerrar evento y bloquear ofertas">
+      <bpmn:documentation>Cierre automático en la hora de Guatemala, con servidor sincronizado por NTP. Bloqueo para todo usuario. Los controles de ingreso rechazan acciones tardías aunque el temporizador aún no se haya procesado.</bpmn:documentation>
+      <bpmn:incoming>Flow_26</bpmn:incoming>
+      <bpmn:outgoing>Flow_27</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Oficiales" name="Fijar ofertas oficiales y abrirlas">
+      <bpmn:documentation>La última versión vigente al cierre por proveedor es la oficial. Mantener historial. El contenido se revela a usuarios internos solo después del cierre y se registra la apertura.</bpmn:documentation>
+      <bpmn:incoming>Flow_27</bpmn:incoming>
+      <bpmn:outgoing>Flow_28</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="HayOfertas" name="¿Hay ofertas vigentes?">
+      <bpmn:incoming>Flow_28</bpmn:incoming>
+      <bpmn:outgoing>Flow_29</bpmn:outgoing>
+      <bpmn:outgoing>Flow_30</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Comparar" name="Generar cuadro comparativo">
+      <bpmn:documentation>Comparar ítem, lote y total, con condiciones comerciales. Exportar a Excel/PDF.</bpmn:documentation>
+      <bpmn:incoming>Flow_29</bpmn:incoming>
+      <bpmn:outgoing>Flow_31</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:subProcess id="Evaluacion" name="Evaluar propuestas">
+      <bpmn:documentation>Evaluar con criterios técnicos y comerciales ponderados. Proponer adjudicación total, parcial, por ítem o lote, o evento desierto con motivo.</bpmn:documentation>
+      <bpmn:incoming>Flow_31</bpmn:incoming>
+      <bpmn:outgoing>Flow_35</bpmn:outgoing>
+      <bpmn:startEvent id="InicioEval">
+        <bpmn:outgoing>Flow_32</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:userTask id="Ponderar" name="Ponderar criterios">
+        <bpmn:incoming>Flow_32</bpmn:incoming>
+        <bpmn:outgoing>Flow_33</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:userTask id="Proponer" name="Registrar propuesta">
+        <bpmn:documentation>Ingresar el monto de adjudicación en GTQ como número no negativo antes de enviar la propuesta a aprobación.</bpmn:documentation>
+        <bpmn:incoming>Flow_33</bpmn:incoming>
+        <bpmn:outgoing>Flow_34</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:endEvent id="FinEval">
+        <bpmn:incoming>Flow_34</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_32" sourceRef="InicioEval" targetRef="Ponderar"/>
+      <bpmn:sequenceFlow id="Flow_33" sourceRef="Ponderar" targetRef="Proponer"/>
+      <bpmn:sequenceFlow id="Flow_34" sourceRef="Proponer" targetRef="FinEval"/>
+    </bpmn:subProcess>
+    <bpmn:exclusiveGateway id="Resultado" name="¿Hay propuesta de adjudicación?">
+      <bpmn:incoming>Flow_35</bpmn:incoming>
+      <bpmn:outgoing>Flow_36</bpmn:outgoing>
+      <bpmn:outgoing>Flow_37</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Desierto" name="Registrar motivo de desierto">
+      <bpmn:incoming>Flow_30</bpmn:incoming>
+      <bpmn:incoming>Flow_36</bpmn:incoming>
+      <bpmn:outgoing>Flow_38</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:businessRuleTask id="DMN" name="Determinar nivel de aprobación">
+      <bpmn:documentation>Decisión aprobacion_por_monto_srm; tipoDecision ADJUDICACION. Aplica antes de adjudicar según RF-04.14. Recibe montoGTQ como número en el contexto del proceso. El tipo de decisión se fija en la tarea. La aplicación valida un monto no negativo antes de solicitar la autorización.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <zeebe:calledDecision decisionId="aprobacion_por_monto_srm" resultVariable="nivelAprobacion"/>
+        <zeebe:ioMapping>
+          <zeebe:input source="=&quot;ADJUDICACION&quot;" target="tipoDecision"/>
+        </zeebe:ioMapping>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_37</bpmn:incoming>
+      <bpmn:outgoing>Flow_39</bpmn:outgoing>
+    </bpmn:businessRuleTask>
+    <bpmn:userTask id="Autorizar" name="Resolver aprobación de adjudicación">
+      <bpmn:incoming>Flow_39</bpmn:incoming>
+      <bpmn:outgoing>Flow_40</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Autorizado" name="¿Autoriza la adjudicación?">
+      <bpmn:incoming>Flow_40</bpmn:incoming>
+      <bpmn:outgoing>Flow_41</bpmn:outgoing>
+      <bpmn:outgoing>Flow_42</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Acta" name="Emitir acta y registrar adjudicación">
+      <bpmn:documentation>Incluye ganador(es), modo e ítems/lotes adjudicados. Publicar adjudicacionId y referencias de ofertas oficiales para P4. La salida referencia el Número de evento y el Número de versión por proveedor. Según RF-04.15, puede iniciar una Orden de compra o un Contrato según corresponda.</bpmn:documentation>
+      <bpmn:incoming>Flow_41</bpmn:incoming>
+      <bpmn:outgoing>Flow_43</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sendTask id="Notificar" name="Notificar resultados a participantes">
+      <bpmn:documentation>Notificar ganadores y no ganadores con plantillas. Cuando se declara desierto, comunicar su resultado a los participantes.</bpmn:documentation>
+      <bpmn:incoming>Flow_38</bpmn:incoming>
+      <bpmn:incoming>Flow_43</bpmn:incoming>
+      <bpmn:outgoing>Flow_44</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="Fin" name="Resultado comunicado">
+      <bpmn:incoming>Flow_44</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="Devuelta" name="Propuesta no autorizada">
+      <bpmn:documentation>No se crea una adjudicación final ni se entrega insumo de orden de compra.</bpmn:documentation>
+      <bpmn:incoming>Flow_42</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Inicio" targetRef="Ventana"/>
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Ventana" targetRef="Reinicio"/>
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Reinicio" targetRef="FinInterrumpido" name="No"/>
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Reinicio" targetRef="Ventana" name="Sí"/>
+    <bpmn:sequenceFlow id="Flow_26" sourceRef="Cierre" targetRef="Cerrar"/>
+    <bpmn:sequenceFlow id="Flow_27" sourceRef="Cerrar" targetRef="Oficiales"/>
+    <bpmn:sequenceFlow id="Flow_28" sourceRef="Oficiales" targetRef="HayOfertas"/>
+    <bpmn:sequenceFlow id="Flow_29" sourceRef="HayOfertas" targetRef="Comparar" name="Sí"/>
+    <bpmn:sequenceFlow id="Flow_30" sourceRef="HayOfertas" targetRef="Desierto" name="No"/>
+    <bpmn:sequenceFlow id="Flow_31" sourceRef="Comparar" targetRef="Evaluacion"/>
+    <bpmn:sequenceFlow id="Flow_35" sourceRef="Evaluacion" targetRef="Resultado"/>
+    <bpmn:sequenceFlow id="Flow_36" sourceRef="Resultado" targetRef="Desierto" name="No"/>
+    <bpmn:sequenceFlow id="Flow_37" sourceRef="Resultado" targetRef="DMN" name="Sí"/>
+    <bpmn:sequenceFlow id="Flow_38" sourceRef="Desierto" targetRef="Notificar"/>
+    <bpmn:sequenceFlow id="Flow_39" sourceRef="DMN" targetRef="Autorizar"/>
+    <bpmn:sequenceFlow id="Flow_40" sourceRef="Autorizar" targetRef="Autorizado"/>
+    <bpmn:sequenceFlow id="Flow_41" sourceRef="Autorizado" targetRef="Acta" name="Sí"/>
+    <bpmn:sequenceFlow id="Flow_42" sourceRef="Autorizado" targetRef="Devuelta" name="No"/>
+    <bpmn:sequenceFlow id="Flow_43" sourceRef="Acta" targetRef="Notificar"/>
+    <bpmn:sequenceFlow id="Flow_44" sourceRef="Notificar" targetRef="Fin"/>
+    <bpmn:textAnnotation id="Note_1">
+      <bpmn:text>Las ofertas se mantienen selladas hasta el cierre. La apertura queda auditada.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_1" sourceRef="Oficiales" targetRef="Note_1" associationDirection="None"/>
+  </bpmn:process>
+  <bpmn:collaboration id="Collaboration">
+    <bpmn:participant id="Pool_SRM" name="Organización / SRM" processRef="Process_Adjudicacion"/>
+    <bpmn:participant id="Pool_Proveedor" name="Proveedor"/>
+    <bpmn:messageFlow id="MessageFlow_1" name="Acción sobre oferta" sourceRef="Pool_Proveedor" targetRef="Oferta" messageRef="Message_2"/>
+    <bpmn:messageFlow id="MessageFlow_2" name="Acuse de versión" sourceRef="Acuse" targetRef="Pool_Proveedor" messageRef="Message_5"/>
+    <bpmn:messageFlow id="MessageFlow_3" name="Pregunta de proveedor" sourceRef="Pool_Proveedor" targetRef="Consulta" messageRef="Message_3"/>
+    <bpmn:messageFlow id="MessageFlow_4" name="Notificación de resultados" sourceRef="Notificar" targetRef="Pool_Proveedor" messageRef="Message_6"/>
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="Diagram" name="Adjudicación de eventos">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collaboration">
+      <bpmndi:BPMNShape id="Pool_Proveedor_di" bpmnElement="Pool_Proveedor" isHorizontal="true">
+        <dc:Bounds x="45" y="32" width="3280" height="72"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pool_SRM_di" bpmnElement="Pool_SRM" isHorizontal="true">
+        <dc:Bounds x="45" y="145" width="3280" height="891"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true">
+        <dc:Bounds x="75" y="145" width="3250" height="485"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true">
+        <dc:Bounds x="75" y="630" width="3250" height="246"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_3_di" bpmnElement="Lane_3" isHorizontal="true">
+        <dc:Bounds x="75" y="876" width="3250" height="160"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Inicio_di" bpmnElement="Inicio">
+        <dc:Bounds x="127.0" y="443.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="77" y="484.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Ventana_di" bpmnElement="Ventana" isExpanded="true">
+        <dc:Bounds x="210.0" y="153.0" width="1120" height="694"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="InicioVentana_di" bpmnElement="InicioVentana">
+        <dc:Bounds x="232.0" y="443.0" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Esperar_di" bpmnElement="Esperar">
+        <dc:Bounds x="305.0" y="436.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="262" y="491.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Oferta_di" bpmnElement="Oferta">
+        <dc:Bounds x="457.0" y="222.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="407" y="263.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ValidarHora_di" bpmnElement="ValidarHora">
+        <dc:Bounds x="571.0" y="206.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Acepta_di" bpmnElement="Acepta">
+        <dc:Bounds x="785.0" y="215.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="742" y="270.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Registrar_di" bpmnElement="Registrar">
+        <dc:Bounds x="921.0" y="206.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Acuse_di" bpmnElement="Acuse">
+        <dc:Bounds x="1101.0" y="206.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Rechazar_di" bpmnElement="Rechazar">
+        <dc:Bounds x="921.0" y="299.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Consulta_di" bpmnElement="Consulta">
+        <dc:Bounds x="457.0" y="359.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="407" y="400.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ResolverConsulta_di" bpmnElement="ResolverConsulta">
+        <dc:Bounds x="571.0" y="733.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Responder_di" bpmnElement="Responder">
+        <dc:Bounds x="1101.0" y="367.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CambioEvento_di" bpmnElement="CambioEvento">
+        <dc:Bounds x="457.0" y="521.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="407" y="562.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="VerificarPermiso_di" bpmnElement="VerificarPermiso">
+        <dc:Bounds x="571.0" y="505.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Permiso_di" bpmnElement="Permiso">
+        <dc:Bounds x="785.0" y="514.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="742" y="569.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AplicarAjuste_di" bpmnElement="AplicarAjuste">
+        <dc:Bounds x="921.0" y="505.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Continua_di" bpmnElement="Continua">
+        <dc:Bounds x="1150.0" y="514.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1107" y="569.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FinAjuste_di" bpmnElement="FinAjuste">
+        <dc:Bounds x="1252.0" y="521.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1202" y="562.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Cierre_di" bpmnElement="Cierre">
+        <dc:Bounds x="1312.0" y="443.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1262" y="484.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Reinicio_di" bpmnElement="Reinicio">
+        <dc:Bounds x="1435.0" y="564.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1392" y="619.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FinInterrumpido_di" bpmnElement="FinInterrumpido">
+        <dc:Bounds x="1652.0" y="547.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1602" y="588.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FinReprograma_di" bpmnElement="FinReprograma">
+        <dc:Bounds x="1157.0" y="647.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1107" y="688.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Cerrar_di" bpmnElement="Cerrar">
+        <dc:Bounds x="1376.0" y="427.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Oficiales_di" bpmnElement="Oficiales">
+        <dc:Bounds x="1551.0" y="427.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="HayOfertas_di" bpmnElement="HayOfertas">
+        <dc:Bounds x="1760.0" y="436.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1717" y="491.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Comparar_di" bpmnElement="Comparar">
+        <dc:Bounds x="1881.0" y="427.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Evaluacion_di" bpmnElement="Evaluacion" isExpanded="true">
+        <dc:Bounds x="1445.0" y="675.0" width="530" height="158"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="InicioEval_di" bpmnElement="InicioEval">
+        <dc:Bounds x="1467.0" y="745.0" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Ponderar_di" bpmnElement="Ponderar">
+        <dc:Bounds x="1541.0" y="732.0" width="118" height="62"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Proponer_di" bpmnElement="Proponer">
+        <dc:Bounds x="1699.0" y="732.0" width="122" height="62"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FinEval_di" bpmnElement="FinEval">
+        <dc:Bounds x="1907.0" y="745.0" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Resultado_di" bpmnElement="Resultado">
+        <dc:Bounds x="2045.0" y="729.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2002" y="784.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Desierto_di" bpmnElement="Desierto">
+        <dc:Bounds x="2156.0" y="718.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DMN_di" bpmnElement="DMN">
+        <dc:Bounds x="2156.0" y="456.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Autorizar_di" bpmnElement="Autorizar">
+        <dc:Bounds x="2341.0" y="917.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Autorizado_di" bpmnElement="Autorizado">
+        <dc:Bounds x="2545.0" y="926.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2502" y="981.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Acta_di" bpmnElement="Acta">
+        <dc:Bounds x="2666.0" y="456.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Notificar_di" bpmnElement="Notificar">
+        <dc:Bounds x="2886.0" y="456.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Fin_di" bpmnElement="Fin">
+        <dc:Bounds x="3162.0" y="472.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3112" y="513.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Devuelta_di" bpmnElement="Devuelta">
+        <dc:Bounds x="2792.0" y="933.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2742" y="974.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="163.0" y="461.0"/>
+        <di:waypoint x="183" y="461"/>
+        <di:waypoint x="183" y="500"/>
+        <di:waypoint x="210.0" y="500.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="1330.0" y="500.0"/>
+        <di:waypoint x="1385" y="500"/>
+        <di:waypoint x="1385" y="589"/>
+        <di:waypoint x="1435.0" y="589.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="1485.0" y="589.0"/>
+        <di:waypoint x="1570" y="589"/>
+        <di:waypoint x="1570" y="565"/>
+        <di:waypoint x="1652.0" y="565.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1550" y="536" width="35" height="18"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
+        <di:waypoint x="1460.0" y="614.0"/>
+        <di:waypoint x="1460" y="648"/>
+        <di:waypoint x="1370" y="648"/>
+        <di:waypoint x="1370" y="859"/>
+        <di:waypoint x="770" y="859"/>
+        <di:waypoint x="770.0" y="847.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1315" y="848" width="35" height="18"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5">
+        <di:waypoint x="268.0" y="461.0"/>
+        <di:waypoint x="305.0" y="461.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6">
+        <di:waypoint x="330.0" y="436.0"/>
+        <di:waypoint x="330" y="240"/>
+        <di:waypoint x="457.0" y="240.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7">
+        <di:waypoint x="355.0" y="461.0"/>
+        <di:waypoint x="390" y="461"/>
+        <di:waypoint x="390" y="377"/>
+        <di:waypoint x="457.0" y="377.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8">
+        <di:waypoint x="330.0" y="486.0"/>
+        <di:waypoint x="330" y="539"/>
+        <di:waypoint x="457.0" y="539.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9">
+        <di:waypoint x="493.0" y="240.0"/>
+        <di:waypoint x="571.0" y="240.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10">
+        <di:waypoint x="719.0" y="240.0"/>
+        <di:waypoint x="785.0" y="240.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11">
+        <di:waypoint x="835.0" y="240.0"/>
+        <di:waypoint x="921.0" y="240.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="826.0" y="218.0" width="104" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12_di" bpmnElement="Flow_12">
+        <di:waypoint x="810.0" y="265.0"/>
+        <di:waypoint x="810" y="333"/>
+        <di:waypoint x="921.0" y="333.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="815" y="309" width="35" height="19"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13_di" bpmnElement="Flow_13">
+        <di:waypoint x="1069.0" y="240.0"/>
+        <di:waypoint x="1101.0" y="240.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_14_di" bpmnElement="Flow_14">
+        <di:waypoint x="1249.0" y="240.0"/>
+        <di:waypoint x="1270" y="240"/>
+        <di:waypoint x="1270" y="190"/>
+        <di:waypoint x="330" y="190"/>
+        <di:waypoint x="330.0" y="436.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_15_di" bpmnElement="Flow_15">
+        <di:waypoint x="1069.0" y="333.0"/>
+        <di:waypoint x="1095" y="333"/>
+        <di:waypoint x="1095" y="305"/>
+        <di:waypoint x="302" y="305"/>
+        <di:waypoint x="302" y="410"/>
+        <di:waypoint x="330" y="410"/>
+        <di:waypoint x="330.0" y="436.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_16_di" bpmnElement="Flow_16">
+        <di:waypoint x="475.0" y="395.0"/>
+        <di:waypoint x="475" y="410"/>
+        <di:waypoint x="390" y="410"/>
+        <di:waypoint x="390" y="825"/>
+        <di:waypoint x="645" y="825"/>
+        <di:waypoint x="645.0" y="801.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_17_di" bpmnElement="Flow_17">
+        <di:waypoint x="719.0" y="767.0"/>
+        <di:waypoint x="740" y="767"/>
+        <di:waypoint x="740" y="667"/>
+        <di:waypoint x="1295" y="667"/>
+        <di:waypoint x="1295" y="355"/>
+        <di:waypoint x="1175" y="355"/>
+        <di:waypoint x="1175.0" y="367.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_18_di" bpmnElement="Flow_18">
+        <di:waypoint x="1249.0" y="401.0"/>
+        <di:waypoint x="1309" y="401"/>
+        <di:waypoint x="1309" y="207"/>
+        <di:waypoint x="312" y="207"/>
+        <di:waypoint x="312" y="421"/>
+        <di:waypoint x="330" y="421"/>
+        <di:waypoint x="330.0" y="436.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_19_di" bpmnElement="Flow_19">
+        <di:waypoint x="493.0" y="539.0"/>
+        <di:waypoint x="571.0" y="539.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_20_di" bpmnElement="Flow_20">
+        <di:waypoint x="719.0" y="539.0"/>
+        <di:waypoint x="785.0" y="539.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_21_di" bpmnElement="Flow_21">
+        <di:waypoint x="835.0" y="539.0"/>
+        <di:waypoint x="921.0" y="539.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="826.0" y="517.0" width="104" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_22_di" bpmnElement="Flow_22">
+        <di:waypoint x="810.0" y="564.0"/>
+        <di:waypoint x="810" y="606"/>
+        <di:waypoint x="285" y="606"/>
+        <di:waypoint x="285" y="423"/>
+        <di:waypoint x="330" y="423"/>
+        <di:waypoint x="330.0" y="436.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="776" y="578" width="35" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_23_di" bpmnElement="Flow_23">
+        <di:waypoint x="1069.0" y="539.0"/>
+        <di:waypoint x="1150.0" y="539.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_24_di" bpmnElement="Flow_24">
+        <di:waypoint x="1200.0" y="539.0"/>
+        <di:waypoint x="1252.0" y="539.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1174.0" y="517.0" width="104" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_25_di" bpmnElement="Flow_25">
+        <di:waypoint x="1175.0" y="564.0"/>
+        <di:waypoint x="1175.0" y="647.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1184" y="599" width="35" height="18"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_26_di" bpmnElement="Flow_26">
+        <di:waypoint x="1348.0" y="461.0"/>
+        <di:waypoint x="1376.0" y="461.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_27_di" bpmnElement="Flow_27">
+        <di:waypoint x="1524.0" y="461.0"/>
+        <di:waypoint x="1551.0" y="461.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_28_di" bpmnElement="Flow_28">
+        <di:waypoint x="1699.0" y="461.0"/>
+        <di:waypoint x="1760.0" y="461.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_29_di" bpmnElement="Flow_29">
+        <di:waypoint x="1810.0" y="461.0"/>
+        <di:waypoint x="1881.0" y="461.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1793.5" y="439.0" width="104" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_30_di" bpmnElement="Flow_30">
+        <di:waypoint x="1785.0" y="486.0"/>
+        <di:waypoint x="1785" y="638"/>
+        <di:waypoint x="2135" y="638"/>
+        <di:waypoint x="2135" y="752"/>
+        <di:waypoint x="2156.0" y="752.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1793" y="614" width="35" height="18"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_31_di" bpmnElement="Flow_31">
+        <di:waypoint x="1955.0" y="495.0"/>
+        <di:waypoint x="1955" y="602"/>
+        <di:waypoint x="1710" y="602"/>
+        <di:waypoint x="1710.0" y="675.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_32_di" bpmnElement="Flow_32">
+        <di:waypoint x="1503.0" y="763.0"/>
+        <di:waypoint x="1541.0" y="763.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_33_di" bpmnElement="Flow_33">
+        <di:waypoint x="1659.0" y="763.0"/>
+        <di:waypoint x="1699.0" y="763.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_34_di" bpmnElement="Flow_34">
+        <di:waypoint x="1821.0" y="763.0"/>
+        <di:waypoint x="1907.0" y="763.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_35_di" bpmnElement="Flow_35">
+        <di:waypoint x="1975.0" y="754.0"/>
+        <di:waypoint x="2045.0" y="754.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_36_di" bpmnElement="Flow_36">
+        <di:waypoint x="2095.0" y="754.0"/>
+        <di:waypoint x="2125.5" y="754.0"/>
+        <di:waypoint x="2125.5" y="752.0"/>
+        <di:waypoint x="2156.0" y="752.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2058.25" y="732.0" width="104" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_37_di" bpmnElement="Flow_37">
+        <di:waypoint x="2070.0" y="729.0"/>
+        <di:waypoint x="2070" y="619"/>
+        <di:waypoint x="2230" y="619"/>
+        <di:waypoint x="2230.0" y="524.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2150" y="597" width="35" height="18"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_38_di" bpmnElement="Flow_38">
+        <di:waypoint x="2304.0" y="752.0"/>
+        <di:waypoint x="2960" y="752"/>
+        <di:waypoint x="2960.0" y="524.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_39_di" bpmnElement="Flow_39">
+        <di:waypoint x="2230.0" y="524.0"/>
+        <di:waypoint x="2230" y="576"/>
+        <di:waypoint x="2415" y="576"/>
+        <di:waypoint x="2415.0" y="917.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_40_di" bpmnElement="Flow_40">
+        <di:waypoint x="2489.0" y="951.0"/>
+        <di:waypoint x="2545.0" y="951.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_41_di" bpmnElement="Flow_41">
+        <di:waypoint x="2570.0" y="926.0"/>
+        <di:waypoint x="2570" y="665"/>
+        <di:waypoint x="2740" y="665"/>
+        <di:waypoint x="2740.0" y="524.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2620" y="643" width="34" height="18"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_42_di" bpmnElement="Flow_42">
+        <di:waypoint x="2595.0" y="951.0"/>
+        <di:waypoint x="2792.0" y="951.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2641.5" y="929.0" width="104" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_43_di" bpmnElement="Flow_43">
+        <di:waypoint x="2814.0" y="490.0"/>
+        <di:waypoint x="2886.0" y="490.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_44_di" bpmnElement="Flow_44">
+        <di:waypoint x="3034.0" y="490.0"/>
+        <di:waypoint x="3162.0" y="490.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MessageFlow_1_di" bpmnElement="MessageFlow_1">
+        <di:waypoint x="475" y="104"/>
+        <di:waypoint x="475.0" y="222.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="482" y="108" width="130" height="33"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MessageFlow_2_di" bpmnElement="MessageFlow_2">
+        <di:waypoint x="1175.0" y="206.0"/>
+        <di:waypoint x="1175" y="104"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1182" y="108" width="130" height="33"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MessageFlow_3_di" bpmnElement="MessageFlow_3">
+        <di:waypoint x="347" y="104"/>
+        <di:waypoint x="347" y="359"/>
+        <di:waypoint x="475" y="359"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="355" y="129" width="125" height="19"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MessageFlow_4_di" bpmnElement="MessageFlow_4">
+        <di:waypoint x="2960.0" y="456.0"/>
+        <di:waypoint x="2960" y="104"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2967" y="108" width="130" height="33"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Note_1_di" bpmnElement="Note_1">
+        <dc:Bounds x="1400" y="265" width="290" height="64"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Association_1_di" bpmnElement="Association_1">
+        <di:waypoint x="1625.0" y="427.0"/>
+        <di:waypoint x="1625" y="375"/>
+        <di:waypoint x="1545" y="375"/>
+        <di:waypoint x="1545.0" y="329"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
