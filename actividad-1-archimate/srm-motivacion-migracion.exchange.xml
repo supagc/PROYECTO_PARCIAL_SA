@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.opengroup.org/xsd/archimate/3.0/ http://www.opengroup.org/xsd/archimate/3.1/archimate3_Diagram.xsd"
+       identifier="id-model-srm-p2">
+  <name xml:lang="es">SRM La Organización S.A. — Motivación, Estrategia y Migración (P2)</name>
+
+  <elements>
+    <!-- ==================== MOTIVACIÓN ==================== -->
+    <element identifier="id-sh-dir" xsi:type="Stakeholder">
+      <name xml:lang="es">Dirección General</name>
+    </element>
+    <element identifier="id-sh-comp" xsi:type="Stakeholder">
+      <name xml:lang="es">Gerencia de Compras y Abastecimiento</name>
+    </element>
+    <element identifier="id-sh-bod" xsi:type="Stakeholder">
+      <name xml:lang="es">Gerencia de Operaciones y Bodegas</name>
+    </element>
+    <element identifier="id-sh-cum" xsi:type="Stakeholder">
+      <name xml:lang="es">Riesgos, Cumplimiento y Auditoría</name>
+    </element>
+
+    <element identifier="id-drv-ef" xsi:type="Driver">
+      <name xml:lang="es">Eficiencia y reducción de costos de abastecimiento</name>
+    </element>
+    <element identifier="id-drv-dis" xsi:type="Driver">
+      <name xml:lang="es">Continuidad de surtido en el marketplace</name>
+    </element>
+    <element identifier="id-drv-cum" xsi:type="Driver">
+      <name xml:lang="es">Cumplimiento normativo (JM-104-2021 y FEL) y transparencia</name>
+    </element>
+
+    <element identifier="id-as-man" xsi:type="Assessment">
+      <name xml:lang="es">Gestión manual en hojas de cálculo genera duplicados, lentitud y baja trazabilidad</name>
+    </element>
+
+    <!-- 5 Objetivos Estratégicos con KPI medible -->
+    <element identifier="id-goal-1" xsi:type="Goal">
+      <name xml:lang="es">OE-1: Reducir tiempo de ciclo de abastecimiento en 35 % en 12 meses</name>
+    </element>
+    <element identifier="id-goal-2" xsi:type="Goal">
+      <name xml:lang="es">OE-2: Lograr 100 % de proveedores activos con expediente vigente y aprobado</name>
+    </element>
+    <element identifier="id-goal-3" xsi:type="Goal">
+      <name xml:lang="es">OE-3: Aumentar disponibilidad de inventario en bodegas a &gt;= 98 %</name>
+    </element>
+    <element identifier="id-goal-4" xsi:type="Goal">
+      <name xml:lang="es">OE-4: Alcanzar 100 % de facturas con conciliación a tres vías sin duplicados</name>
+    </element>
+    <element identifier="id-goal-5" xsi:type="Goal">
+      <name xml:lang="es">OE-5: Garantizar &gt;= 8 % de ahorro en compras mediante eventos y subastas</name>
+    </element>
+
+    <!-- Resultados medibles (Outcomes) -->
+    <element identifier="id-out-1" xsi:type="Outcome">
+      <name xml:lang="es">Ciclo compra-entrega &lt;= 10 días hábiles y 100 % trazable</name>
+    </element>
+    <element identifier="id-out-2" xsi:type="Outcome">
+      <name xml:lang="es">Cero proveedores no homologados o con documentos vencidos participando</name>
+    </element>
+    <element identifier="id-out-3" xsi:type="Outcome">
+      <name xml:lang="es">Quiebres de stock reducidos a &lt; 2 % mediante semáforo y reorden</name>
+    </element>
+    <element identifier="id-out-4" xsi:type="Outcome">
+      <name xml:lang="es">Cero facturas FEL duplicadas y 100 % de auditoría exportada a SIEM</name>
+    </element>
+
+    <!-- Requisitos clave (RNF) -->
+    <element identifier="id-req-ha" xsi:type="Requirement">
+      <name xml:lang="es">RNF-08/09/13: Disponibilidad 99,9 % en cierres, RTO&lt;=4h, RPO&lt;=1h, reloj NTP</name>
+    </element>
+    <element identifier="id-req-sec" xsi:type="Requirement">
+      <name xml:lang="es">RNF-01/02/06: Seguridad bancaria, TLS 1.2+, AES-256, bitácora 5 años a SIEM</name>
+    </element>
+
+    <!-- ==================== ESTRATEGIA ==================== -->
+    <element identifier="id-coa-srm" xsi:type="CourseOfAction">
+      <name xml:lang="es">Adoptar Plataforma SRM integrada al ecosistema e-commerce y ERP</name>
+    </element>
+    <element identifier="id-coa-bi" xsi:type="CourseOfAction">
+      <name xml:lang="es">Habilitar analítica autoservicio e integración continua con BI/DWH</name>
+    </element>
+
+    <element identifier="id-cap-prov" xsi:type="Capability">
+      <name xml:lang="es">Gestión de Proveedores y Categorías (RF-02, RF-03)</name>
+    </element>
+    <element identifier="id-cap-abast" xsi:type="Capability">
+      <name xml:lang="es">Abastecimiento Competitivo: Eventos y Subastas (RF-04, RF-05)</name>
+    </element>
+    <element identifier="id-cap-bod" xsi:type="Capability">
+      <name xml:lang="es">Control de Bodegas, Documentos y Conciliación (RF-06, RF-07)</name>
+    </element>
+    <element identifier="id-cap-bi" xsi:type="Capability">
+      <name xml:lang="es">Seguridad, Auditoría y Reportería Autoservicio (RF-01, RF-08)</name>
+    </element>
+
+    <element identifier="id-res-pres" xsi:type="Resource">
+      <name xml:lang="es">Presupuesto TCO a 5 años para adquisición e implantación SRM</name>
+    </element>
+    <element identifier="id-res-eq" xsi:type="Resource">
+      <name xml:lang="es">Equipo multidisciplinario (Compras, TI, Seguridad, Bodega, Datos)</name>
+    </element>
+    <element identifier="id-res-cloud" xsi:type="Resource">
+      <name xml:lang="es">Infraestructura Cloud HA multi-zona e integraciones API</name>
+    </element>
+
+    <!-- ==================== IMPLEMENTACIÓN Y MIGRACIÓN ==================== -->
+    <!-- 4 Plateaus -->
+    <element identifier="id-pl-0" xsi:type="Plateau">
+      <name xml:lang="es">Plateau 0 (Actual / Baseline): Hojas de cálculo y gestor documental interno</name>
+    </element>
+    <element identifier="id-pl-1" xsi:type="Plateau">
+      <name xml:lang="es">Plateau 1 (Transición 1 — Mes 2): Base SRM, Acceso SSO/MFA, Proveedores y Categorías</name>
+    </element>
+    <element identifier="id-pl-2" xsi:type="Plateau">
+      <name xml:lang="es">Plateau 2 (Transición 2 — Mes 4): Eventos, Subastas, Bodegas, Documentos e Integraciones</name>
+    </element>
+    <element identifier="id-pl-3" xsi:type="Plateau">
+      <name xml:lang="es">Plateau 3 (Objetivo — Mes 6): Operación SRM Completa, BI/Reportería y Estabilización</name>
+    </element>
+
+    <!-- 3 Gaps -->
+    <element identifier="id-gap-1" xsi:type="Gap">
+      <name xml:lang="es">Gap 1: Sin expediente único, sin SSO/MFA, datos duplicados en hojas de cálculo</name>
+    </element>
+    <element identifier="id-gap-2" xsi:type="Gap">
+      <name xml:lang="es">Gap 2: Sin eventos con cierre NTP, sin subastas ni conciliación 3 vías con ERP</name>
+    </element>
+    <element identifier="id-gap-3" xsi:type="Gap">
+      <name xml:lang="es">Gap 3: Sin reportería autoservicio BI, pruebas de carga ni adopción total</name>
+    </element>
+
+    <!-- Work Packages (alineados a RI-01..RI-12) -->
+    <element identifier="id-wp-1" xsi:type="WorkPackage">
+      <name xml:lang="es">WP-1: Descubrimiento, arquitectura, seguridad y ambientes (4 sem | RI-01..03)</name>
+    </element>
+    <element identifier="id-wp-2" xsi:type="WorkPackage">
+      <name xml:lang="es">WP-2: Implantación SRM Core: RF-01, RF-02, RF-03 y migración de datos (6 sem | RI-04, RI-05)</name>
+    </element>
+    <element identifier="id-wp-3" xsi:type="WorkPackage">
+      <name xml:lang="es">WP-3: Implantación Eventos, Subastas, Bodegas y Documentos: RF-04..07 (6 sem)</name>
+    </element>
+    <element identifier="id-wp-4" xsi:type="WorkPackage">
+      <name xml:lang="es">WP-4: Integraciones API: AD, Google, ERP, SIEM, BI, SAT y Firma (4 sem | INT-01..09)</name>
+    </element>
+    <element identifier="id-wp-5" xsi:type="WorkPackage">
+      <name xml:lang="es">WP-5: Reportería BI (RF-08), UAT, pruebas de carga y pentest (4 sem | RI-06)</name>
+    </element>
+    <element identifier="id-wp-6" xsi:type="WorkPackage">
+      <name xml:lang="es">WP-6: Capacitación por rol, onboarding proveedores, salida y estabilización (4 sem | RI-07..11)</name>
+    </element>
+
+    <!-- Deliverables -->
+    <element identifier="id-del-1" xsi:type="Deliverable">
+      <name xml:lang="es">D1: Plan de proyecto, arquitectura aprobada y ambientes Dev/QA/Prod</name>
+    </element>
+    <element identifier="id-del-2" xsi:type="Deliverable">
+      <name xml:lang="es">D2: Portal SRM activo + base depurada de proveedores, catálogo y existencias</name>
+    </element>
+    <element identifier="id-del-3" xsi:type="Deliverable">
+      <name xml:lang="es">D3: Módulos RF-04..07 operativos + 9 integraciones API certificadas</name>
+    </element>
+    <element identifier="id-del-4" xsi:type="Deliverable">
+      <name xml:lang="es">D4: Acta UAT, informe pentest/carga, tableros BI y soporte 7x24 activo</name>
+    </element>
+  </elements>
+
+  <relationships>
+    <!-- Relaciones Motivación -->
+    <relationship identifier="id-rel-1" source="id-sh-dir" target="id-drv-ef" xsi:type="Association"/>
+    <relationship identifier="id-rel-2" source="id-sh-comp" target="id-drv-ef" xsi:type="Association"/>
+    <relationship identifier="id-rel-3" source="id-sh-bod" target="id-drv-dis" xsi:type="Association"/>
+    <relationship identifier="id-rel-4" source="id-sh-cum" target="id-drv-cum" xsi:type="Association"/>
+    <relationship identifier="id-rel-5" source="id-as-man" target="id-drv-ef" xsi:type="Association"/>
+    <relationship identifier="id-rel-6" source="id-as-man" target="id-drv-cum" xsi:type="Association"/>
+
+    <relationship identifier="id-rel-7" source="id-goal-1" target="id-drv-ef" xsi:type="Influence"/>
+    <relationship identifier="id-rel-8" source="id-goal-5" target="id-drv-ef" xsi:type="Influence"/>
+    <relationship identifier="id-rel-9" source="id-goal-3" target="id-drv-dis" xsi:type="Influence"/>
+    <relationship identifier="id-rel-10" source="id-goal-2" target="id-drv-cum" xsi:type="Influence"/>
+    <relationship identifier="id-rel-11" source="id-goal-4" target="id-drv-cum" xsi:type="Influence"/>
+
+    <relationship identifier="id-rel-12" source="id-out-1" target="id-goal-1" xsi:type="Realization"/>
+    <relationship identifier="id-rel-13" source="id-out-1" target="id-goal-5" xsi:type="Realization"/>
+    <relationship identifier="id-rel-14" source="id-out-2" target="id-goal-2" xsi:type="Realization"/>
+    <relationship identifier="id-rel-15" source="id-out-3" target="id-goal-3" xsi:type="Realization"/>
+    <relationship identifier="id-rel-16" source="id-out-4" target="id-goal-4" xsi:type="Realization"/>
+
+    <relationship identifier="id-rel-17" source="id-req-ha" target="id-goal-1" xsi:type="Realization"/>
+    <relationship identifier="id-rel-18" source="id-req-sec" target="id-goal-4" xsi:type="Realization"/>
+
+    <!-- Relaciones Estrategia -->
+    <relationship identifier="id-rel-19" source="id-coa-srm" target="id-out-1" xsi:type="Realization"/>
+    <relationship identifier="id-rel-20" source="id-coa-srm" target="id-out-2" xsi:type="Realization"/>
+    <relationship identifier="id-rel-21" source="id-coa-srm" target="id-out-3" xsi:type="Realization"/>
+    <relationship identifier="id-rel-22" source="id-coa-bi" target="id-out-4" xsi:type="Realization"/>
+
+    <relationship identifier="id-rel-23" source="id-cap-prov" target="id-coa-srm" xsi:type="Realization"/>
+    <relationship identifier="id-rel-24" source="id-cap-abast" target="id-coa-srm" xsi:type="Realization"/>
+    <relationship identifier="id-rel-25" source="id-cap-bod" target="id-coa-srm" xsi:type="Realization"/>
+    <relationship identifier="id-rel-26" source="id-cap-bi" target="id-coa-bi" xsi:type="Realization"/>
+
+    <relationship identifier="id-rel-27" source="id-res-pres" target="id-cap-prov" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-28" source="id-res-eq" target="id-cap-abast" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-29" source="id-res-eq" target="id-cap-bod" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-30" source="id-res-cloud" target="id-cap-bi" xsi:type="Assignment"/>
+
+    <!-- Relaciones Migración -->
+    <relationship identifier="id-rel-31" source="id-pl-0" target="id-pl-1" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-32" source="id-pl-1" target="id-pl-2" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-33" source="id-pl-2" target="id-pl-3" xsi:type="Triggering"/>
+
+    <relationship identifier="id-rel-34" source="id-pl-0" target="id-gap-1" xsi:type="Association"/>
+    <relationship identifier="id-rel-35" source="id-gap-1" target="id-pl-1" xsi:type="Association"/>
+    <relationship identifier="id-rel-36" source="id-pl-1" target="id-gap-2" xsi:type="Association"/>
+    <relationship identifier="id-rel-37" source="id-gap-2" target="id-pl-2" xsi:type="Association"/>
+    <relationship identifier="id-rel-38" source="id-pl-2" target="id-gap-3" xsi:type="Association"/>
+    <relationship identifier="id-rel-39" source="id-gap-3" target="id-pl-3" xsi:type="Association"/>
+
+    <relationship identifier="id-rel-40" source="id-wp-1" target="id-wp-2" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-41" source="id-wp-2" target="id-wp-3" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-42" source="id-wp-2" target="id-wp-4" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-43" source="id-wp-3" target="id-wp-5" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-44" source="id-wp-4" target="id-wp-5" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-45" source="id-wp-5" target="id-wp-6" xsi:type="Triggering"/>
+
+    <relationship identifier="id-rel-46" source="id-wp-1" target="id-del-1" xsi:type="Realization"/>
+    <relationship identifier="id-rel-47" source="id-wp-2" target="id-del-2" xsi:type="Realization"/>
+    <relationship identifier="id-rel-48" source="id-wp-3" target="id-del-3" xsi:type="Realization"/>
+    <relationship identifier="id-rel-49" source="id-wp-4" target="id-del-3" xsi:type="Realization"/>
+    <relationship identifier="id-rel-50" source="id-wp-5" target="id-del-4" xsi:type="Realization"/>
+    <relationship identifier="id-rel-51" source="id-wp-6" target="id-del-4" xsi:type="Realization"/>
+
+    <relationship identifier="id-rel-52" source="id-wp-2" target="id-pl-1" xsi:type="Realization"/>
+    <relationship identifier="id-rel-53" source="id-wp-3" target="id-pl-2" xsi:type="Realization"/>
+    <relationship identifier="id-rel-54" source="id-wp-4" target="id-pl-2" xsi:type="Realization"/>
+    <relationship identifier="id-rel-55" source="id-wp-6" target="id-pl-3" xsi:type="Realization"/>
+  </relationships>
+
+  <views>
+    <diagrams>
+      <!-- Vista 1: Motivación y Estrategia -->
+      <view identifier="id-view-mot" xsi:type="Diagram">
+        <name xml:lang="es">01 - Vista de Motivación y Estrategia</name>
+
+        <!-- Fila 1: Stakeholders -->
+        <node identifier="id-n-sh1" elementRef="id-sh-dir" xsi:type="Element" x="30" y="20" w="200" h="55"/>
+        <node identifier="id-n-sh2" elementRef="id-sh-comp" xsi:type="Element" x="260" y="20" w="230" h="55"/>
+        <node identifier="id-n-sh3" elementRef="id-sh-bod" xsi:type="Element" x="520" y="20" w="230" h="55"/>
+        <node identifier="id-n-sh4" elementRef="id-sh-cum" xsi:type="Element" x="780" y="20" w="230" h="55"/>
+
+        <!-- Fila 2: Drivers + Assessment -->
+        <node identifier="id-n-drv1" elementRef="id-drv-ef" xsi:type="Element" x="110" y="105" w="250" h="55"/>
+        <node identifier="id-n-drv2" elementRef="id-drv-dis" xsi:type="Element" x="410" y="105" w="240" h="55"/>
+        <node identifier="id-n-drv3" elementRef="id-drv-cum" xsi:type="Element" x="700" y="105" w="280" h="55"/>
+        <node identifier="id-n-as1" elementRef="id-as-man" xsi:type="Element" x="1010" y="105" w="230" h="55"/>
+
+        <!-- Fila 3: Goals (5 objetivos con KPI) -->
+        <node identifier="id-n-g1" elementRef="id-goal-1" xsi:type="Element" x="20" y="195" w="220" h="65"/>
+        <node identifier="id-n-g5" elementRef="id-goal-5" xsi:type="Element" x="260" y="195" w="220" h="65"/>
+        <node identifier="id-n-g3" elementRef="id-goal-3" xsi:type="Element" x="500" y="195" w="220" h="65"/>
+        <node identifier="id-n-g2" elementRef="id-goal-2" xsi:type="Element" x="740" y="195" w="220" h="65"/>
+        <node identifier="id-n-g4" elementRef="id-goal-4" xsi:type="Element" x="980" y="195" w="220" h="65"/>
+
+        <!-- Fila 4: Outcomes + Requirements -->
+        <node identifier="id-n-o1" elementRef="id-out-1" xsi:type="Element" x="100" y="295" w="230" h="55"/>
+        <node identifier="id-n-o3" elementRef="id-out-3" xsi:type="Element" x="370" y="295" w="230" h="55"/>
+        <node identifier="id-n-o2" elementRef="id-out-2" xsi:type="Element" x="640" y="295" w="230" h="55"/>
+        <node identifier="id-n-o4" elementRef="id-out-4" xsi:type="Element" x="910" y="295" w="230" h="55"/>
+        <node identifier="id-n-r1" elementRef="id-req-ha" xsi:type="Element" x="20" y="375" w="260" h="55"/>
+        <node identifier="id-n-r2" elementRef="id-req-sec" xsi:type="Element" x="940" y="375" w="260" h="55"/>
+
+        <!-- Fila 5: Courses of Action -->
+        <node identifier="id-n-coa1" elementRef="id-coa-srm" xsi:type="Element" x="320" y="375" w="280" h="55"/>
+        <node identifier="id-n-coa2" elementRef="id-coa-bi" xsi:type="Element" x="630" y="375" w="280" h="55"/>
+
+        <!-- Fila 6: Capabilities -->
+        <node identifier="id-n-cap1" elementRef="id-cap-prov" xsi:type="Element" x="60" y="465" w="250" h="55"/>
+        <node identifier="id-n-cap2" elementRef="id-cap-abast" xsi:type="Element" x="340" y="465" w="260" h="55"/>
+        <node identifier="id-n-cap3" elementRef="id-cap-bod" xsi:type="Element" x="630" y="465" w="260" h="55"/>
+        <node identifier="id-n-cap4" elementRef="id-cap-bi" xsi:type="Element" x="920" y="465" w="260" h="55"/>
+
+        <!-- Fila 7: Resources -->
+        <node identifier="id-n-res1" elementRef="id-res-pres" xsi:type="Element" x="120" y="555" w="280" h="55"/>
+        <node identifier="id-n-res2" elementRef="id-res-eq" xsi:type="Element" x="460" y="555" w="300" h="55"/>
+        <node identifier="id-n-res3" elementRef="id-res-cloud" xsi:type="Element" x="820" y="555" w="300" h="55"/>
+
+        <!-- Conexiones Vista Motivación -->
+        <connection identifier="id-c-1" relationshipRef="id-rel-1" xsi:type="Relationship" source="id-n-sh1" target="id-n-drv1"/>
+        <connection identifier="id-c-2" relationshipRef="id-rel-2" xsi:type="Relationship" source="id-n-sh2" target="id-n-drv1"/>
+        <connection identifier="id-c-3" relationshipRef="id-rel-3" xsi:type="Relationship" source="id-n-sh3" target="id-n-drv2"/>
+        <connection identifier="id-c-4" relationshipRef="id-rel-4" xsi:type="Relationship" source="id-n-sh4" target="id-n-drv3"/>
+        <connection identifier="id-c-5" relationshipRef="id-rel-5" xsi:type="Relationship" source="id-n-as1" target="id-n-drv1"/>
+        <connection identifier="id-c-6" relationshipRef="id-rel-6" xsi:type="Relationship" source="id-n-as1" target="id-n-drv3"/>
+        <connection identifier="id-c-7" relationshipRef="id-rel-7" xsi:type="Relationship" source="id-n-g1" target="id-n-drv1"/>
+        <connection identifier="id-c-8" relationshipRef="id-rel-8" xsi:type="Relationship" source="id-n-g5" target="id-n-drv1"/>
+        <connection identifier="id-c-9" relationshipRef="id-rel-9" xsi:type="Relationship" source="id-n-g3" target="id-n-drv2"/>
+        <connection identifier="id-c-10" relationshipRef="id-rel-10" xsi:type="Relationship" source="id-n-g2" target="id-n-drv3"/>
+        <connection identifier="id-c-11" relationshipRef="id-rel-11" xsi:type="Relationship" source="id-n-g4" target="id-n-drv3"/>
+        <connection identifier="id-c-12" relationshipRef="id-rel-12" xsi:type="Relationship" source="id-n-o1" target="id-n-g1"/>
+        <connection identifier="id-c-13" relationshipRef="id-rel-13" xsi:type="Relationship" source="id-n-o1" target="id-n-g5"/>
+        <connection identifier="id-c-14" relationshipRef="id-rel-14" xsi:type="Relationship" source="id-n-o2" target="id-n-g2"/>
+        <connection identifier="id-c-15" relationshipRef="id-rel-15" xsi:type="Relationship" source="id-n-o3" target="id-n-g3"/>
+        <connection identifier="id-c-16" relationshipRef="id-rel-16" xsi:type="Relationship" source="id-n-o4" target="id-n-g4"/>
+        <connection identifier="id-c-17" relationshipRef="id-rel-17" xsi:type="Relationship" source="id-n-r1" target="id-n-g1"/>
+        <connection identifier="id-c-18" relationshipRef="id-rel-18" xsi:type="Relationship" source="id-n-r2" target="id-n-g4"/>
+        <connection identifier="id-c-19" relationshipRef="id-rel-19" xsi:type="Relationship" source="id-n-coa1" target="id-n-o1"/>
+        <connection identifier="id-c-20" relationshipRef="id-rel-20" xsi:type="Relationship" source="id-n-coa1" target="id-n-o2"/>
+        <connection identifier="id-c-21" relationshipRef="id-rel-21" xsi:type="Relationship" source="id-n-coa1" target="id-n-o3"/>
+        <connection identifier="id-c-22" relationshipRef="id-rel-22" xsi:type="Relationship" source="id-n-coa2" target="id-n-o4"/>
+        <connection identifier="id-c-23" relationshipRef="id-rel-23" xsi:type="Relationship" source="id-n-cap1" target="id-n-coa1"/>
+        <connection identifier="id-c-24" relationshipRef="id-rel-24" xsi:type="Relationship" source="id-n-cap2" target="id-n-coa1"/>
+        <connection identifier="id-c-25" relationshipRef="id-rel-25" xsi:type="Relationship" source="id-n-cap3" target="id-n-coa1"/>
+        <connection identifier="id-c-26" relationshipRef="id-rel-26" xsi:type="Relationship" source="id-n-cap4" target="id-n-coa2"/>
+        <connection identifier="id-c-27" relationshipRef="id-rel-27" xsi:type="Relationship" source="id-n-res1" target="id-n-cap1"/>
+        <connection identifier="id-c-28" relationshipRef="id-rel-28" xsi:type="Relationship" source="id-n-res2" target="id-n-cap2"/>
+        <connection identifier="id-c-29" relationshipRef="id-rel-29" xsi:type="Relationship" source="id-n-res2" target="id-n-cap3"/>
+        <connection identifier="id-c-30" relationshipRef="id-rel-30" xsi:type="Relationship" source="id-n-res3" target="id-n-cap4"/>
+      </view>
+
+      <!-- Vista 7: Plan de Migración y Secuenciación -->
+      <view identifier="id-view-mig" xsi:type="Diagram">
+        <name xml:lang="es">07 - Vista de Plan de Migración y Secuenciación</name>
+
+        <!-- Fila 1: 4 Plateaus -->
+        <node identifier="id-n-pl0" elementRef="id-pl-0" xsi:type="Element" x="30" y="30" w="240" h="75"/>
+        <node identifier="id-n-pl1" elementRef="id-pl-1" xsi:type="Element" x="330" y="30" w="250" h="75"/>
+        <node identifier="id-n-pl2" elementRef="id-pl-2" xsi:type="Element" x="640" y="30" w="260" h="75"/>
+        <node identifier="id-n-pl3" elementRef="id-pl-3" xsi:type="Element" x="960" y="30" w="250" h="75"/>
+
+        <!-- Fila 2: 3 Gaps -->
+        <node identifier="id-n-gap1" elementRef="id-gap-1" xsi:type="Element" x="180" y="140" w="240" h="60"/>
+        <node identifier="id-n-gap2" elementRef="id-gap-2" xsi:type="Element" x="490" y="140" w="250" h="60"/>
+        <node identifier="id-n-gap3" elementRef="id-gap-3" xsi:type="Element" x="800" y="140" w="250" h="60"/>
+
+        <!-- Fila 3: Work Packages -->
+        <node identifier="id-n-wp1" elementRef="id-wp-1" xsi:type="Element" x="30" y="245" w="230" h="65"/>
+        <node identifier="id-n-wp2" elementRef="id-wp-2" xsi:type="Element" x="290" y="245" w="260" h="65"/>
+        <node identifier="id-n-wp3" elementRef="id-wp-3" xsi:type="Element" x="580" y="230" w="250" h="60"/>
+        <node identifier="id-n-wp4" elementRef="id-wp-4" xsi:type="Element" x="580" y="305" w="250" h="60"/>
+        <node identifier="id-n-wp5" elementRef="id-wp-5" xsi:type="Element" x="860" y="245" w="230" h="65"/>
+        <node identifier="id-n-wp6" elementRef="id-wp-6" xsi:type="Element" x="1120" y="245" w="250" h="65"/>
+
+        <!-- Fila 4: Deliverables -->
+        <node identifier="id-n-del1" elementRef="id-del-1" xsi:type="Element" x="30" y="405" w="240" h="60"/>
+        <node identifier="id-n-del2" elementRef="id-del-2" xsi:type="Element" x="300" y="405" w="250" h="60"/>
+        <node identifier="id-n-del3" elementRef="id-del-3" xsi:type="Element" x="580" y="405" w="260" h="60"/>
+        <node identifier="id-n-del4" elementRef="id-del-4" xsi:type="Element" x="920" y="405" w="280" h="60"/>
+
+        <!-- Conexiones Vista Migración -->
+        <connection identifier="id-cm-1" relationshipRef="id-rel-31" xsi:type="Relationship" source="id-n-pl0" target="id-n-pl1"/>
+        <connection identifier="id-cm-2" relationshipRef="id-rel-32" xsi:type="Relationship" source="id-n-pl1" target="id-n-pl2"/>
+        <connection identifier="id-cm-3" relationshipRef="id-rel-33" xsi:type="Relationship" source="id-n-pl2" target="id-n-pl3"/>
+        <connection identifier="id-cm-4" relationshipRef="id-rel-34" xsi:type="Relationship" source="id-n-pl0" target="id-n-gap1"/>
+        <connection identifier="id-cm-5" relationshipRef="id-rel-35" xsi:type="Relationship" source="id-n-gap1" target="id-n-pl1"/>
+        <connection identifier="id-cm-6" relationshipRef="id-rel-36" xsi:type="Relationship" source="id-n-pl1" target="id-n-gap2"/>
+        <connection identifier="id-cm-7" relationshipRef="id-rel-37" xsi:type="Relationship" source="id-n-gap2" target="id-n-pl2"/>
+        <connection identifier="id-cm-8" relationshipRef="id-rel-38" xsi:type="Relationship" source="id-n-pl2" target="id-n-gap3"/>
+        <connection identifier="id-cm-9" relationshipRef="id-rel-39" xsi:type="Relationship" source="id-n-gap3" target="id-n-pl3"/>
+        <connection identifier="id-cm-10" relationshipRef="id-rel-40" xsi:type="Relationship" source="id-n-wp1" target="id-n-wp2"/>
+        <connection identifier="id-cm-11" relationshipRef="id-rel-41" xsi:type="Relationship" source="id-n-wp2" target="id-n-wp3"/>
+        <connection identifier="id-cm-12" relationshipRef="id-rel-42" xsi:type="Relationship" source="id-n-wp2" target="id-n-wp4"/>
+        <connection identifier="id-cm-13" relationshipRef="id-rel-43" xsi:type="Relationship" source="id-n-wp3" target="id-n-wp5"/>
+        <connection identifier="id-cm-14" relationshipRef="id-rel-44" xsi:type="Relationship" source="id-n-wp4" target="id-n-wp5"/>
+        <connection identifier="id-cm-15" relationshipRef="id-rel-45" xsi:type="Relationship" source="id-n-wp5" target="id-n-wp6"/>
+        <connection identifier="id-cm-16" relationshipRef="id-rel-46" xsi:type="Relationship" source="id-n-wp1" target="id-n-del1"/>
+        <connection identifier="id-cm-17" relationshipRef="id-rel-47" xsi:type="Relationship" source="id-n-wp2" target="id-n-del2"/>
+        <connection identifier="id-cm-18" relationshipRef="id-rel-48" xsi:type="Relationship" source="id-n-wp3" target="id-n-del3"/>
+        <connection identifier="id-cm-19" relationshipRef="id-rel-49" xsi:type="Relationship" source="id-n-wp4" target="id-n-del3"/>
+        <connection identifier="id-cm-20" relationshipRef="id-rel-50" xsi:type="Relationship" source="id-n-wp5" target="id-n-del4"/>
+        <connection identifier="id-cm-21" relationshipRef="id-rel-51" xsi:type="Relationship" source="id-n-wp6" target="id-n-del4"/>
+        <connection identifier="id-cm-22" relationshipRef="id-rel-52" xsi:type="Relationship" source="id-n-wp2" target="id-n-pl1"/>
+        <connection identifier="id-cm-23" relationshipRef="id-rel-53" xsi:type="Relationship" source="id-n-wp3" target="id-n-pl2"/>
+        <connection identifier="id-cm-24" relationshipRef="id-rel-54" xsi:type="Relationship" source="id-n-wp4" target="id-n-pl2"/>
+        <connection identifier="id-cm-25" relationshipRef="id-rel-55" xsi:type="Relationship" source="id-n-wp6" target="id-n-pl3"/>
+      </view>
+    </diagrams>
+  </views>
+</model>
