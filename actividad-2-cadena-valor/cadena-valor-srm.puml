@@ -1,0 +1,87 @@
+@startuml
+!pragma layout smetana
+!include ../common.puml
+
+title Cadena de Valor de Porter — La Organización, S.A. (E-commerce + Plataforma SRM)
+
+top to bottom direction
+hide stereotype
+skinparam padding 6
+skinparam nodesep 14
+skinparam ranksep 16
+
+' Estilos específicos para distinguir cobertura del SRM
+skinparam rectangle<<SRMCore>> {
+  BackgroundColor #D4E6F1
+  BorderColor #1B4F72
+  BorderThickness 2
+  FontColor #154360
+}
+
+skinparam rectangle<<SRMParcial>> {
+  BackgroundColor #EBF5FB
+  BorderColor #2E86C1
+  BorderThickness 2
+  BorderStyle dashed
+  FontColor #1B4F72
+}
+
+skinparam rectangle<<SinSRM>> {
+  BackgroundColor #F4F6F7
+  BorderColor #7F8C8D
+  BorderThickness 1
+  FontColor #2C3E50
+}
+
+skinparam rectangle<<Margen>> {
+  BackgroundColor #D5F5E3
+  BorderColor #1E8449
+  BorderThickness 2
+  FontColor #145A32
+}
+
+package "ACTIVIDADES DE SOPORTE" as SOPORTE #FAFAFA {
+  rectangle "**Infraestructura de la empresa**  |  Finanzas, cumplimiento (JM-104-2021), auditoría y BI\n<size:10><i>SRM parcial: RF-07 (conciliación P6), RF-08 (reportería)  •  ERP (INT-04), SIEM (INT-07), BI (INT-06)</i></size>" as S_INFRA <<SRMParcial>>
+
+  rectangle "**Gestión del talento humano**  |  Reclutamiento, capacitación por rol y gestión de personal\n<size:10><i>Sin SRM directo  •  Active Directory / Entra ID (INT-01 / provisión RF-01.9)</i></size>" as S_RRHH <<SinSRM>>
+
+  rectangle "**Tecnología y desarrollo**  |  Plataforma e-commerce, cloud HA (99,9 %), seguridad SSO/MFA/RBAC e integraciones\n<size:10><i>SRM transversal: RF-01 (Autenticación y acceso), RF-08 (Capa semántica y API de datos)</i></size>" as S_TEC <<SRMParcial>>
+
+  rectangle "**Abastecimiento y relación con proveedores**  |  Homologación, categorías, eventos RFI/RFQ/RFP, subastas, OC y contratos\n<size:10><b>SRM CORE: RF-02, RF-03, RF-04, RF-05, RF-07  •  Procesos BPMN: P1, P2, P3, P4</b></size>" as S_ABAST <<SRMCore>>
+
+  S_INFRA -[hidden]down- S_RRHH
+  S_RRHH -[hidden]down- S_TEC
+  S_TEC -[hidden]down- S_ABAST
+}
+
+package "ACTIVIDADES PRIMARIAS" as PRIMARIAS #FAFAFA {
+  rectangle "**1. Logística de entrada**\nRecepción contra OC,\nentregas parciales y\ndocumento de entrega\n\n<size:10><b>SRM CORE: RF-06, RF-07</b></size>\n<size:10><i>Proceso BPMN: P5</i></size>" as P_ENT <<SRMCore>>
+
+  rectangle "**2. Operaciones y bodegas**\nUbicación (8 niveles),\nkardex, existencias,\nsemáforo y reorden\n\n<size:10><b>SRM CORE: RF-06, RF-03</b></size>\n<size:10><i>+ WMS</i></size>" as P_OPS <<SRMCore>>
+
+  rectangle "**3. Logística de salida**\nPicking, packing,\ndespacho y entrega\núltima milla\n\n<size:10><i>WMS / Paquetería</i></size>\n<size:10><i>(Fuera de SRM)</i></size>" as P_SAL <<SinSRM>>
+
+  rectangle "**4. Marketing y ventas**\nMarketplace, catálogo\npúblico, precios,\npagos y promociones\n\n<size:10><i>Tienda en línea / Pagos</i></size>\n<size:10><i>(Fuera de SRM)</i></size>" as P_MKT <<SinSRM>>
+
+  rectangle "**5. Servicio al cliente**\nSoporte postventa,\ndevoluciones,\ngarantías y reclamos\n\n<size:10><i>CRM / Mesa de ayuda</i></size>\n<size:10><i>(Fuera de SRM)</i></size>" as P_SERV <<SinSRM>>
+
+  rectangle "**M A R G E N**\n**y Ventaja Competitiva**\n\n• Menor costo de compra\n  (RF-04, RF-05)\n• Cero quiebres de stock\n  (RF-06.8, RF-06.9)\n• Trazabilidad y control\n  fiscal 3 vías (RF-02, RF-07)\n• Decisiones con datos\n  (BI / RF-08)" as MARGEN <<Margen>>
+
+  P_ENT -right-> P_OPS
+  P_OPS -right-> P_SAL
+  P_SAL -right-> P_MKT
+  P_MKT -right-> P_SERV
+  P_SERV -right-> MARGEN
+}
+
+S_ABAST ..> P_ENT : Habilita OC y proveedores aprobados
+
+legend bottom
+  |= Color / Borde |= Cobertura de la Plataforma SRM |
+  | <#D4E6F1> Borde sólido azul | **Cobertura CORE del SRM** (ciclo principal RF-02 a RF-07) |
+  | <#EBF5FB> Borde punteado azul | **Cobertura parcial / transversal del SRM** (RF-01, RF-07 conciliación, RF-08 BI) |
+  | <#F4F6F7> Borde gris | **Fuera del alcance directo del SRM** (ERP, WMS, Marketplace, CRM) |
+  | <#D5F5E3> Borde verde | **Margen y ventaja competitiva** impulsados por el SRM |
+endlegend
+
+@enduml
