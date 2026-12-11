@@ -1,5 +1,15 @@
 # Actividad 1 — Arquitectura Empresarial en ArchiMate
 
+## Modelo maestro
+
+`srm-modelo-maestro.exchange.xml` contiene las 7 vistas (01–07). Une las capas de P1 con la motivación y la migración de P2.
+Se genera con `python3 generar_modelo_maestro.py`, que lee `srm-motivacion-migracion.exchange.xml`.
+
+1. Archi → `File → Import → Open Exchange XML Model…` → `srm-modelo-maestro.exchange.xml`.
+2. Ajustar el layout a mano si hace falta y correr `Tools → Validate Model`.
+3. `File → Save As…` → `srm-modelo-maestro.archimate` (desde aquí se edita en Archi y ya no se regenera).
+4. `File → Export → View As Image…` para cada vista y `File → Export → Model to Open Exchange File…` para el `.zip`.
+
 Subir aquí:
 - Modelo maestro `.archimate` y exportación `.exchange.xml` (Roberto — P1)
 - Modelo parcial de Motivación/Estrategia y Migración para importar al maestro (Susana — P2)
