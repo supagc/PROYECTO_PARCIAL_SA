@@ -141,6 +141,8 @@ for i, n, _, _ in ART:
 el("art-db", "Artifact", "Esquema srm_db (PostgreSQL)")
 el("art-s3", "Artifact", "Bucket srm-documentos")
 
+ids = lambda pares: [p[0] for p in pares]
+
 # ---------------------------------------------------------------- relaciones
 R = []  # (tipo, origen, destino, nombre, accessType)
 def rel(t, s, d, n="", acc=None):
@@ -256,6 +258,8 @@ for i, _, pod, comps in ART:
     rel("Assignment", pod, i)
     for c in comps:
         rel("Realization", i, c)
+for a in ids(ART) + ["art-db", "art-s3"]:
+    rel("Aggregation", "t-loc", a)  # los artefactos viven en la nube de AWS
 rel("Assignment", "t-rds", "art-db")
 rel("Assignment", "t-s3", "art-s3")
 for d, _ in DAT:
@@ -289,7 +293,6 @@ def G(label, x, y, w, h, hijos=()):
 def fila(ids, x, y, w=170, h=55, gap=15):
     return [N(e, x + k * (w + gap), y, w, h) for k, e in enumerate(ids)]
 
-ids = lambda pares: [p[0] for p in pares]
 V = {}
 
 V["02 - Vista de Capa de Negocio"] = (
@@ -317,36 +320,41 @@ V["04 - Vista de Capa de Datos"] = (
     fila(["d-ctr", "d-fac", "d-ent", "d-ubi", "d-exi", "d-bit"], 20, 260, 190, 55, 25) +
     fila(ids(MOD), 20, 400, 160, 60, 15))
 
-pods = [N(p, 130 + k * 165, 640, 150, 65) for k, p in enumerate(ids(POD)[2:])]
+# Vista 05: cada artefacto debajo de su pod; cada nodo gestionado junto a su artefacto
+cx = lambda k: 130 + k * 165  # columna de cada pod backend
+pods = [N(p, cx(k), 640, 150, 65) for k, p in enumerate(ids(POD)[2:])]
+arts = [N(a, cx(k), 790, 150, 50) for k, a in enumerate(ids(ART)[2:])]
 V["05 - Vista de Capa de Tecnología"] = (
     [N("t-dev", 560, 20, 230, 90, [N("t-nav", 590, 50, 170, 45)]),
      N("t-net", 560, 140, 230, 50),
-     N("t-loc", 20, 220, 1500, 780, [
+     N("t-loc", 20, 220, 1660, 780, [
          N("t-alb", 590, 250, 170, 55),
          N("t-eks", 60, 340, 1440, 420, [
              N("t-nsf", 440, 380, 470, 120, [N("t-ing", 470, 420, 180, 60), N("t-fe", 700, 420, 180, 60)]),
              N("t-nsb", 100, 520, 1380, 220, [N("t-gw", 600, 545, 180, 60)] + pods)]),
-         *fila(["art-fe", "art-gw", "art-auth", "art-prov", "art-evt", "art-sub", "art-inv", "art-doc", "art-rep"],
-               60, 790, 145, 50, 15),
-         *fila(["t-redis", "t-s3", "t-rds", "art-db", "art-s3"], 60, 880, 200, 60, 40)])] +
+         *arts, N("art-gw", 1310, 790, 150, 50), N("art-fe", 1475, 790, 150, 50),
+         *fila(["t-s3", "art-s3", "t-redis", "t-rds", "art-db"], 130, 880, 200, 60, 50)])] +
     fila(["ts-lb", "ts-k8s", "ts-db", "ts-cache", "ts-obj", "ts-ntp"], 20, 1030, 230, 55, 20))
 
+# Vista 06: columnas alineadas servicio -> módulo -> artefacto -> pod (trazabilidad vertical)
+col = lambda k: 40 + k * 207
+en_cols = lambda pares, y, h: [N(e, col(k), y, 195, h) for k, e in pares]
 V["06 - Vista de Capas Integradas"] = [
     G("Motivación y estrategia (P2)", 20, 20, 1700, 110,
       fila(["id-cap-prov", "id-cap-abast", "id-cap-bod", "id-cap-bi", "id-req-ha", "id-req-sec"], 40, 50, 260, 60, 20)),
     G("Capa de negocio", 20, 150, 1700, 200,
       fila(["r-prov", "r-apr", "r-comp", "r-bod"], 300, 180, 180, 45, 30) +
       fila(ids(PROC), 40, 260, 260, 60, 20)),
-    G("Capa de aplicación", 20, 370, 1700, 330,
-      fila(ids(SRV), 40, 400, 195, 55, 12) +
-      [N("a-srm", 40, 480, 1430, 200, fila(ids(MOD)[:4], 60, 520, 340, 60, 15) +
-                                       fila(ids(MOD)[4:], 60, 600, 340, 60, 15)),
-       N("x-erp", 1500, 560, 200, 60)]),
-    G("Capa de tecnología", 20, 720, 1700, 330,
-      fila(["art-auth", "art-prov", "art-evt", "art-sub", "art-inv", "art-doc", "art-rep", "art-db"], 40, 750, 195, 50, 12) +
-      [N("t-eks", 40, 830, 1110, 200, fila(ids(POD)[2:], 60, 880, 140, 65, 12)),
-       N("t-rds", 1170, 830, 250, 60), N("t-redis", 1170, 900, 250, 60), N("ts-ntp", 1170, 970, 250, 55),
-       N("t-s3", 1450, 830, 240, 60)])]
+    G("Capa de aplicación", 20, 370, 1700, 240,
+      en_cols(enumerate(ids(SRV)), 400, 55) +
+      [N("a-srm", 30, 470, 1680, 120, en_cols(enumerate(ids(MOD)), 505, 60))]),
+    G("Capa de tecnología", 20, 630, 1700, 380,
+      en_cols([(0, "art-auth"), (1, "art-prov"), (3, "art-evt"), (4, "art-sub"), (5, "art-inv"),
+               (6, "art-doc"), (7, "art-rep")], 660, 50) +
+      [N("t-eks", 30, 740, 1680, 160, [N("t-nsb", 40, 765, 1660, 125, en_cols(
+          [(0, "t-auth"), (1, "t-sprov"), (3, "t-sevt"), (4, "t-ssub"), (5, "t-sinv"), (6, "t-sdoc"), (7, "t-srep")],
+          795, 65))])] +
+      en_cols([(0, "ts-ntp"), (1, "art-db"), (2, "t-rds"), (4, "t-redis"), (6, "t-s3")], 930, 60))]
 
 # ---------------------------------------------------------------- serializar
 def x(s):

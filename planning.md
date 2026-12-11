@@ -187,8 +187,8 @@ Criterio: se asigna por actividad completa (no se parte un diagrama entre dos pe
 
 ### Persona 1 — Arquitecto empresarial (Actividad 1) (Roberto)
 
-- [ ]  Fase 3: capas de negocio, aplicación, datos y tecnología en Archi.
-- [ ]  Fase 3: vista de capas integradas y export de vistas + `.archimate` / `.exchange.xml`.
+- [x]  Fase 3: capas de negocio, aplicación, datos y tecnología en Archi.
+- [x]  Fase 3: vista de capas integradas y export de vistas + `.archimate` / `.exchange.xml`.
 - [ ]  Fase 3: memoria de 3–5 pp. con trazabilidad.
 - [ ]  Sync con P3/P4: los 6 procesos BPMN aparecen como procesos de negocio.
 - [ ]  Sync con P5: capa de tecnología = vista física 4+1.
