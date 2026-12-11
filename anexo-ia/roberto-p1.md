@@ -1,0 +1,17 @@
+# Anexo de Uso de IA
+
+## Datos del Integrante
+* **Nombre:** Roberto Enrique Calvillo Hernández
+* **Rol:** Persona 1 — Arquitecto empresarial
+* **Actividad(es):** Actividad 1 (ArchiMate: capas de negocio, aplicación, datos, tecnología, capas integradas, modelo maestro y memoria)
+* **Herramienta(s) de IA usadas:** Claude Code (Claude Opus 5.5)
+
+---
+
+## Registro de Prompts y Validaciones
+
+| Fecha | Actividad | Prompt utilizado (resumen fiel) | Qué devolvió la IA | Qué corregimos y por qué (validación) |
+|---|---|---|---|---|
+| 2026-12-08 | Planificación (todas) | Con la skill `project-plan`: "Genera el plan de ejecución del proyecto a partir de `Proyecto-SRM-Fase-1.pdf`" (grupo de 6, diagramas en PlantUML donde el formato lo permita). | `planning.md` con un resumen, los requerimientos y la ponderación, el análisis de dónde sirve PlantUML (no para ArchiMate ni BPMN), las fases 0–6 con checklist, la división del trabajo entre 6 personas, un cronograma con puntos de sincronización, los riesgos y las skills recomendadas. | La IA advirtió que el PDF no trae el texto de RF/RNF ni la tabla de la Actividad 4; el equipo consiguió el RFP completo. Se asignó a mano el nombre de cada integrante a su Persona (P1 Roberto, P2 Susana, P3 Pakal, P4 Francisco, P5 Kimberly, P6 Velveth), y el plan se usa como checklist de avance. |
+| 2026-12-10 | Act. 1 | "Verifica el `planning.md` y compara con el proyecto para ver qué ya está hecho, yo soy persona 1." | Un inventario por tarea de la Persona 1. Ninguna estaba hecha todavía: no había modelo maestro, faltaban las vistas 02–06 y no existía la memoria. Lo ya entregado era de P2 (`srm-motivacion-migracion.exchange.xml`, vistas 01 y 07) y de P3 (BPMN P1–P3). La vista física de P5 estaba en la rama `main` y no en `develop`. | Se comprobó contra el repositorio y contra `git log --all`. Así se detectaron la divergencia entre `main` y `develop` y que los PNG de P2 no siguen la convención de nombres del `README` de la Actividad 1. Ambos puntos quedan como pendientes de coordinación. |
+| 2026-12-10 | Act. 1 | "Sí, creemos el modelo maestro en Archi. Todos los prompts que use deben ir en `anexo-ia/roberto` con la plantilla." | Un generador (`generar_modelo_maestro.py`) que crea `srm-modelo-maestro.exchange.xml`. El archivo une el modelo de P2 (motivación y migración) con las capas de negocio, aplicación, datos y tecnología y con las vistas 02 a 06. También creó este anexo. | Se validó el XML contra el XSD oficial de ArchiMate 3.1 (`archimate3_Diagram.xsd`): es válido. Se revisaron las 304 relaciones (P1 y P2) contra la tabla de relaciones permitidas de Archi (`relationships.xml`): 0 ilegales. Se corrigieron errores de la propia salida de la IA: (1) el API Gateway aparecía dos veces en la vista de tecnología; (2) *Tienda en línea* quedaba encima de dos servicios de aplicación en la vista 03; (3) un pod se salía del clúster EKS en la vista 06; (4) la *Location* AWS se dibujaba como grupo aparte en lugar de contener los nodos. Los nombres de módulos, procesos, roles, entidades e integraciones se tomaron literalmente de `glosario.md`. La capa de tecnología se copió de la vista física de P5 (`Fisica.png`: ALB, EKS, pods NestJS, RDS Multi-AZ, Redis, S3). **Pendientes detectados:** la vista física de P5 no tiene pods para RF-07 (Documentos) ni RF-08 (Reportería); se agregaron marcados como "PENDIENTE confirmar con P5". Los flujos SRM→Tienda en línea y SRM→WMS son supuestos que no vienen del RFP y hay que validarlos con el equipo. |
