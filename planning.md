@@ -189,9 +189,9 @@ Criterio: se asigna por actividad completa (no se parte un diagrama entre dos pe
 
 - [x]  Fase 3: capas de negocio, aplicación, datos y tecnología en Archi.
 - [x]  Fase 3: vista de capas integradas y export de vistas + `.archimate` / `.exchange.xml`.
-- [ ]  Fase 3: memoria de 3–5 pp. con trazabilidad.
-- [ ]  Sync con P3/P4: los 6 procesos BPMN aparecen como procesos de negocio.
-- [ ]  Sync con P5: capa de tecnología = vista física 4+1.
+- [x]  Fase 3: memoria de 3–5 pp. con trazabilidad.
+- [ ]  Sync con P3/P4: los 6 procesos BPMN aparecen como procesos de negocio. *(P1–P3 verificados: nombres y carriles → roles. Falta P4–P6, aún no están en el repo.)*
+- [x]  Sync con P5: capa de tecnología = vista física 4+1.
 
 ### Persona 2 — Coordinación, estrategia y cadena de valor (Actividad 2 + parte de 1 + informe)(susana)
 

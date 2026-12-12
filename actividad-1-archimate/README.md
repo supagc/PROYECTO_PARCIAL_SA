@@ -7,8 +7,16 @@ Se genera con `python3 generar_modelo_maestro.py`, que lee `srm-motivacion-migra
 
 1. Archi → `File → Import → Open Exchange XML Model…` → `srm-modelo-maestro.exchange.xml`.
 2. Ajustar el layout a mano si hace falta y correr `Tools → Validate Model`.
-3. `File → Save As…` → `srm-modelo-maestro.archimate` (desde aquí se edita en Archi y ya no se regenera).
+3. `File → Save As…` → `srm-modelo-maestro.archimate`. El generador es la fuente: si se cambia algo en Archi a mano, pasarlo también al `.py` o se pierde al regenerar.
 4. `File → Export → View As Image…` para cada vista y `File → Export → Model to Open Exchange File…` para el `.zip`.
+
+Sin abrir la interfaz (regenera `.archimate` y las imágenes de las 7 vistas en `html/<modelo>/images/`):
+
+```bash
+~/Descargas/Archi/Archi -application com.archimatetool.commandline.app -consoleLog -nosplash \
+  --xmlexchange.import srm-modelo-maestro.exchange.xml --saveModel srm-modelo-maestro.archimate \
+  --html.createReport /tmp/srm-html
+```
 
 Subir aquí:
 - Modelo maestro `.archimate` y exportación `.exchange.xml` (Roberto — P1)

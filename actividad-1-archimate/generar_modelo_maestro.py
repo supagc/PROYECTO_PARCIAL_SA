@@ -112,13 +112,14 @@ el("t-nsb", "Node", "Namespace srm-backend")
 el("t-ing", "SystemSoftware", "Ingress Controller (Nginx)")
 POD = [("t-fe", "Pod: React Frontend (Nginx)"), ("t-gw", "Pod: API Gateway (NestJS)"),
        ("t-auth", "Pod: Auth Service (JWT)"), ("t-sprov", "Pod: Svc Proveedores (NestJS)"),
+       ("t-scat", "Pod: Svc Catálogo (NestJS)"),
        ("t-sevt", "Pod: Svc Eventos (NestJS)"), ("t-ssub", "Pod: Svc Subastas (NestJS + WS)"),
-       ("t-sinv", "Pod: Svc Inventario (NestJS)")]
-# ponytail: estos dos pods no están en la vista física de P5; confirmar con Kimberly o quitarlos.
-POD += [("t-sdoc", "Pod: Svc Documentos (NestJS)"), ("t-srep", "Pod: Svc Reportería (NestJS)")]
-for i, n in POD:
-    el(i, "SystemSoftware", n, "PENDIENTE confirmar con P5." if i in ("t-sdoc", "t-srep") else "")
+       ("t-sinv", "Pod: Svc Inventario (NestJS)"),
+       ("t-sdoc", "Pod: Svc Documentos (NestJS)"), ("t-srep", "Pod: Svc Reportería (NestJS)")]
+for i, n in POD:  # Catálogo, Documentos y Reportería: listados en actividad-4-arquitectura-4mas1/README.md
+    el(i, "SystemSoftware", n)
 el("t-rds", "Node", "RDS PostgreSQL (Multi-AZ)")
+el("t-rdsr", "Node", "RDS PostgreSQL (réplica de lectura)", "RF-08.4/RF-08.5: Svc Reportería solo lee de aquí (trazabilidad 4+1).")
 el("t-redis", "Node", "ElastiCache Redis (Pub/Sub subastas)")
 el("t-s3", "Node", "Amazon S3 (Documentos PDF)")
 el("ts-lb", "TechnologyService", "Balanceo de carga y terminación TLS")
@@ -127,10 +128,12 @@ el("ts-db", "TechnologyService", "BD relacional Multi-AZ con respaldos (RPO <= 1
 el("ts-cache", "TechnologyService", "Caché y pub/sub en tiempo real")
 el("ts-obj", "TechnologyService", "Almacenamiento de objetos cifrado (AES-256)", "RNF-02.")
 el("ts-ntp", "TechnologyService", "Sincronización de tiempo NTP (UTC-6)", "RNF-13.")
+el("ts-rr", "TechnologyService", "Réplica de lectura para analítica", "RF-08.5: consultas de BI sin cargar la BD transaccional.")
 ART = [("art-fe", "srm-frontend (imagen)", "t-fe", ["a-srm"]),
        ("art-gw", "srm-api-gateway (imagen)", "t-gw", ["a-srm"]),
        ("art-auth", "srm-auth (imagen)", "t-auth", ["m1"]),
-       ("art-prov", "srm-proveedores (imagen)", "t-sprov", ["m2", "m3"]),
+       ("art-prov", "srm-proveedores (imagen)", "t-sprov", ["m2"]),
+       ("art-cat", "srm-catalogo (imagen)", "t-scat", ["m3"]),
        ("art-evt", "srm-eventos (imagen)", "t-sevt", ["m4"]),
        ("art-sub", "srm-subastas (imagen)", "t-ssub", ["m5"]),
        ("art-inv", "srm-inventario (imagen)", "t-sinv", ["m6"]),
@@ -154,7 +157,8 @@ for r in ("r-apr", "r-comp", "r-bod", "r-sol", "r-adm", "r-aud", "r-ana"):
 for f, ps in (("f-abast", "p1 p2 p3 p4"), ("f-log", "p5"), ("f-infra", "p6")):
     for p in ps.split():
         rel("Composition", f, p)
-for r, ps in (("r-prov", "p1 p3 p6"), ("r-apr", "p1 p2 p4"), ("r-comp", "p2 p3 p4"), ("r-bod", "p5")):
+# roles = carriles/piscinas de los BPMN de P3 (P1-P3); P4-P6 según glosario hasta que P4 los suba
+for r, ps in (("r-prov", "p1 p2 p3 p6"), ("r-apr", "p1 p2 p3 p4"), ("r-comp", "p1 p2 p3 p4"), ("r-bod", "p5")):
     for p in ps.split():
         rel("Assignment", r, p)
 rel("Association", "r-sol", "ev-nec", "origina")
@@ -232,7 +236,7 @@ for a, b, n in (("d-prov", "d-cat", "N:M"), ("d-prov", "d-ofe", ""), ("d-ctr", "
 rel("Composition", "t-dev", "t-nav")
 rel("Association", "t-net", "t-dev")
 rel("Association", "t-net", "t-alb")
-for n in ("t-alb", "t-eks", "t-rds", "t-redis", "t-s3"):
+for n in ("t-alb", "t-eks", "t-rds", "t-rdsr", "t-redis", "t-s3"):
     rel("Aggregation", "t-loc", n)
 rel("Composition", "t-eks", "t-nsf")
 rel("Composition", "t-eks", "t-nsb")
@@ -243,16 +247,18 @@ for p, _ in POD[1:]:
 rel("Flow", "t-alb", "t-ing", "TCP:80")
 rel("Flow", "t-ing", "t-fe", "HTTP")
 rel("Flow", "t-fe", "t-gw", "API REST")
-for p in ("t-auth", "t-sprov", "t-sevt", "t-sinv", "t-sdoc", "t-srep"):
+for p in ("t-auth", "t-sprov", "t-scat", "t-sevt", "t-sinv", "t-sdoc", "t-srep"):
     rel("Flow", "t-gw", p, "gRPC/REST")
 rel("Flow", "t-gw", "t-ssub", "WebSocket")
-for p in ("t-auth", "t-sprov", "t-sevt", "t-sinv", "t-sdoc", "t-srep"):
+for p in ("t-auth", "t-sprov", "t-scat", "t-sevt", "t-sinv", "t-sdoc"):
     rel("Flow", p, "t-rds", "TCP:5432")
+rel("Flow", "t-srep", "t-rdsr", "TCP:5432 (solo lectura)")
+rel("Flow", "t-rds", "t-rdsr", "replicación asíncrona")
 rel("Flow", "t-ssub", "t-redis", "TCP:6379")
 rel("Flow", "t-sprov", "t-s3", "HTTPS:443")
 rel("Flow", "t-sdoc", "t-s3", "HTTPS:443")
 for n, s in (("t-alb", "ts-lb"), ("t-eks", "ts-k8s"), ("t-rds", "ts-db"), ("t-redis", "ts-cache"),
-             ("t-s3", "ts-obj"), ("t-eks", "ts-ntp")):
+             ("t-s3", "ts-obj"), ("t-eks", "ts-ntp"), ("t-rdsr", "ts-rr")):
     rel("Realization", n, s)
 for i, _, pod, comps in ART:
     rel("Assignment", pod, i)
@@ -267,7 +273,7 @@ for d, _ in DAT:
 rel("Realization", "art-s3", "d-fac")
 rel("Realization", "art-s3", "d-ctr")
 for s, c in (("ts-lb", "a-srm"), ("ts-k8s", "a-srm"), ("ts-db", "a-srm"), ("ts-cache", "m5"),
-             ("ts-obj", "m7"), ("ts-ntp", "m4"), ("ts-ntp", "m5")):
+             ("ts-obj", "m7"), ("ts-ntp", "m4"), ("ts-ntp", "m5"), ("ts-rr", "m8")):
     rel("Serving", s, c)
 
 # Enlaces con el modelo de P2 (motivación, estrategia, migración)
@@ -327,14 +333,14 @@ arts = [N(a, cx(k), 790, 150, 50) for k, a in enumerate(ids(ART)[2:])]
 V["05 - Vista de Capa de Tecnología"] = (
     [N("t-dev", 560, 20, 230, 90, [N("t-nav", 590, 50, 170, 45)]),
      N("t-net", 560, 140, 230, 50),
-     N("t-loc", 20, 220, 1660, 780, [
+     N("t-loc", 20, 220, 1800, 780, [
          N("t-alb", 590, 250, 170, 55),
          N("t-eks", 60, 340, 1440, 420, [
              N("t-nsf", 440, 380, 470, 120, [N("t-ing", 470, 420, 180, 60), N("t-fe", 700, 420, 180, 60)]),
              N("t-nsb", 100, 520, 1380, 220, [N("t-gw", 600, 545, 180, 60)] + pods)]),
-         *arts, N("art-gw", 1310, 790, 150, 50), N("art-fe", 1475, 790, 150, 50),
-         *fila(["t-s3", "art-s3", "t-redis", "t-rds", "art-db"], 130, 880, 200, 60, 50)])] +
-    fila(["ts-lb", "ts-k8s", "ts-db", "ts-cache", "ts-obj", "ts-ntp"], 20, 1030, 230, 55, 20))
+         *arts, N("art-gw", 1460, 790, 150, 50), N("art-fe", 1625, 790, 150, 50),
+         *fila(["t-s3", "art-s3", "t-redis", "art-db", "t-rds", "t-rdsr"], 130, 880, 200, 60, 50)])] +
+    fila(["ts-lb", "ts-k8s", "ts-db", "ts-cache", "ts-obj", "ts-ntp", "ts-rr"], 20, 1030, 230, 55, 20))
 
 # Vista 06: columnas alineadas servicio -> módulo -> artefacto -> pod (trazabilidad vertical)
 col = lambda k: 40 + k * 207
@@ -349,12 +355,12 @@ V["06 - Vista de Capas Integradas"] = [
       en_cols(enumerate(ids(SRV)), 400, 55) +
       [N("a-srm", 30, 470, 1680, 120, en_cols(enumerate(ids(MOD)), 505, 60))]),
     G("Capa de tecnología", 20, 630, 1700, 380,
-      en_cols([(0, "art-auth"), (1, "art-prov"), (3, "art-evt"), (4, "art-sub"), (5, "art-inv"),
+      en_cols([(0, "art-auth"), (1, "art-prov"), (2, "art-cat"), (3, "art-evt"), (4, "art-sub"), (5, "art-inv"),
                (6, "art-doc"), (7, "art-rep")], 660, 50) +
       [N("t-eks", 30, 740, 1680, 160, [N("t-nsb", 40, 765, 1660, 125, en_cols(
-          [(0, "t-auth"), (1, "t-sprov"), (3, "t-sevt"), (4, "t-ssub"), (5, "t-sinv"), (6, "t-sdoc"), (7, "t-srep")],
+          [(0, "t-auth"), (1, "t-sprov"), (2, "t-scat"), (3, "t-sevt"), (4, "t-ssub"), (5, "t-sinv"), (6, "t-sdoc"), (7, "t-srep")],
           795, 65))])] +
-      en_cols([(0, "ts-ntp"), (1, "art-db"), (2, "t-rds"), (4, "t-redis"), (6, "t-s3")], 930, 60))]
+      en_cols([(0, "ts-ntp"), (1, "art-db"), (2, "t-rds"), (4, "t-redis"), (3, "t-rdsr"), (6, "t-s3")], 930, 60))]
 
 # ---------------------------------------------------------------- serializar
 def x(s):
