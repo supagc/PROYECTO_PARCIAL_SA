@@ -3,6 +3,7 @@
 **Curso:** Software Avanzado  
 **Caso de Estudio:** La Organización, S.A. (E-commerce tipo Amazon — Plataforma SRM)  
 **Fecha de entrega:** Sábado 12 de diciembre de 2026 
+
 **Repositorio:** https://github.com/supagc/PROYECTO_PARCIAL_SA/tree/main
 
 ---
@@ -12,11 +13,11 @@
 | # | Integrante | Rol en el proyecto | Entregables principales |
 |---|---|---|---|
 | 1 | **Roberto Enrique Calvillo Hernández** | Persona 1 — Arquitecto empresarial | Actividad 1: Capas de Negocio, Aplicación, Datos, Tecnología, Vista Integrada, modelo maestro `.archimate`/`.exchange.xml` y memoria |
-| 2 | **Susana González** | Persona 2 — Coordinación, estrategia y cadena de valor | Fase 0 (`glosario.md`, `common.puml`, estructura), Actividad 1 (Motivación/Estrategia y Migración), Actividad 2 (Cadena de Valor), Fase 6 (Informe final, Anexo IA consolidado y `.zip`) |
+| 2 | **Susana Paola González Contreras** | Persona 2 — Coordinación, estrategia y cadena de valor | Fase 0 (`glosario.md`, `common.puml`, estructura), Actividad 1 (Motivación/Estrategia y Migración), Actividad 2 (Cadena de Valor), Fase 6 (Informe final, Anexo IA consolidado y `.zip`) |
 | 3 | **Pakal B’alam Rodriguez Espantzay** | Persona 3 — Modelador de procesos BPMN I y DMN | Actividad 3: Plantilla BPMN, procesos P1–P3, tabla DMN `aprobacion-por-monto.dmn` y descripciones P1–P3 |
 | 4 | **Francisco Javier Cetino Méndez** | Persona 4 — Modelador de procesos BPMN II y Ejecución | Actividad 3: Entorno Camunda 8.8, procesos P4–P6, despliegue + ejecución de instancia completada (`Completed`) y fichas P4–P6 |
 | 5 | **Kimberly Julissa Estupe Chen** | Persona 5 — Arquitecto de software 4+1 | Actividad 4: Vistas de Escenarios, Lógica, Desarrollo, Procesos y Física (`.svg`/`.png`), tabla de trazabilidad y explicaciones |
-| 6 | **Velveth [Completar apellido]** | Persona 6 — Arquitecto de estilos de software | Actividad 5: Cinco estilos arquitectónicos (Monolítica, Microservicios, Hexagonal, Tres capas y Cebolla), tabla comparativa y recomendación |
+| 6 | **Velveth** | Persona 6 — Arquitecto de estilos de software | Actividad 5: Cinco estilos arquitectónicos (Monolítica, Microservicios, Hexagonal, Tres capas y Cebolla), tabla comparativa y recomendación |
 
 ---
 
@@ -39,7 +40,7 @@
 
 ## 1.1 Alcance y decisiones generales
 
-El modelo describe a **La Organización, S.A.**, un *e-commerce* tipo *marketplace* con catálogo, logística y bodegas. La **Plataforma SRM** se ubica en la capa de aplicación junto a los demás sistemas del ecosistema: Tienda en línea, Pasarela de pagos, Sistema Financiero (ERP), WMS, Almacén de datos y BI, y SIEM. Cubre el ciclo completo de abastecimiento desde el alta del proveedor hasta la conciliación documental de facturas. **La contabilización y el pago de facturas quedan fuera del alcance del SRM** y permanecen en el ERP (`INT-04`).
+El modelo describe a La Organización, S.A., un e-commerce tipo marketplace con catálogo, logística y bodegas. La Plataforma SRM se ubica en la capa de aplicación junto a los demás sistemas del ecosistema: Tienda en línea, Pasarela de pagos, Sistema Financiero (ERP), WMS, Almacén de datos y BI, y SIEM. Cubre el ciclo completo de abastecimiento desde el alta del proveedor hasta la conciliación documental de facturas. La contabilización y el pago de facturas quedan fuera del alcance del SRM y permanecen en el ERP (`INT-04`).
 
 Decisiones rectoras:
 1. **Un solo modelo maestro:** Las 7 vistas son proyecciones de un único repositorio de elementos, por lo que la trazabilidad entre capas son relaciones reales del modelo.
@@ -50,7 +51,7 @@ Decisiones rectoras:
 
 La arquitectura responde a tres *drivers*: (1) eficiencia y reducción de costos de abastecimiento, (2) continuidad de surtido en el *marketplace*, y (3) cumplimiento normativo (Resolución JM-104-2021 y Régimen FEL de la SAT) y transparencia. El diagnóstico (*Assessment*) evidencia que el esquema actual en hojas de cálculo y gestor documental interno genera duplicidad de registros, lentitud en aprobaciones y baja trazabilidad.
 
-Se definieron dos **cursos de acción** (*Adoptar Plataforma SRM integrada al ecosistema e-commerce y ERP* y *Habilitar analítica autoservicio e integración continua con BI/DWH*), materializados en cuatro **capacidades de negocio** y respaldados por presupuesto TCO a 5 años, equipo multidisciplinario e infraestructura Cloud HA multi-zona.
+Se definieron dos cursos de acción (*Adoptar Plataforma SRM integrada al ecosistema e-commerce y ERP* y *Habilitar analítica autoservicio e integración continua con BI/DWH*), materializados en cuatro capacidades de negocio y respaldados por presupuesto TCO a 5 años, equipo multidisciplinario e infraestructura Cloud HA multi-zona.
 
 ### Objetivos estratégicos e indicadores medibles (5 KPIs)
 
