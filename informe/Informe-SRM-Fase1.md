@@ -17,7 +17,7 @@
 | 3 | **Pakal B’alam Rodriguez Espantzay** | Persona 3 — Modelador de procesos BPMN I y DMN | Actividad 3: Plantilla BPMN, procesos P1–P3, tabla DMN `aprobacion-por-monto.dmn` y descripciones P1–P3 |
 | 4 | **Francisco Javier Cetino Méndez** | Persona 4 — Modelador de procesos BPMN II y Ejecución | Actividad 3: Entorno Camunda 8.8, procesos P4–P6, despliegue + ejecución de instancia completada (`Completed`) y fichas P4–P6 |
 | 5 | **Kimberly Julissa Estupe Chen** | Persona 5 — Arquitecto de software 4+1 | Actividad 4: Vistas de Escenarios, Lógica, Desarrollo, Procesos y Física (`.svg`/`.png`), tabla de trazabilidad y explicaciones |
-| 6 | **Velveth** | Persona 6 — Arquitecto de estilos de software | Actividad 5: Cinco estilos arquitectónicos (Monolítica, Microservicios, Hexagonal, Tres capas y Cebolla), tabla comparativa y recomendación |
+| 6 | **Velveth Nayely Pérez Yas** | Persona 6 — Arquitecto de estilos de software | Actividad 5: Cinco estilos arquitectónicos (Monolítica, Microservicios, Hexagonal, Tres capas y Cebolla), diagramas de componentes/secuencia, tabla comparativa y recomendación |
 
 ---
 
@@ -325,14 +325,160 @@ Detalla la topología de despliegue en la nube (AWS VPC Multi-AZ): balanceador d
 
 # Actividad 5 — Cinco Estilos Arquitectónicos para el SRM
 
-> **[PENDIENTE DE INTEGRACIÓN — Velveth (Persona 6)]:**  
-> Insertar aquí al recibir la entrega de Actividad 5:
-> 1. **Estilo Monolítico** (diagrama de componentes + flujo cotización antes del cierre + 4 puntos obligatorios)
-> 2. **Estilo Microservicios** (diagrama + flujo + 4 puntos)
-> 3. **Estilo Hexagonal (Puertos y Adaptadores)** (diagrama + flujo + 4 puntos)
-> 4. **Estilo Tres Capas** (diagrama + flujo + 4 puntos)
-> 5. **Estilo Cebolla (Onion)** (diagrama + flujo + 4 puntos)
-> 6. **Tabla comparativa** (acoplamiento, escalabilidad, complejidad operativa, facilidad de prueba, tiempo de entrega, costo) + **Recomendación justificada con RNF concretos**.
+> **Fuentes editables:** `actividad-5-estilos-arquitectonicos/Estilos arquitectonicos.drawio` (5 diagramas de componentes) y `actividad-5-estilos-arquitectonicos/Diagramas de secuencia/*.puml` (5 secuencias complementarias).
+
+La plataforma de Gestión de Relaciones con Proveedores (SRM) se analiza mediante cinco alternativas arquitectónicas: **monolítica, microservicios, hexagonal, tres capas y cebolla**. El propósito es comparar la organización de los componentes, las dependencias entre ellos y la distribución de responsabilidades, considerando los requerimientos funcionales y no funcionales del RFP de La Organización, S.A. y las decisiones de referencia de la arquitectura 4+1 (Actividad 4).
+
+## 5.0 Base común y escenario de evaluación
+
+Las cinco alternativas conservan los ocho módulos del glosario (`RF-01` a `RF-08`), `React + Vite` para la interfaz web, `NestJS` para el backend, `Nginx` como proxy inverso, `PostgreSQL` para la base de datos, `Amazon ElastiCache (Redis)` para sesiones, caché y Pub/Sub de subastas, y `Amazon S3` para documentos. `RabbitMQ` se incorpora únicamente en microservicios como bus de eventos. En cuatro estilos, PostgreSQL utiliza una base principal para escrituras/lecturas consistentes y una réplica de solo lectura (*Read Replica*) para reportería y BI; microservicios propone un modelo de lectura consolidado alimentado por eventos (`RF-08.4`–`RF-08.6`).
+
+**Escenario común de evaluación:** registro de una nueva versión de cotización antes del cierre del evento (`RF-04.3`–`RF-04.8`, `RNF-13`). Se verifica sesión, permisos, habilitación del proveedor y estado del evento con la hora oficial sincronizada por NTP mediante validación inicial (`t1`) y definitiva (`t2`) en la base principal. La caché y la réplica de lectura nunca se usan para validar el cierre, las ofertas no se almacenan en caché y la auditoría se exporta al SIEM sin divulgar el contenido de las ofertas (`RNF-06`).
+
+---
+
+## 5.1 Arquitectura Monolítica
+
+### Organización de los módulos
+Integra los ocho módulos funcionales dentro de una única aplicación `NestJS` (una sola unidad de despliegue del backend). Los módulos se comunican mediante invocaciones locales y comparten el acceso a datos centralizado (repositorios, consultas de reportería y almacenamiento documental).
+
+![Diagrama de componentes — Arquitectura Monolítica](../actividad-5-estilos-arquitectonicos/01-Monol%C3%ADtico.png)
+
+### Caché, sesiones, lectura/escritura y proxy inverso
+* **Caché:** `Amazon ElastiCache (Redis)`, usada por `Gestión de categorías` y `Gestión de eventos` (sin almacenar ofertas).
+* **Sesiones:** `Redis`, administradas por `Autenticación y acceso`.
+* **Separación lectura/escritura:** los módulos de negocio operan sobre la base principal de PostgreSQL; `Reportería e información` y BI consultan la *Read Replica*.
+* **Proxy inverso:** `Nginx` recibe las solicitudes de la interfaz web y las enruta a la aplicación `NestJS`. `Gestión de subastas` usa `Redis Pub/Sub` (`RF-05.14`) y los documentos se alojan en `Amazon S3`.
+
+### Flujo de una petición completa
+El proveedor envía la solicitud vía `Nginx`; `Gestión de eventos` valida sesión/permisos con `Autenticación y acceso`, consulta al proveedor en `Portal de proveedores` y verifica habilitación y cierre en la base principal. `Gestión de documentos` guarda archivos en `S3` (devolviendo referencia y hash) y los repositorios compartidos ejecutan una transacción local para validar definitivamente el cierre y registrar la nueva versión, devolviendo acuse o descartando temporales si venció el plazo, con registro en bitácora hacia el SIEM.
+
+![Diagrama de secuencia — Arquitectura Monolítica](../actividad-5-estilos-arquitectonicos/Diagramas%20de%20secuencia/01-monolitica.png)
+
+### Ventajas, desventajas y riesgos frente a los RNF
+* **Ventajas:** invocaciones locales de baja latencia, transacciones locales simples, menor complejidad operativa y pruebas de integración directas.
+* **Desventajas:** mayor acoplamiento por persistencia compartida, redespliegue completo ante cambios y escalado conjunto del backend.
+* **Riesgos RNF:** *Disponibilidad (`RNF-08`/`09`)* — falla del backend afecta todos los módulos (mitigar con múltiples instancias y sesiones en Redis); *Picos de carga (`RNF-12`)* — competencia de recursos al cierre (escalar todo el backend y dimensionar PostgreSQL); *Seguridad (`RNF-02`/`05`/`06`)* — vulnerabilidad impacta recursos compartidos (RBAC, cifrado y SIEM); *Plan de salida (`RNF-15`/`16`)* — exportación centralizada más simple, validando integridad de relaciones y borrado certificado.
+
+---
+
+## 5.2 Arquitectura de Microservicios
+
+### Organización de los módulos
+Los ocho módulos se despliegan como microservicios independientes con persistencia bajo propiedad exclusiva (base/esquema PostgreSQL propio sin consultas cruzadas). Un `API Gateway` en `NestJS` expone las interfaces y coordina el flujo síncrono, mientras `RabbitMQ` transporta eventos asíncronos hacia el modelo de lectura consolidado de `Reportería e información`.
+
+![Diagrama de componentes — Arquitectura de Microservicios](../actividad-5-estilos-arquitectonicos/02-Microservicios.png)
+
+### Caché, sesiones, lectura/escritura y proxy inverso
+* **Caché:** `Redis`, usada por `Gestión de categorías` y `Gestión de eventos` (sin ofertas).
+* **Sesiones:** `Redis`, gestionadas por `Autenticación y acceso`.
+* **Separación lectura/escritura:** cada servicio escribe/lee en su propio esquema PostgreSQL; `Reportería e información` mantiene un modelo de lectura consolidado alimentado por eventos en `RabbitMQ` (sustituyendo la *Read Replica* convencional para BI).
+* **Proxy inverso:** `Nginx` enruta hacia el `API Gateway`. `Gestión de subastas` utiliza `Redis Pub/Sub` para tiempo real.
+
+### Flujo de una petición completa
+`Nginx` enruta al `API Gateway`, que invoca `Autenticación y acceso`, `Portal de proveedores` y `Gestión de eventos` para la validación inicial. `Gestión de documentos` almacena los archivos en `S3` y devuelve referencias y hash. `Gestión de eventos` valida definitivamente el cierre en una transacción local sobre su esquema; si se rechaza, el Gateway solicita descartar archivos temporales; si se confirma, devuelve el acuse y publica un evento en `RabbitMQ` para actualizar Reportería (solo metadatos antes del cierre), exportando auditoría al SIEM.
+
+![Diagrama de secuencia — Arquitectura de Microservicios](../actividad-5-estilos-arquitectonicos/Diagramas%20de%20secuencia/02-microservicios.png)
+
+### Ventajas, desventajas y riesgos frente a los RNF
+* **Ventajas:** despliegue y escalado independiente por servicio, propiedad de datos y aislamiento de fallos.
+* **Desventajas:** mayor complejidad en comunicación distribuida, coordinación de datos, pruebas de integración, observabilidad y administración de `RabbitMQ`.
+* **Riesgos RNF:** *Disponibilidad (`RNF-08`/`09`)* — falla del Gateway o servicio crítico interrumpe la cotización (múltiples instancias y *timeouts*); *Picos de carga (`RNF-12`)* — escalado selectivo de Eventos/Documentos/Subastas, vigilando saturación en Gateway/PostgreSQL/RabbitMQ; *Seguridad (`RNF-02`/`05`/`06`)* — mayor superficie de red (cifrado entre servicios, mínimo privilegio y bitácoras consolidadas en SIEM); *Plan de salida (`RNF-15`/`16`)* — requiere exportación coordinada preservando identificadores entre esquemas y mayor esfuerzo en despliegues *on-premises*.
+
+---
+
+## 5.3 Arquitectura Hexagonal (Puertos y Adaptadores)
+
+### Organización de los módulos
+Ubica las reglas de negocio y los ocho módulos como casos de uso dentro de un núcleo independiente de la infraestructura. Toda interacción externa pasa por **puertos** definidos por el núcleo (`IComandos`, `IConsultas`, `ITareas`, `IRepositorio`, `ILectura`, `ISesiones`, `ICaché`, `IDifusión`, `IAlmacenObjetos`, `IReloj`, `IBitácora`) e implementados por **adaptadores** primarios (`NestJS REST/WebSocket`, planificador) y secundarios (`PostgreSQL`, `Redis`, `S3`, `NTP`, `AD/Google`, `ERP`, `SIEM`). Las dependencias apuntan hacia el núcleo.
+
+![Diagrama de componentes — Arquitectura Hexagonal](../actividad-5-estilos-arquitectonicos/03-Hexagonal.png)
+
+### Caché, sesiones, lectura/escritura y proxy inverso
+* **Caché y sesiones:** `Redis` accedido vía `ICaché` e `ISesiones` (adaptador Redis).
+* **Separación lectura/escritura:** el adaptador PostgreSQL implementa `IRepositorio` (base principal) e `ILectura` (*Read Replica* para Reportería y BI).
+* **Proxy inverso:** `Nginx` dirige peticiones al adaptador web primario, que invoca el núcleo vía puertos de entrada.
+
+### Flujo de una petición completa
+`Nginx` entrega al adaptador web → caso de uso `Gestión de eventos` (`IComandos`) → valida sesión (`ISesiones`), proveedor/evento (`IRepositorio`) y hora oficial (`IReloj`). `Gestión de documentos` guarda en `S3` vía `IAlmacenObjetos`; el dominio construye la versión e `IRepositorio` ejecuta la validación definitiva y transacción en PostgreSQL, registrando auditoría vía `IBitácora`.
+
+![Diagrama de secuencia — Arquitectura Hexagonal](../actividad-5-estilos-arquitectonicos/Diagramas%20de%20secuencia/03-hexagonal.png)
+
+### Ventajas, desventajas y riesgos frente a los RNF
+* **Ventajas:** alta facilidad de prueba del núcleo mediante adaptadores simulados (ej. reloj de prueba) y sustitución limpia de tecnologías sin alterar casos de uso.
+* **Desventajas:** mayor esfuerzo en definición de puertos/adaptadores y escalado conjunto al compartir despliegue del backend en esta variante.
+* **Riesgos RNF:** *Disponibilidad (`RNF-08`/`09`)* — replicar instancias del backend y probar recuperación de adaptadores críticos; *Picos de carga (`RNF-12`)* — dimensionar PostgreSQL y S3; *Seguridad (`RNF-02`/`05`/`06`)* — verificar autorización y cifrado en implementaciones de adaptadores; *Plan de salida (`RNF-15`/`16`)* — los adaptadores facilitan cambiar tecnología, exigiendo pruebas de compatibilidad y borrado certificado.
+
+---
+
+## 5.4 Arquitectura de Tres Capas
+
+### Organización de los módulos
+Organiza el SRM en tres capas lógicas dentro de una unidad de despliegue del backend: **Presentación** (`React + Vite`, controladores REST y canal WebSocket), **Lógica de negocio** (los ocho módulos y sus reglas) y **Acceso a datos** (repositorios, gestores de sesiones/documentos, clientes de caché/Pub-Sub y conectores externos/NTP). Las dependencias descienden estrictamente de Presentación → Negocio → Acceso a datos.
+
+![Diagrama de componentes — Arquitectura de Tres Capas](../actividad-5-estilos-arquitectonicos/04-Tres%20capas.png)
+
+### Caché, sesiones, lectura/escritura y proxy inverso
+* **Caché y sesiones:** `Redis`, encapsulados en Acceso a datos tras `ICaché` e `ISesiones`.
+* **Separación lectura/escritura:** repositorios de escritura/lectura consistente apuntan a la base principal; repositorios de lectura (`Reportería`) y BI apuntan a la *Read Replica*.
+* **Proxy inverso:** `Nginx` dirige tráfico hacia la capa de presentación (sin acceso directo de presentación a los almacenes de datos).
+
+### Flujo de una petición completa
+`Nginx` → controladores REST (Presentación) → `Gestión de eventos` vía `INegocio` → valida sesión, proveedor, evento y hora oficial mediante Acceso a datos → `Gestión de documentos` guarda en `S3` → los repositorios ejecutan validación definitiva e inserción transaccional → retorna acuse por Negocio y Presentación (o descarta temporales si venció el cierre) y registra auditoría.
+
+![Diagrama de secuencia — Arquitectura de Tres Capas](../actividad-5-estilos-arquitectonicos/Diagramas%20de%20secuencia/04-tres-capas.png)
+
+### Ventajas, desventajas y riesgos frente a los RNF
+* **Ventajas:** estructura convencional, mantenimiento claro, pruebas por capa y baja complejidad operativa.
+* **Desventajas:** acoplamiento descendente (cambios en interfaces de acceso a datos impactan la lógica de negocio) y sin escalado independiente por módulo.
+* **Riesgos RNF:** *Disponibilidad (`RNF-08`/`09`)* — replicación del backend y recuperación de BD; *Picos de carga (`RNF-12`)* — posible saturación en Acceso a datos/PostgreSQL; *Seguridad (`RNF-02`/`05`/`06`)* — impedir acceso directo a persistencia que omita reglas de negocio; *Plan de salida (`RNF-15`/`16`)* — acceso centralizado facilita exportación, pero cambiar tecnología de datos impacta interfaces de negocio.
+
+---
+
+## 5.5 Arquitectura Cebolla (Onion)
+
+### Organización de los módulos
+Estructura el software en **cuatro anillos concéntricos** con todas las dependencias de código apuntando hacia el centro: (1) **Modelo de dominio** (entidades como `Evento` y `Oferta`, objetos de valor), (2) **Servicios de dominio** + contratos `IRepositorio` e `IReloj`, (3) **Capa de aplicación** (los ocho módulos como casos de uso y contratos `ISesiones`, `ICaché`, `IAlmacenObjetos`, `IBitácora`, `IConsultaLectura`, `IDifusión`), y (4) **Infraestructura y presentación** (adaptadores web, PostgreSQL, Redis, S3, integraciones). A diferencia de la hexagonal, enfatiza la separación explícita entre modelo de dominio, servicios de dominio y casos de uso.
+
+![Diagrama de componentes — Arquitectura Cebolla](../actividad-5-estilos-arquitectonicos/05-Cebolla.png)
+
+### Caché, sesiones, lectura/escritura y proxy inverso
+* **Caché y sesiones:** `Redis`, implementando `ICaché` e `ISesiones` en el anillo exterior.
+* **Separación lectura/escritura:** el adaptador PostgreSQL implementa `IRepositorio` (definido en dominio → base principal) e `IConsultaLectura` (definido en aplicación → *Read Replica* para Reportería/BI).
+* **Proxy inverso:** `Nginx` fuera de los anillos, dirigiendo tráfico al adaptador web del anillo exterior.
+
+### Flujo de una petición completa
+`Nginx` → adaptador web (anillo exterior) → `Gestión de eventos` (aplicación) → valida sesión/permisos y consulta proveedor/evento → **servicios de dominio** obtienen hora vía `IReloj` y aplican reglas del modelo de dominio → `Gestión de documentos` guarda archivos en `S3` → servicios de dominio crean la versión e `IRepositorio` ejecuta la transacción definitiva en PostgreSQL → retorna acuse y registra auditoría (`IBitácora`).
+
+![Diagrama de secuencia — Arquitectura Cebolla](../actividad-5-estilos-arquitectonicos/Diagramas%20de%20secuencia/05-cebolla.png)
+
+### Ventajas, desventajas y riesgos frente a los RNF
+* **Ventajas:** máximo aislamiento del modelo y reglas de dominio para pruebas unitarias, alta mantenibilidad y facilidad para sustituir infraestructura externa.
+* **Desventajas:** mayor esfuerzo inicial de diseño en cuatro anillos y escalado conjunto del backend en esta variante.
+* **Riesgos RNF:** *Disponibilidad (`RNF-08`/`09`)* — instancias replicadas y recuperación de dependencias; *Picos de carga (`RNF-12`)* — dimensionamiento conjunto del backend y BD; *Seguridad (`RNF-02`/`05`/`06`)* — auditar contratos de seguridad en el anillo exterior; *Plan de salida (`RNF-15`/`16`)* — infraestructura desacoplada facilita reemplazo tecnológico con pruebas de integridad y borrado certificado.
+
+---
+
+## 5.6 Tabla Comparativa de los Cinco Estilos
+
+| Criterio | Monolítica | Microservicios | Hexagonal | Tres capas | Cebolla |
+|---|---|---|---|---|---|
+| **Acoplamiento** | Alto entre módulos y persistencia compartida. | Menor entre servicios; depende de contratos y eventos. | Medio-bajo respecto a infraestructura (mismo proceso). | Medio-alto por dependencias descendentes. | Medio-bajo respecto a infraestructura (dependencias hacia el dominio). |
+| **Escalabilidad** | Conjunta del backend. | **Independiente por servicio.** | Conjunta del backend propuesto. | Conjunta del backend propuesto. | Conjunta del backend propuesto. |
+| **Complejidad operativa** | Baja. | **Alta** (Gateway, mensajería, despliegue y monitoreo por servicio). | Baja en operación, mayor abstracción en código. | Baja en despliegue único. | Baja en operación, mayor organización interna. |
+| **Facilidad de prueba** | Media-alta (integración sencilla, menor aislamiento). | Media (pruebas de servicios y contratos distribuidos). | **Alta** (sustitución de adaptadores y pruebas del núcleo). | Media-alta (pruebas por capa). | **Alta** (pruebas aisladas de dominio y casos de uso). |
+| **Tiempo de entrega** | Corto. | Largo (servicios, mensajería y pruebas distribuidas). | Medio (puertos y adaptadores). | Corto. | Medio-largo (anillos y contratos de dominio). |
+| **Costo** | Bajo. | Alto (infraestructura, integración y operación). | Medio. | Bajo. | Medio. |
+
+---
+
+## 5.7 Recomendación Arquitectónica para el SRM
+
+Se recomienda la **arquitectura de microservicios combinada con principios hexagonales (puertos y adaptadores)** en los servicios con reglas de negocio complejas (`Gestión de eventos`, `Gestión de subastas`, `Gestión de documentos`). Esta propuesta se alinea directamente con la arquitectura 4+1 (Actividad 4) y con los RNF críticos del RFP:
+1. **Picos de carga y disponibilidad (`RNF-12`, `RNF-08`, `RNF-09`):** permite escalar de forma independiente `Gestión de eventos`, `Gestión de documentos` y `Gestión de subastas` durante cierres y subastas en vivo, respaldado por despliegues Multi-AZ, redundancia y pruebas de carga/DRP (RTO ≤ 4 h, RPO ≤ 1 h).
+2. **Integridad de cierre y consistencia (`RF-04.5`, `RNF-13`):** la decisión de cierre y persistencia de versiones permanece en una transacción local dentro de `Gestión de eventos` usando la hora oficial NTP, reservando `RabbitMQ` para alimentar de forma asíncrona el modelo de lectura de reportería sin comprometer confidencialidad (`RF-04.8`).
+3. **Evolución sin interrupción e interoperabilidad (`RNF-18`, `RNF-20`):** los despliegues independientes facilitan actualizaciones *zero-downtime* fuera de ventanas de eventos/subastas y contratos OpenAPI/OAuth 2.0 bien versionados.
+4. **Mitigación de costo y plan de salida (`RNF-15`, `RNF-16`):** se propone implantación por fases (alineada a los *plateaus* de Actividad 1) y exportación coordinada en formatos abiertos con borrado certificado. Como alternativa de menor costo operativo si la evaluación TCO a 5 años lo requiere, se recomienda la **arquitectura hexagonal con despliegue único**, que preserva la independencia del dominio y facilita una evolución futura a servicios separados.
 
 ---
 
@@ -389,9 +535,17 @@ Detalla la topología de despliegue en la nube (AWS VPC Multi-AZ): balanceador d
 | 2026-12-10 | Act. 4 | Generar diagramas de secuencia para Vista Lógica y Vista de Procesos por CDU. | Diagramas de secuencia y procesos. | Se eliminaron mensajes innecesarios y se reordenó la Vista de Procesos en tabla de arriba hacia abajo para mayor legibilidad. |
 | 2026-12-10 | Act. 4 | Generar prototipos de Vista de Desarrollo (componentes por capas) y Vista Física (nodos 3D y pods). | Diagramas de componentes y despliegue físico. | Se validó el cumplimiento de requerimientos del RFP y la claridad visual de nodos, pods y servicios gestionados. |
 
-## A.6 Velveth (Persona 6 — Actividad 5: Cinco Estilos Arquitectónicos)
+## A.6 Velveth Nayely Pérez Yas (Persona 6 — Actividad 5: Cinco Estilos Arquitectónicos)
+*Herramientas: ChatGPT y Claude*
 
-> PENDIENTE
+| Fecha | Actividad | Prompt utilizado (resumen) | Qué devolvió la IA | Qué corregimos y validamos |
+|---|---|---|---|---|
+| 2026-12-10 | Act. 5 | Explicar características de los cinco estilos arquitectónicos y repasar notación oficial UML de diagramas de componentes. | Orientación sobre estilos y ejemplos de diagramas de componentes. | Se contrastaron los ejemplos contra el material del curso, el enunciado y el RFP. |
+| 2026-12-10 a 2026-12-11 | Act. 5 | Revisar propuestas de los cinco estilos tomando como referencia enunciado, RFP y arquitectura 4+1. | Borradores de diagramas de componentes en PlantUML. | Se detectaron relaciones desordenadas, comentarios innecesarios y poca diferenciación entre estilos; se ajustaron según los diagramas de referencia del curso. |
+| 2026-12-10 a 2026-12-11 | Act. 5 | Generar cinco diagramas de componentes con `glosario.md`, `common.puml` y 4+1, ajustando distribución visual. | Propuestas en PlantUML y versiones corregidas. | Al renderizar en VS Code se detectaron etiquetas superpuestas y problemas de color; se ajustó distribución y se migraron los diagramas principales a draw.io (`Estilos arquitectonicos.drawio`). |
+| 2026-12-11 | Act. 5 | Revisar monolítica y tres capas verificando coherencia de módulos y tecnologías con RFP y 4+1. | Borradores con observaciones técnicas. | Se alinearon los 8 módulos con `glosario.md`, se distinguieron decisiones de diseño vs requisitos del RFP y se mantuvo una unidad de despliegue del backend en ambos estilos. |
+| 2026-12-11 | Act. 5 | Revisar Redis Pub/Sub, alcance de auditoría SIEM, reloj NTP y conexiones PostgreSQL en hexagonal y cebolla. | Observaciones técnicas y versiones corregidas. | Se verificó Redis Pub/Sub en Subastas, auditoría SIEM transversal, NTP (`RNF-13`) en Eventos y Subastas, y doble conexión del adaptador PostgreSQL (base principal y réplica de lectura). |
+| 2026-12-11 | Act. 5 | Generar cinco diagramas de secuencia (registro de nueva versión de cotización antes del cierre, `RF-04.3`–`04.8`, `RNF-13`). | Cinco diagramas `.puml` y análisis de flujos. | Se validó que el cierre utilice exclusivamente la hora del servidor y no caché ni réplica de lectura; se conservaron las 5 secuencias como respaldo complementario. |
 
 
 
