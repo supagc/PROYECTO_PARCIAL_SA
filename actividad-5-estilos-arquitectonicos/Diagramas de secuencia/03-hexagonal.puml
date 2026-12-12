@@ -1,0 +1,110 @@
+@startuml 03-hexagonal-secuencia
+
+hide footbox
+autonumber
+
+skinparam ArrowColor #1B4F72
+skinparam defaultFontColor #1C2833
+skinparam sequence {
+  ArrowColor #1B4F72
+  LifeLineBorderColor #1B4F72
+  LifeLineBackgroundColor #F8FBFD
+  ParticipantBorderColor #1B4F72
+  ParticipantBackgroundColor #E8F1FA
+  ParticipantFontColor #1C2833
+  ActorBorderColor #1B4F72
+  ActorBackgroundColor #E8F1FA
+  GroupBorderColor #1B4F72
+  GroupBackgroundColor #FFFFFF
+  BoxBorderColor #7F8C8D
+  BoxBackgroundColor #F8F9F9
+}
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+title Plataforma SRM · Estilo hexagonal (puertos y adaptadores)\nSecuencia: nueva versión de cotización antes del cierre
+
+actor "Proveedor" as Prov
+participant "Interfaz web\n(React + Vite)" as UI #F4F6F7
+
+box "Adaptadores primarios"
+  participant "Adaptador web\n(REST y WebSocket)" as AdWeb
+end box
+
+box "Núcleo de la aplicación (sin dependencias tecnológicas)"
+  participant "Puerto de entrada\nIComandos" as pCom
+  participant "Gestión de\neventos" as Eventos
+  participant "Autenticación\ny acceso" as Auth
+  participant "Portal de\nproveedores" as Portal
+  participant "Gestión de\ndocumentos" as Docs
+  participant "Modelo de dominio\n(reglas)" as Dominio
+end box
+
+box "Adaptadores secundarios"
+  participant "Adaptador\nde Redis" as AdRedis
+  participant "Adaptador de\nPostgreSQL" as AdPG
+  participant "Adaptador de\nobjetos (S3)" as AdObj
+  participant "Adaptador\nde reloj" as AdReloj
+  participant "Adaptador\nSIEM" as AdSIEM
+end box
+
+Prov -> UI : registrar nueva versión\n(precios y archivos)
+UI -> AdWeb : HTTPS
+AdWeb -> pCom : IComandos: registrarVersión(evento, precios, archivos)
+pCom -> Eventos : ejecutar caso de uso
+activate Eventos
+
+Eventos -> Auth : validar sesión y permisos
+activate Auth
+Auth -> AdRedis : «ISesiones» consultar sesión
+AdRedis --> Auth : sesión vigente
+Auth --> Eventos : proveedor autenticado y autorizado
+deactivate Auth
+
+alt sesión inválida o sin permiso
+  Eventos --> pCom : rechazo: no autorizado
+else autenticado y autorizado
+  Eventos -> Portal : consultar estado del proveedor
+  Portal -> AdPG : «IRepositorio» leer estado del proveedor
+  AdPG --> Portal : proveedor aprobado
+  Portal --> Eventos : proveedor aprobado
+  Eventos -> AdPG : «IRepositorio» leer estado, invitación y cierre
+  AdPG --> Eventos : evento y habilitación
+  Eventos -> AdReloj : «IReloj» obtenerHora()
+  AdReloj --> Eventos : hora oficial del servidor (t1)
+  Eventos -> Dominio : evaluar habilitación, estado y cierre (t1)
+  Dominio --> Eventos : apto o no apto
+
+  alt proveedor no habilitado, evento no abierto o t1 ≥ cierre
+    Eventos --> pCom : rechazo: no se registra
+  else habilitado, abierto y t1 < cierre
+    Eventos -> Docs : almacenar archivos de la cotización
+    Docs -> AdObj : «IAlmacenObjetos» guardar archivos
+    AdObj --> Docs : almacenados
+    Docs --> Eventos : referencias y hash
+
+    Eventos -> AdReloj : «IReloj» obtenerHora()
+    AdReloj --> Eventos : hora oficial del servidor (t2)
+    Eventos -> Dominio : crear versión n+1 (t2, usuario, archivos, precios)
+    Dominio --> Eventos : versión n+1 (no sobrescribe las anteriores)
+    Eventos -> AdPG : «IRepositorio» registrarVersión(versión n+1, t2)
+    AdPG -> AdPG : transacción: verificar t2 < cierre\ne insertar la versión
+
+    alt t2 < cierre
+      AdPG --> Eventos : versión n+1 confirmada
+      Eventos --> pCom : acuse de recibo\n(versión, sello de tiempo, hash)
+    else t2 ≥ cierre
+      AdPG --> Eventos : versión no insertada\n(deshacer transacción)
+      Eventos -> Docs : descartar archivos
+      Eventos --> pCom : rechazo: evento cerrado
+    end
+  end
+end
+
+Eventos ->> AdSIEM : «IBitácora» registrar auditoría\n(usuario, hora, resultado; sin contenido de la oferta)
+deactivate Eventos
+pCom --> AdWeb : acuse de recibo o rechazo
+AdWeb --> UI : respuesta
+UI --> Prov : acuse de recibo o rechazo
+
+@enduml

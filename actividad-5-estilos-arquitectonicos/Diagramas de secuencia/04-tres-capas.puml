@@ -1,0 +1,124 @@
+@startuml 04-tres-capas-secuencia
+
+hide footbox
+autonumber
+
+skinparam ArrowColor #1B4F72
+skinparam defaultFontColor #1C2833
+skinparam sequence {
+  ArrowColor #1B4F72
+  LifeLineBorderColor #1B4F72
+  LifeLineBackgroundColor #F8FBFD
+  ParticipantBorderColor #1B4F72
+  ParticipantBackgroundColor #E8F1FA
+  ParticipantFontColor #1C2833
+  ActorBorderColor #1B4F72
+  ActorBackgroundColor #E8F1FA
+  GroupBorderColor #1B4F72
+  GroupBackgroundColor #FFFFFF
+  BoxBorderColor #7F8C8D
+  BoxBackgroundColor #F8F9F9
+}
+skinparam database {
+  BackgroundColor #FEF9E7
+  BorderColor #B7950B
+}
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+title Plataforma SRM · Estilo de tres capas\nSecuencia: nueva versión de cotización antes del cierre
+
+actor "Proveedor" as Prov
+
+box "Capa de presentación"
+  participant "Interfaz web\n(React + Vite)" as UI
+  participant "Controladores de\nla API REST" as API
+end box
+
+box "Capa de lógica de negocio"
+  participant "Gestión de\neventos" as Eventos
+  participant "Autenticación\ny acceso" as Auth
+  participant "Portal de\nproveedores" as Portal
+  participant "Gestión de\ndocumentos" as Docs
+end box
+
+box "Capa de acceso a datos"
+  participant "Gestor de\nsesiones" as GSes
+  participant "Repositorios de\nescritura y lectura\nconsistente" as Rep
+  participant "Gestor de\ndocumentos" as GDoc
+  participant "Conectores\nexternos y reloj" as Conect
+end box
+
+participant "Amazon\nElastiCache" as Redis #EAFAF1
+database "PostgreSQL\nBD principal" as BD
+database "Amazon S3" as S3
+participant "SIEM" as SIEM #F4F6F7
+
+Prov -> UI : registrar nueva versión\n(precios y archivos)
+UI -> API : HTTPS: nueva versión
+API -> Eventos : INegocio: registrarVersión(evento, precios, archivos)
+activate Eventos
+
+Eventos -> Auth : validar sesión y permisos
+activate Auth
+Auth -> GSes : ISesiones: consultar sesión
+GSes -> Redis : leer sesión
+Redis --> GSes : sesión vigente
+GSes --> Auth : sesión vigente
+Auth --> Eventos : proveedor autenticado y autorizado
+deactivate Auth
+
+alt sesión inválida o sin permiso
+  Eventos --> API : rechazo: no autorizado
+else autenticado y autorizado
+  Eventos -> Portal : consultar estado del proveedor
+  Portal -> Rep : IEscritura y lectura consistente:\nleer estado del proveedor
+  Rep -> BD : consultar proveedor
+  BD --> Rep : proveedor aprobado
+  Rep --> Portal : proveedor aprobado
+  Portal --> Eventos : proveedor aprobado
+  Eventos -> Rep : IEscritura y lectura consistente:\nleer estado, invitación y cierre
+  Rep -> BD : consultar evento
+  BD --> Rep : evento y habilitación
+  Rep --> Eventos : evento y habilitación
+  Eventos -> Conect : IConectores: obtener hora oficial
+  Conect --> Eventos : hora oficial del servidor (t1)
+  Eventos -> Eventos : evaluar habilitación, estado y cierre (t1)
+
+  alt proveedor no habilitado, evento no abierto o t1 ≥ cierre
+    Eventos --> API : rechazo: no se registra
+  else habilitado, abierto y t1 < cierre
+    Eventos -> Docs : almacenar archivos de la cotización
+    Docs -> GDoc : IAlmacenDocumentos: guardar archivos
+    GDoc -> S3 : guardar archivos
+    S3 --> GDoc : almacenados
+    GDoc --> Docs : referencias y hash
+    Docs --> Eventos : referencias y hash
+
+    Eventos -> Conect : IConectores: obtener hora oficial
+    Conect --> Eventos : hora oficial del servidor (t2)
+    Eventos -> Eventos : crear versión n+1\n(no sobrescribe las anteriores)
+    Eventos -> Rep : IEscritura y lectura consistente:\nregistrarVersión(versión n+1, t2)
+    Rep -> BD : iniciar transacción
+    Rep -> BD : verificar t2 < cierre e insertar la versión
+
+    alt t2 < cierre
+      BD --> Rep : versión n+1 confirmada
+      Rep --> Eventos : versión registrada
+      Eventos --> API : acuse de recibo\n(versión, sello de tiempo, hash)
+    else t2 ≥ cierre
+      BD --> Rep : versión no insertada\n(deshacer transacción)
+      Rep --> Eventos : rechazada: evento cerrado
+      Eventos -> Docs : descartar archivos
+      Eventos --> API : rechazo: evento cerrado
+    end
+  end
+end
+
+Eventos -> Conect : IConectores: registrar bitácora de auditoría\n(usuario, hora, resultado; sin contenido de la oferta)
+Conect ->> SIEM : bitácora de auditoría
+deactivate Eventos
+API --> UI : acuse de recibo o rechazo
+UI --> Prov : acuse de recibo o rechazo
+
+@enduml
