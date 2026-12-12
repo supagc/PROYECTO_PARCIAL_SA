@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_P5" targetNamespace="https://srm.example.edu.gt/bpmn" exporter="Camunda Modeler" exporterVersion="5.54.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
+  <bpmn:message id="Msg_EntregaRemanente" name="EntregaRemanente">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=numeroOC" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+  <bpmn:collaboration id="Collaboration">
+    <bpmn:participant id="Pool_Proveedor" name="Proveedor" />
+    <bpmn:participant id="Pool_SRM" name="Organización / SRM" processRef="Process_P5_Recepcion_Bodega" />
+    <bpmn:messageFlow id="MF_EntregaInicial" name="Mercadería y guía de remisión" sourceRef="Pool_Proveedor" targetRef="Inicio" />
+    <bpmn:messageFlow id="MF_DocEntrega" name="Documento de entrega" sourceRef="Task_ActualizarExistencias" targetRef="Pool_Proveedor" />
+    <bpmn:messageFlow id="MF_EntregaParcial" name="Entrega remanente" sourceRef="Pool_Proveedor" targetRef="Event_EsperarRemanente" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_P5_Recepcion_Bodega" name="P5 - Recepción de Productos en Bodega" isExecutable="true">
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="Lane_4" name="Bodega">
+        <bpmn:flowNodeRef>Inicio</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_VerificarOC</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Diferencias</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_EsperarRemanente</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SubProcess_Diferencias</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_3" name="Aprobador" />
+      <bpmn:lane id="Lane_2" name="Sistema">
+        <bpmn:flowNodeRef>Gateway_MergeDif</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AsignarUbicacion</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ActualizarExistencias</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_EntregaCompleta</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Fin</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1" name="Comprador">
+        <bpmn:flowNodeRef>Task_GestionarReclamo</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Inicio" name="Llegada de pedido a bodega">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Task_VerificarOC" name="Verificar productos contra OC">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:incoming>Flow_11</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_Diferencias" name="¿Hay diferencias o daños?" default="Flow_3">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:subProcess id="SubProcess_Diferencias" name="Gestión de diferencias en recepción">
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+      <bpmn:startEvent id="SubStart_P5" name="Diferencia detectada">
+        <bpmn:outgoing>SubFlow_1</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:userTask id="SubTask_RegistrarHallazgo" name="Registrar faltantes o daños">
+        <bpmn:extensionElements>
+          <zeebe:userTask />
+        </bpmn:extensionElements>
+        <bpmn:incoming>SubFlow_1</bpmn:incoming>
+        <bpmn:outgoing>SubFlow_2</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:serviceTask id="SubTask_NotificarDif" name="Emitir acta de incidencia">
+        <bpmn:extensionElements>
+          <zeebe:taskDefinition type="emitir-acta-incidencia-bodega" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>SubFlow_2</bpmn:incoming>
+        <bpmn:outgoing>SubFlow_3</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:endEvent id="SubEnd_P5" name="Incidencia documentada">
+        <bpmn:incoming>SubFlow_3</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="SubFlow_1" sourceRef="SubStart_P5" targetRef="SubTask_RegistrarHallazgo" />
+      <bpmn:sequenceFlow id="SubFlow_2" sourceRef="SubTask_RegistrarHallazgo" targetRef="SubTask_NotificarDif" />
+      <bpmn:sequenceFlow id="SubFlow_3" sourceRef="SubTask_NotificarDif" targetRef="SubEnd_P5" />
+    </bpmn:subProcess>
+    <bpmn:userTask id="Task_GestionarReclamo" name="Gestionar ajuste con proveedor">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_MergeDif">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:businessRuleTask id="Task_AsignarUbicacion" name="Asignar ubicación por tamaño">
+      <bpmn:extensionElements>
+        <zeebe:calledDecision decisionId="asignacion_ubicacion_bodega" resultVariable="ubicacionAsignada" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+    </bpmn:businessRuleTask>
+    <bpmn:serviceTask id="Task_ActualizarExistencias" name="Actualizar existencias y doc. entrega">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="actualizar-existencias-entrega" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_9</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_EntregaCompleta" name="¿Entrega completa?" default="Flow_12">
+      <bpmn:incoming>Flow_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_10</bpmn:outgoing>
+      <bpmn:outgoing>Flow_12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:intermediateCatchEvent id="Event_EsperarRemanente" name="Esperar entrega remanente">
+      <bpmn:incoming>Flow_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_11</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_Remanente" messageRef="Msg_EntregaRemanente" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:endEvent id="Fin" name="Recepción en bodega finalizada">
+      <bpmn:incoming>Flow_12</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Inicio" targetRef="Task_VerificarOC" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Event_EsperarRemanente" targetRef="Task_VerificarOC" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_VerificarOC" targetRef="Gateway_Diferencias" />
+    <bpmn:sequenceFlow id="Flow_3" name="No (Conforme)" sourceRef="Gateway_Diferencias" targetRef="Gateway_MergeDif" />
+    <bpmn:sequenceFlow id="Flow_4" name="Sí (Con diferencias)" sourceRef="Gateway_Diferencias" targetRef="SubProcess_Diferencias">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=tieneDiferencias = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="SubProcess_Diferencias" targetRef="Task_GestionarReclamo" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_GestionarReclamo" targetRef="Gateway_MergeDif" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Gateway_MergeDif" targetRef="Task_AsignarUbicacion" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Task_AsignarUbicacion" targetRef="Task_ActualizarExistencias" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Task_ActualizarExistencias" targetRef="Gateway_EntregaCompleta" />
+    <bpmn:sequenceFlow id="Flow_10" name="No (Parcial)" sourceRef="Gateway_EntregaCompleta" targetRef="Event_EsperarRemanente">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=entregaCompleta = false</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_12" name="Sí (Total)" sourceRef="Gateway_EntregaCompleta" targetRef="Fin" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram" name="P5 - Recepción de Productos en Bodega">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collaboration">
+      <bpmndi:BPMNShape id="Pool_Proveedor_di" bpmnElement="Pool_Proveedor" isHorizontal="true">
+        <dc:Bounds x="155" y="32" width="1440" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pool_SRM_di" bpmnElement="Pool_SRM" isHorizontal="true">
+        <dc:Bounds x="155" y="150" width="1440" height="670" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_4_di" bpmnElement="Lane_4" isHorizontal="true">
+        <dc:Bounds x="185" y="530" width="1410" height="290" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_3_di" bpmnElement="Lane_3" isHorizontal="true">
+        <dc:Bounds x="185" y="420" width="1410" height="110" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true">
+        <dc:Bounds x="185" y="280" width="1410" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true">
+        <dc:Bounds x="185" y="150" width="1410" height="130" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Inicio_di" bpmnElement="Inicio">
+        <dc:Bounds x="242" y="582" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="219" y="618" width="82" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_VerificarOC_di" bpmnElement="Task_VerificarOC">
+        <dc:Bounds x="330" y="560" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Diferencias_di" bpmnElement="Gateway_Diferencias" isMarkerVisible="true">
+        <dc:Bounds x="505" y="575" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="448" y="606" width="83" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubProcess_Diferencias_di" bpmnElement="SubProcess_Diferencias" isExpanded="true">
+        <dc:Bounds x="440" y="665" width="380" height="115" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubStart_P5_di" bpmnElement="SubStart_P5">
+        <dc:Bounds x="460" y="707" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="453" y="743" width="50" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubTask_RegistrarHallazgo_di" bpmnElement="SubTask_RegistrarHallazgo">
+        <dc:Bounds x="520" y="690" width="105" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubTask_NotificarDif_di" bpmnElement="SubTask_NotificarDif">
+        <dc:Bounds x="645" y="690" width="105" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubEnd_P5_di" bpmnElement="SubEnd_P5">
+        <dc:Bounds x="768" y="707" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="753" y="743" width="67" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SubFlow_1_di" bpmnElement="SubFlow_1">
+        <di:waypoint x="496" y="725" />
+        <di:waypoint x="520" y="725" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SubFlow_2_di" bpmnElement="SubFlow_2">
+        <di:waypoint x="625" y="725" />
+        <di:waypoint x="645" y="725" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SubFlow_3_di" bpmnElement="SubFlow_3">
+        <di:waypoint x="750" y="725" />
+        <di:waypoint x="768" y="725" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Task_GestionarReclamo_di" bpmnElement="Task_GestionarReclamo">
+        <dc:Bounds x="760" y="175" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_MergeDif_di" bpmnElement="Gateway_MergeDif" isMarkerVisible="true">
+        <dc:Bounds x="885" y="325" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AsignarUbicacion_di" bpmnElement="Task_AsignarUbicacion">
+        <dc:Bounds x="980" y="310" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ActualizarExistencias_di" bpmnElement="Task_ActualizarExistencias">
+        <dc:Bounds x="1150" y="310" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_EntregaCompleta_di" bpmnElement="Gateway_EntregaCompleta" isMarkerVisible="true">
+        <dc:Bounds x="1325" y="325" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1314" y="375" width="51" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_EsperarRemanente_di" bpmnElement="Event_EsperarRemanente">
+        <dc:Bounds x="1332" y="582" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1311" y="618" width="79" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Fin_di" bpmnElement="Fin">
+        <dc:Bounds x="1482" y="332" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1457" y="368" width="87" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="278" y="600" />
+        <di:waypoint x="330" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="450" y="600" />
+        <di:waypoint x="505" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="555" y="600" />
+        <di:waypoint x="690" y="600" />
+        <di:waypoint x="690" y="350" />
+        <di:waypoint x="885" y="350" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="669" y="465" width="73" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
+        <di:waypoint x="530" y="625" />
+        <di:waypoint x="530" y="665" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="551" y="635" width="57" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5">
+        <di:waypoint x="820" y="665" />
+        <di:waypoint x="820" y="255" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6">
+        <di:waypoint x="880" y="215" />
+        <di:waypoint x="910" y="215" />
+        <di:waypoint x="910" y="325" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7">
+        <di:waypoint x="935" y="350" />
+        <di:waypoint x="980" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8">
+        <di:waypoint x="1100" y="350" />
+        <di:waypoint x="1150" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9">
+        <di:waypoint x="1270" y="350" />
+        <di:waypoint x="1325" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10">
+        <di:waypoint x="1350" y="375" />
+        <di:waypoint x="1350" y="582" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1336" y="469" width="59" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11">
+        <di:waypoint x="1350" y="618" />
+        <di:waypoint x="1350" y="800" />
+        <di:waypoint x="390" y="800" />
+        <di:waypoint x="390" y="640" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12_di" bpmnElement="Flow_12">
+        <di:waypoint x="1375" y="350" />
+        <di:waypoint x="1482" y="350" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1406" y="325" width="45" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_EntregaInicial_di" bpmnElement="MF_EntregaInicial">
+        <di:waypoint x="260" y="112" />
+        <di:waypoint x="260" y="582" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="231" y="337" width="89" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_DocEntrega_di" bpmnElement="MF_DocEntrega">
+        <di:waypoint x="1210" y="310" />
+        <di:waypoint x="1210" y="112" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1189" y="201" width="72" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_EntregaParcial_di" bpmnElement="MF_EntregaParcial">
+        <di:waypoint x="1350" y="112" />
+        <di:waypoint x="1350" y="582" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1323" y="316" width="53" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

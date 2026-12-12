@@ -300,6 +300,9 @@
     <element identifier="id-t-sprov" xsi:type="SystemSoftware">
       <name xml:lang="es">Pod: Svc Proveedores (NestJS)</name>
     </element>
+    <element identifier="id-t-scat" xsi:type="SystemSoftware">
+      <name xml:lang="es">Pod: Svc Catálogo (NestJS)</name>
+    </element>
     <element identifier="id-t-sevt" xsi:type="SystemSoftware">
       <name xml:lang="es">Pod: Svc Eventos (NestJS)</name>
     </element>
@@ -311,14 +314,16 @@
     </element>
     <element identifier="id-t-sdoc" xsi:type="SystemSoftware">
       <name xml:lang="es">Pod: Svc Documentos (NestJS)</name>
-      <documentation xml:lang="es">PENDIENTE confirmar con P5.</documentation>
     </element>
     <element identifier="id-t-srep" xsi:type="SystemSoftware">
       <name xml:lang="es">Pod: Svc Reportería (NestJS)</name>
-      <documentation xml:lang="es">PENDIENTE confirmar con P5.</documentation>
     </element>
     <element identifier="id-t-rds" xsi:type="Node">
       <name xml:lang="es">RDS PostgreSQL (Multi-AZ)</name>
+    </element>
+    <element identifier="id-t-rdsr" xsi:type="Node">
+      <name xml:lang="es">RDS PostgreSQL (réplica de lectura)</name>
+      <documentation xml:lang="es">RF-08.4/RF-08.5: Svc Reportería solo lee de aquí (trazabilidad 4+1).</documentation>
     </element>
     <element identifier="id-t-redis" xsi:type="Node">
       <name xml:lang="es">ElastiCache Redis (Pub/Sub subastas)</name>
@@ -348,6 +353,10 @@
       <name xml:lang="es">Sincronización de tiempo NTP (UTC-6)</name>
       <documentation xml:lang="es">RNF-13.</documentation>
     </element>
+    <element identifier="id-ts-rr" xsi:type="TechnologyService">
+      <name xml:lang="es">Réplica de lectura para analítica</name>
+      <documentation xml:lang="es">RF-08.5: consultas de BI sin cargar la BD transaccional.</documentation>
+    </element>
     <element identifier="id-art-fe" xsi:type="Artifact">
       <name xml:lang="es">srm-frontend (imagen)</name>
     </element>
@@ -359,6 +368,9 @@
     </element>
     <element identifier="id-art-prov" xsi:type="Artifact">
       <name xml:lang="es">srm-proveedores (imagen)</name>
+    </element>
+    <element identifier="id-art-cat" xsi:type="Artifact">
+      <name xml:lang="es">srm-catalogo (imagen)</name>
     </element>
     <element identifier="id-art-evt" xsi:type="Artifact">
       <name xml:lang="es">srm-eventos (imagen)</name>
@@ -556,325 +568,343 @@
     <relationship identifier="id-p1-rel-13" source="id-f-log" target="id-p5" xsi:type="Composition"/>
     <relationship identifier="id-p1-rel-14" source="id-f-infra" target="id-p6" xsi:type="Composition"/>
     <relationship identifier="id-p1-rel-15" source="id-r-prov" target="id-p1" xsi:type="Assignment"/>
-    <relationship identifier="id-p1-rel-16" source="id-r-prov" target="id-p3" xsi:type="Assignment"/>
-    <relationship identifier="id-p1-rel-17" source="id-r-prov" target="id-p6" xsi:type="Assignment"/>
-    <relationship identifier="id-p1-rel-18" source="id-r-apr" target="id-p1" xsi:type="Assignment"/>
-    <relationship identifier="id-p1-rel-19" source="id-r-apr" target="id-p2" xsi:type="Assignment"/>
-    <relationship identifier="id-p1-rel-20" source="id-r-apr" target="id-p4" xsi:type="Assignment"/>
-    <relationship identifier="id-p1-rel-21" source="id-r-comp" target="id-p2" xsi:type="Assignment"/>
-    <relationship identifier="id-p1-rel-22" source="id-r-comp" target="id-p3" xsi:type="Assignment"/>
-    <relationship identifier="id-p1-rel-23" source="id-r-comp" target="id-p4" xsi:type="Assignment"/>
-    <relationship identifier="id-p1-rel-24" source="id-r-bod" target="id-p5" xsi:type="Assignment"/>
-    <relationship identifier="id-p1-rel-25" source="id-r-sol" target="id-ev-nec" xsi:type="Association">
+    <relationship identifier="id-p1-rel-16" source="id-r-prov" target="id-p2" xsi:type="Assignment"/>
+    <relationship identifier="id-p1-rel-17" source="id-r-prov" target="id-p3" xsi:type="Assignment"/>
+    <relationship identifier="id-p1-rel-18" source="id-r-prov" target="id-p6" xsi:type="Assignment"/>
+    <relationship identifier="id-p1-rel-19" source="id-r-apr" target="id-p1" xsi:type="Assignment"/>
+    <relationship identifier="id-p1-rel-20" source="id-r-apr" target="id-p2" xsi:type="Assignment"/>
+    <relationship identifier="id-p1-rel-21" source="id-r-apr" target="id-p3" xsi:type="Assignment"/>
+    <relationship identifier="id-p1-rel-22" source="id-r-apr" target="id-p4" xsi:type="Assignment"/>
+    <relationship identifier="id-p1-rel-23" source="id-r-comp" target="id-p1" xsi:type="Assignment"/>
+    <relationship identifier="id-p1-rel-24" source="id-r-comp" target="id-p2" xsi:type="Assignment"/>
+    <relationship identifier="id-p1-rel-25" source="id-r-comp" target="id-p3" xsi:type="Assignment"/>
+    <relationship identifier="id-p1-rel-26" source="id-r-comp" target="id-p4" xsi:type="Assignment"/>
+    <relationship identifier="id-p1-rel-27" source="id-r-bod" target="id-p5" xsi:type="Assignment"/>
+    <relationship identifier="id-p1-rel-28" source="id-r-sol" target="id-ev-nec" xsi:type="Association">
       <name xml:lang="es">origina</name>
     </relationship>
-    <relationship identifier="id-p1-rel-26" source="id-p1" target="id-p2" xsi:type="Flow">
+    <relationship identifier="id-p1-rel-29" source="id-p1" target="id-p2" xsi:type="Flow">
       <name xml:lang="es">proveedores aprobados</name>
     </relationship>
-    <relationship identifier="id-p1-rel-27" source="id-ev-nec" target="id-p2" xsi:type="Triggering"/>
-    <relationship identifier="id-p1-rel-28" source="id-p2" target="id-p3" xsi:type="Triggering"/>
-    <relationship identifier="id-p1-rel-29" source="id-ev-cie" target="id-p3" xsi:type="Triggering"/>
-    <relationship identifier="id-p1-rel-30" source="id-p3" target="id-p4" xsi:type="Triggering"/>
-    <relationship identifier="id-p1-rel-31" source="id-p4" target="id-p5" xsi:type="Triggering"/>
-    <relationship identifier="id-p1-rel-32" source="id-ev-fac" target="id-p6" xsi:type="Triggering"/>
-    <relationship identifier="id-p1-rel-33" source="id-p5" target="id-p6" xsi:type="Flow">
+    <relationship identifier="id-p1-rel-30" source="id-ev-nec" target="id-p2" xsi:type="Triggering"/>
+    <relationship identifier="id-p1-rel-31" source="id-p2" target="id-p3" xsi:type="Triggering"/>
+    <relationship identifier="id-p1-rel-32" source="id-ev-cie" target="id-p3" xsi:type="Triggering"/>
+    <relationship identifier="id-p1-rel-33" source="id-p3" target="id-p4" xsi:type="Triggering"/>
+    <relationship identifier="id-p1-rel-34" source="id-p4" target="id-p5" xsi:type="Triggering"/>
+    <relationship identifier="id-p1-rel-35" source="id-ev-fac" target="id-p6" xsi:type="Triggering"/>
+    <relationship identifier="id-p1-rel-36" source="id-p5" target="id-p6" xsi:type="Flow">
       <name xml:lang="es">entregas registradas</name>
     </relationship>
-    <relationship identifier="id-p1-rel-34" source="id-p1" target="id-s-hom" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-35" source="id-p2" target="id-s-abc" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-36" source="id-p3" target="id-s-abc" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-37" source="id-p4" target="id-s-com" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-38" source="id-p5" target="id-s-rec" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-39" source="id-p6" target="id-s-con" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-40" source="id-s-abc" target="id-r-sol" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-41" source="id-s-com" target="id-r-sol" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-42" source="id-p1" target="id-o-exp" xsi:type="Access" accessType="Write"/>
-    <relationship identifier="id-p1-rel-43" source="id-p2" target="id-o-evt" xsi:type="Access" accessType="Write"/>
-    <relationship identifier="id-p1-rel-44" source="id-p3" target="id-o-evt" xsi:type="Access" accessType="Read"/>
-    <relationship identifier="id-p1-rel-45" source="id-p3" target="id-o-ofe" xsi:type="Access" accessType="Read"/>
-    <relationship identifier="id-p1-rel-46" source="id-p3" target="id-o-acta" xsi:type="Access" accessType="Write"/>
-    <relationship identifier="id-p1-rel-47" source="id-p4" target="id-o-acta" xsi:type="Access" accessType="Read"/>
-    <relationship identifier="id-p1-rel-48" source="id-p4" target="id-o-oc" xsi:type="Access" accessType="Write"/>
-    <relationship identifier="id-p1-rel-49" source="id-p4" target="id-o-ctr" xsi:type="Access" accessType="Write"/>
-    <relationship identifier="id-p1-rel-50" source="id-p5" target="id-o-oc" xsi:type="Access" accessType="Read"/>
-    <relationship identifier="id-p1-rel-51" source="id-p5" target="id-o-ent" xsi:type="Access" accessType="Write"/>
-    <relationship identifier="id-p1-rel-52" source="id-p6" target="id-o-fac" xsi:type="Access" accessType="ReadWrite"/>
-    <relationship identifier="id-p1-rel-53" source="id-p6" target="id-o-oc" xsi:type="Access" accessType="Read"/>
-    <relationship identifier="id-p1-rel-54" source="id-p6" target="id-o-ent" xsi:type="Access" accessType="Read"/>
-    <relationship identifier="id-p1-rel-55" source="id-a-srm" target="id-m1" xsi:type="Composition"/>
-    <relationship identifier="id-p1-rel-56" source="id-a-srm" target="id-m2" xsi:type="Composition"/>
-    <relationship identifier="id-p1-rel-57" source="id-a-srm" target="id-m3" xsi:type="Composition"/>
-    <relationship identifier="id-p1-rel-58" source="id-a-srm" target="id-m4" xsi:type="Composition"/>
-    <relationship identifier="id-p1-rel-59" source="id-a-srm" target="id-m5" xsi:type="Composition"/>
-    <relationship identifier="id-p1-rel-60" source="id-a-srm" target="id-m6" xsi:type="Composition"/>
-    <relationship identifier="id-p1-rel-61" source="id-a-srm" target="id-m7" xsi:type="Composition"/>
-    <relationship identifier="id-p1-rel-62" source="id-a-srm" target="id-m8" xsi:type="Composition"/>
-    <relationship identifier="id-p1-rel-63" source="id-a-srm" target="id-i-portal" xsi:type="Composition"/>
-    <relationship identifier="id-p1-rel-64" source="id-a-srm" target="id-i-api" xsi:type="Composition"/>
-    <relationship identifier="id-p1-rel-65" source="id-a-srm" target="id-i-ws" xsi:type="Composition"/>
-    <relationship identifier="id-p1-rel-66" source="id-m1" target="id-as1" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-67" source="id-m2" target="id-as2" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-68" source="id-m3" target="id-as3" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-69" source="id-m4" target="id-as4" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-70" source="id-m5" target="id-as5" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-71" source="id-m6" target="id-as6" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-72" source="id-m7" target="id-as7" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-73" source="id-m8" target="id-as8" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-74" source="id-as1" target="id-p1" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-75" source="id-as2" target="id-p1" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-76" source="id-as3" target="id-p1" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-77" source="id-as3" target="id-p2" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-78" source="id-as4" target="id-p2" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-79" source="id-as4" target="id-p3" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-80" source="id-as4" target="id-p4" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-81" source="id-as5" target="id-p3" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-82" source="id-as6" target="id-p5" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-83" source="id-as7" target="id-p4" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-84" source="id-as7" target="id-p5" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-85" source="id-as7" target="id-p6" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-86" source="id-as8" target="id-r-ana" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-87" source="id-as8" target="id-r-aud" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-88" source="id-i-portal" target="id-r-prov" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-89" source="id-i-portal" target="id-r-apr" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-90" source="id-i-portal" target="id-r-comp" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-91" source="id-i-portal" target="id-r-bod" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-92" source="id-i-portal" target="id-r-sol" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-93" source="id-i-portal" target="id-r-adm" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-94" source="id-i-portal" target="id-r-aud" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-95" source="id-i-api" target="id-r-ana" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-96" source="id-i-ws" target="id-r-prov" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-97" source="id-x-ad" target="id-m1" xsi:type="Serving">
+    <relationship identifier="id-p1-rel-37" source="id-p1" target="id-s-hom" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-38" source="id-p2" target="id-s-abc" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-39" source="id-p3" target="id-s-abc" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-40" source="id-p4" target="id-s-com" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-41" source="id-p5" target="id-s-rec" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-42" source="id-p6" target="id-s-con" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-43" source="id-s-abc" target="id-r-sol" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-44" source="id-s-com" target="id-r-sol" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-45" source="id-p1" target="id-o-exp" xsi:type="Access" accessType="Write"/>
+    <relationship identifier="id-p1-rel-46" source="id-p2" target="id-o-evt" xsi:type="Access" accessType="Write"/>
+    <relationship identifier="id-p1-rel-47" source="id-p3" target="id-o-evt" xsi:type="Access" accessType="Read"/>
+    <relationship identifier="id-p1-rel-48" source="id-p3" target="id-o-ofe" xsi:type="Access" accessType="Read"/>
+    <relationship identifier="id-p1-rel-49" source="id-p3" target="id-o-acta" xsi:type="Access" accessType="Write"/>
+    <relationship identifier="id-p1-rel-50" source="id-p4" target="id-o-acta" xsi:type="Access" accessType="Read"/>
+    <relationship identifier="id-p1-rel-51" source="id-p4" target="id-o-oc" xsi:type="Access" accessType="Write"/>
+    <relationship identifier="id-p1-rel-52" source="id-p4" target="id-o-ctr" xsi:type="Access" accessType="Write"/>
+    <relationship identifier="id-p1-rel-53" source="id-p5" target="id-o-oc" xsi:type="Access" accessType="Read"/>
+    <relationship identifier="id-p1-rel-54" source="id-p5" target="id-o-ent" xsi:type="Access" accessType="Write"/>
+    <relationship identifier="id-p1-rel-55" source="id-p6" target="id-o-fac" xsi:type="Access" accessType="ReadWrite"/>
+    <relationship identifier="id-p1-rel-56" source="id-p6" target="id-o-oc" xsi:type="Access" accessType="Read"/>
+    <relationship identifier="id-p1-rel-57" source="id-p6" target="id-o-ent" xsi:type="Access" accessType="Read"/>
+    <relationship identifier="id-p1-rel-58" source="id-a-srm" target="id-m1" xsi:type="Composition"/>
+    <relationship identifier="id-p1-rel-59" source="id-a-srm" target="id-m2" xsi:type="Composition"/>
+    <relationship identifier="id-p1-rel-60" source="id-a-srm" target="id-m3" xsi:type="Composition"/>
+    <relationship identifier="id-p1-rel-61" source="id-a-srm" target="id-m4" xsi:type="Composition"/>
+    <relationship identifier="id-p1-rel-62" source="id-a-srm" target="id-m5" xsi:type="Composition"/>
+    <relationship identifier="id-p1-rel-63" source="id-a-srm" target="id-m6" xsi:type="Composition"/>
+    <relationship identifier="id-p1-rel-64" source="id-a-srm" target="id-m7" xsi:type="Composition"/>
+    <relationship identifier="id-p1-rel-65" source="id-a-srm" target="id-m8" xsi:type="Composition"/>
+    <relationship identifier="id-p1-rel-66" source="id-a-srm" target="id-i-portal" xsi:type="Composition"/>
+    <relationship identifier="id-p1-rel-67" source="id-a-srm" target="id-i-api" xsi:type="Composition"/>
+    <relationship identifier="id-p1-rel-68" source="id-a-srm" target="id-i-ws" xsi:type="Composition"/>
+    <relationship identifier="id-p1-rel-69" source="id-m1" target="id-as1" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-70" source="id-m2" target="id-as2" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-71" source="id-m3" target="id-as3" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-72" source="id-m4" target="id-as4" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-73" source="id-m5" target="id-as5" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-74" source="id-m6" target="id-as6" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-75" source="id-m7" target="id-as7" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-76" source="id-m8" target="id-as8" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-77" source="id-as1" target="id-p1" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-78" source="id-as2" target="id-p1" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-79" source="id-as3" target="id-p1" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-80" source="id-as3" target="id-p2" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-81" source="id-as4" target="id-p2" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-82" source="id-as4" target="id-p3" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-83" source="id-as4" target="id-p4" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-84" source="id-as5" target="id-p3" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-85" source="id-as6" target="id-p5" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-86" source="id-as7" target="id-p4" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-87" source="id-as7" target="id-p5" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-88" source="id-as7" target="id-p6" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-89" source="id-as8" target="id-r-ana" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-90" source="id-as8" target="id-r-aud" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-91" source="id-i-portal" target="id-r-prov" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-92" source="id-i-portal" target="id-r-apr" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-93" source="id-i-portal" target="id-r-comp" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-94" source="id-i-portal" target="id-r-bod" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-95" source="id-i-portal" target="id-r-sol" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-96" source="id-i-portal" target="id-r-adm" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-97" source="id-i-portal" target="id-r-aud" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-98" source="id-i-api" target="id-r-ana" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-99" source="id-i-ws" target="id-r-prov" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-100" source="id-x-ad" target="id-m1" xsi:type="Serving">
       <name xml:lang="es">INT-01 SSO usuarios internos</name>
     </relationship>
-    <relationship identifier="id-p1-rel-98" source="id-x-google" target="id-m1" xsi:type="Serving">
+    <relationship identifier="id-p1-rel-101" source="id-x-google" target="id-m1" xsi:type="Serving">
       <name xml:lang="es">INT-02 SSO proveedores</name>
     </relationship>
-    <relationship identifier="id-p1-rel-99" source="id-x-mail" target="id-a-srm" xsi:type="Serving">
+    <relationship identifier="id-p1-rel-102" source="id-x-mail" target="id-a-srm" xsi:type="Serving">
       <name xml:lang="es">INT-03 notificaciones y MFA</name>
     </relationship>
-    <relationship identifier="id-p1-rel-100" source="id-m2" target="id-x-erp" xsi:type="Flow">
+    <relationship identifier="id-p1-rel-103" source="id-m2" target="id-x-erp" xsi:type="Flow">
       <name xml:lang="es">INT-04 proveedores aprobados</name>
     </relationship>
-    <relationship identifier="id-p1-rel-101" source="id-m7" target="id-x-erp" xsi:type="Flow">
+    <relationship identifier="id-p1-rel-104" source="id-m7" target="id-x-erp" xsi:type="Flow">
       <name xml:lang="es">INT-04 OC, recepciones y facturas conciliadas</name>
     </relationship>
-    <relationship identifier="id-p1-rel-102" source="id-x-erp" target="id-m7" xsi:type="Flow">
+    <relationship identifier="id-p1-rel-105" source="id-x-erp" target="id-m7" xsi:type="Flow">
       <name xml:lang="es">INT-04 estado de pago</name>
     </relationship>
-    <relationship identifier="id-p1-rel-103" source="id-x-bpm" target="id-m4" xsi:type="Serving">
+    <relationship identifier="id-p1-rel-106" source="id-x-bpm" target="id-m4" xsi:type="Serving">
       <name xml:lang="es">INT-05 aprobación por monto</name>
     </relationship>
-    <relationship identifier="id-p1-rel-104" source="id-m8" target="id-x-bi" xsi:type="Flow">
+    <relationship identifier="id-p1-rel-107" source="id-m8" target="id-x-bi" xsi:type="Flow">
       <name xml:lang="es">INT-06 carga incremental</name>
     </relationship>
-    <relationship identifier="id-p1-rel-105" source="id-a-srm" target="id-x-siem" xsi:type="Flow">
+    <relationship identifier="id-p1-rel-108" source="id-a-srm" target="id-x-siem" xsi:type="Flow">
       <name xml:lang="es">INT-07 bitácoras</name>
     </relationship>
-    <relationship identifier="id-p1-rel-106" source="id-x-sat" target="id-m2" xsi:type="Serving">
+    <relationship identifier="id-p1-rel-109" source="id-x-sat" target="id-m2" xsi:type="Serving">
       <name xml:lang="es">INT-08 validación NIT</name>
     </relationship>
-    <relationship identifier="id-p1-rel-107" source="id-x-sat" target="id-m7" xsi:type="Serving">
+    <relationship identifier="id-p1-rel-110" source="id-x-sat" target="id-m7" xsi:type="Serving">
       <name xml:lang="es">INT-08 autenticidad FEL</name>
     </relationship>
-    <relationship identifier="id-p1-rel-108" source="id-x-firma" target="id-m7" xsi:type="Serving">
+    <relationship identifier="id-p1-rel-111" source="id-x-firma" target="id-m7" xsi:type="Serving">
       <name xml:lang="es">INT-09 firma de OC y contratos</name>
     </relationship>
-    <relationship identifier="id-p1-rel-109" source="id-m6" target="id-x-tienda" xsi:type="Flow">
+    <relationship identifier="id-p1-rel-112" source="id-m6" target="id-x-tienda" xsi:type="Flow">
       <name xml:lang="es">disponibilidad de existencias</name>
     </relationship>
-    <relationship identifier="id-p1-rel-110" source="id-m6" target="id-x-wms" xsi:type="Flow">
+    <relationship identifier="id-p1-rel-113" source="id-m6" target="id-x-wms" xsi:type="Flow">
       <name xml:lang="es">entregas y ubicaciones</name>
     </relationship>
-    <relationship identifier="id-p1-rel-111" source="id-x-pagos" target="id-x-tienda" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-112" source="id-d-prov" target="id-o-exp" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-113" source="id-d-evt" target="id-o-evt" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-114" source="id-d-evt" target="id-o-acta" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-115" source="id-d-ofe" target="id-o-ofe" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-116" source="id-d-oc" target="id-o-oc" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-117" source="id-d-ctr" target="id-o-ctr" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-118" source="id-d-ent" target="id-o-ent" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-119" source="id-d-fac" target="id-o-fac" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-120" source="id-m1" target="id-d-bit" xsi:type="Access" accessType="Write"/>
-    <relationship identifier="id-p1-rel-121" source="id-m2" target="id-d-prov" xsi:type="Access" accessType="Write"/>
-    <relationship identifier="id-p1-rel-122" source="id-m3" target="id-d-cat" xsi:type="Access" accessType="Write"/>
-    <relationship identifier="id-p1-rel-123" source="id-m4" target="id-d-evt" xsi:type="Access" accessType="Write"/>
-    <relationship identifier="id-p1-rel-124" source="id-m4" target="id-d-ofe" xsi:type="Access" accessType="Write"/>
-    <relationship identifier="id-p1-rel-125" source="id-m5" target="id-d-sub" xsi:type="Access" accessType="Write"/>
-    <relationship identifier="id-p1-rel-126" source="id-m5" target="id-d-ofe" xsi:type="Access" accessType="Write"/>
-    <relationship identifier="id-p1-rel-127" source="id-m6" target="id-d-ent" xsi:type="Access" accessType="Write"/>
-    <relationship identifier="id-p1-rel-128" source="id-m6" target="id-d-ubi" xsi:type="Access" accessType="Write"/>
-    <relationship identifier="id-p1-rel-129" source="id-m6" target="id-d-exi" xsi:type="Access" accessType="Write"/>
-    <relationship identifier="id-p1-rel-130" source="id-m7" target="id-d-oc" xsi:type="Access" accessType="Write"/>
-    <relationship identifier="id-p1-rel-131" source="id-m7" target="id-d-ctr" xsi:type="Access" accessType="Write"/>
-    <relationship identifier="id-p1-rel-132" source="id-m7" target="id-d-fac" xsi:type="Access" accessType="Write"/>
-    <relationship identifier="id-p1-rel-133" source="id-m8" target="id-d-evt" xsi:type="Access" accessType="Read"/>
-    <relationship identifier="id-p1-rel-134" source="id-m8" target="id-d-oc" xsi:type="Access" accessType="Read"/>
-    <relationship identifier="id-p1-rel-135" source="id-m8" target="id-d-fac" xsi:type="Access" accessType="Read"/>
-    <relationship identifier="id-p1-rel-136" source="id-m8" target="id-d-exi" xsi:type="Access" accessType="Read"/>
-    <relationship identifier="id-p1-rel-137" source="id-d-evt" target="id-d-ofe" xsi:type="Aggregation"/>
-    <relationship identifier="id-p1-rel-138" source="id-d-sub" target="id-d-ofe" xsi:type="Aggregation"/>
-    <relationship identifier="id-p1-rel-139" source="id-d-prov" target="id-d-cat" xsi:type="Association">
+    <relationship identifier="id-p1-rel-114" source="id-x-pagos" target="id-x-tienda" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-115" source="id-d-prov" target="id-o-exp" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-116" source="id-d-evt" target="id-o-evt" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-117" source="id-d-evt" target="id-o-acta" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-118" source="id-d-ofe" target="id-o-ofe" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-119" source="id-d-oc" target="id-o-oc" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-120" source="id-d-ctr" target="id-o-ctr" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-121" source="id-d-ent" target="id-o-ent" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-122" source="id-d-fac" target="id-o-fac" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-123" source="id-m1" target="id-d-bit" xsi:type="Access" accessType="Write"/>
+    <relationship identifier="id-p1-rel-124" source="id-m2" target="id-d-prov" xsi:type="Access" accessType="Write"/>
+    <relationship identifier="id-p1-rel-125" source="id-m3" target="id-d-cat" xsi:type="Access" accessType="Write"/>
+    <relationship identifier="id-p1-rel-126" source="id-m4" target="id-d-evt" xsi:type="Access" accessType="Write"/>
+    <relationship identifier="id-p1-rel-127" source="id-m4" target="id-d-ofe" xsi:type="Access" accessType="Write"/>
+    <relationship identifier="id-p1-rel-128" source="id-m5" target="id-d-sub" xsi:type="Access" accessType="Write"/>
+    <relationship identifier="id-p1-rel-129" source="id-m5" target="id-d-ofe" xsi:type="Access" accessType="Write"/>
+    <relationship identifier="id-p1-rel-130" source="id-m6" target="id-d-ent" xsi:type="Access" accessType="Write"/>
+    <relationship identifier="id-p1-rel-131" source="id-m6" target="id-d-ubi" xsi:type="Access" accessType="Write"/>
+    <relationship identifier="id-p1-rel-132" source="id-m6" target="id-d-exi" xsi:type="Access" accessType="Write"/>
+    <relationship identifier="id-p1-rel-133" source="id-m7" target="id-d-oc" xsi:type="Access" accessType="Write"/>
+    <relationship identifier="id-p1-rel-134" source="id-m7" target="id-d-ctr" xsi:type="Access" accessType="Write"/>
+    <relationship identifier="id-p1-rel-135" source="id-m7" target="id-d-fac" xsi:type="Access" accessType="Write"/>
+    <relationship identifier="id-p1-rel-136" source="id-m8" target="id-d-evt" xsi:type="Access" accessType="Read"/>
+    <relationship identifier="id-p1-rel-137" source="id-m8" target="id-d-oc" xsi:type="Access" accessType="Read"/>
+    <relationship identifier="id-p1-rel-138" source="id-m8" target="id-d-fac" xsi:type="Access" accessType="Read"/>
+    <relationship identifier="id-p1-rel-139" source="id-m8" target="id-d-exi" xsi:type="Access" accessType="Read"/>
+    <relationship identifier="id-p1-rel-140" source="id-d-evt" target="id-d-ofe" xsi:type="Aggregation"/>
+    <relationship identifier="id-p1-rel-141" source="id-d-sub" target="id-d-ofe" xsi:type="Aggregation"/>
+    <relationship identifier="id-p1-rel-142" source="id-d-prov" target="id-d-cat" xsi:type="Association">
       <name xml:lang="es">N:M</name>
     </relationship>
-    <relationship identifier="id-p1-rel-140" source="id-d-prov" target="id-d-ofe" xsi:type="Association"/>
-    <relationship identifier="id-p1-rel-141" source="id-d-ctr" target="id-d-oc" xsi:type="Association"/>
-    <relationship identifier="id-p1-rel-142" source="id-d-oc" target="id-d-ent" xsi:type="Association"/>
-    <relationship identifier="id-p1-rel-143" source="id-d-oc" target="id-d-fac" xsi:type="Association"/>
-    <relationship identifier="id-p1-rel-144" source="id-d-ent" target="id-d-ubi" xsi:type="Association"/>
-    <relationship identifier="id-p1-rel-145" source="id-d-ubi" target="id-d-exi" xsi:type="Association"/>
-    <relationship identifier="id-p1-rel-146" source="id-d-cat" target="id-d-exi" xsi:type="Association"/>
-    <relationship identifier="id-p1-rel-147" source="id-t-dev" target="id-t-nav" xsi:type="Composition"/>
-    <relationship identifier="id-p1-rel-148" source="id-t-net" target="id-t-dev" xsi:type="Association"/>
-    <relationship identifier="id-p1-rel-149" source="id-t-net" target="id-t-alb" xsi:type="Association"/>
-    <relationship identifier="id-p1-rel-150" source="id-t-loc" target="id-t-alb" xsi:type="Aggregation"/>
-    <relationship identifier="id-p1-rel-151" source="id-t-loc" target="id-t-eks" xsi:type="Aggregation"/>
-    <relationship identifier="id-p1-rel-152" source="id-t-loc" target="id-t-rds" xsi:type="Aggregation"/>
-    <relationship identifier="id-p1-rel-153" source="id-t-loc" target="id-t-redis" xsi:type="Aggregation"/>
-    <relationship identifier="id-p1-rel-154" source="id-t-loc" target="id-t-s3" xsi:type="Aggregation"/>
-    <relationship identifier="id-p1-rel-155" source="id-t-eks" target="id-t-nsf" xsi:type="Composition"/>
-    <relationship identifier="id-p1-rel-156" source="id-t-eks" target="id-t-nsb" xsi:type="Composition"/>
-    <relationship identifier="id-p1-rel-157" source="id-t-nsf" target="id-t-ing" xsi:type="Composition"/>
-    <relationship identifier="id-p1-rel-158" source="id-t-nsf" target="id-t-fe" xsi:type="Composition"/>
-    <relationship identifier="id-p1-rel-159" source="id-t-nsb" target="id-t-gw" xsi:type="Composition"/>
-    <relationship identifier="id-p1-rel-160" source="id-t-nsb" target="id-t-auth" xsi:type="Composition"/>
-    <relationship identifier="id-p1-rel-161" source="id-t-nsb" target="id-t-sprov" xsi:type="Composition"/>
-    <relationship identifier="id-p1-rel-162" source="id-t-nsb" target="id-t-sevt" xsi:type="Composition"/>
-    <relationship identifier="id-p1-rel-163" source="id-t-nsb" target="id-t-ssub" xsi:type="Composition"/>
-    <relationship identifier="id-p1-rel-164" source="id-t-nsb" target="id-t-sinv" xsi:type="Composition"/>
-    <relationship identifier="id-p1-rel-165" source="id-t-nsb" target="id-t-sdoc" xsi:type="Composition"/>
-    <relationship identifier="id-p1-rel-166" source="id-t-nsb" target="id-t-srep" xsi:type="Composition"/>
-    <relationship identifier="id-p1-rel-167" source="id-t-alb" target="id-t-ing" xsi:type="Flow">
+    <relationship identifier="id-p1-rel-143" source="id-d-prov" target="id-d-ofe" xsi:type="Association"/>
+    <relationship identifier="id-p1-rel-144" source="id-d-ctr" target="id-d-oc" xsi:type="Association"/>
+    <relationship identifier="id-p1-rel-145" source="id-d-oc" target="id-d-ent" xsi:type="Association"/>
+    <relationship identifier="id-p1-rel-146" source="id-d-oc" target="id-d-fac" xsi:type="Association"/>
+    <relationship identifier="id-p1-rel-147" source="id-d-ent" target="id-d-ubi" xsi:type="Association"/>
+    <relationship identifier="id-p1-rel-148" source="id-d-ubi" target="id-d-exi" xsi:type="Association"/>
+    <relationship identifier="id-p1-rel-149" source="id-d-cat" target="id-d-exi" xsi:type="Association"/>
+    <relationship identifier="id-p1-rel-150" source="id-t-dev" target="id-t-nav" xsi:type="Composition"/>
+    <relationship identifier="id-p1-rel-151" source="id-t-net" target="id-t-dev" xsi:type="Association"/>
+    <relationship identifier="id-p1-rel-152" source="id-t-net" target="id-t-alb" xsi:type="Association"/>
+    <relationship identifier="id-p1-rel-153" source="id-t-loc" target="id-t-alb" xsi:type="Aggregation"/>
+    <relationship identifier="id-p1-rel-154" source="id-t-loc" target="id-t-eks" xsi:type="Aggregation"/>
+    <relationship identifier="id-p1-rel-155" source="id-t-loc" target="id-t-rds" xsi:type="Aggregation"/>
+    <relationship identifier="id-p1-rel-156" source="id-t-loc" target="id-t-rdsr" xsi:type="Aggregation"/>
+    <relationship identifier="id-p1-rel-157" source="id-t-loc" target="id-t-redis" xsi:type="Aggregation"/>
+    <relationship identifier="id-p1-rel-158" source="id-t-loc" target="id-t-s3" xsi:type="Aggregation"/>
+    <relationship identifier="id-p1-rel-159" source="id-t-eks" target="id-t-nsf" xsi:type="Composition"/>
+    <relationship identifier="id-p1-rel-160" source="id-t-eks" target="id-t-nsb" xsi:type="Composition"/>
+    <relationship identifier="id-p1-rel-161" source="id-t-nsf" target="id-t-ing" xsi:type="Composition"/>
+    <relationship identifier="id-p1-rel-162" source="id-t-nsf" target="id-t-fe" xsi:type="Composition"/>
+    <relationship identifier="id-p1-rel-163" source="id-t-nsb" target="id-t-gw" xsi:type="Composition"/>
+    <relationship identifier="id-p1-rel-164" source="id-t-nsb" target="id-t-auth" xsi:type="Composition"/>
+    <relationship identifier="id-p1-rel-165" source="id-t-nsb" target="id-t-sprov" xsi:type="Composition"/>
+    <relationship identifier="id-p1-rel-166" source="id-t-nsb" target="id-t-scat" xsi:type="Composition"/>
+    <relationship identifier="id-p1-rel-167" source="id-t-nsb" target="id-t-sevt" xsi:type="Composition"/>
+    <relationship identifier="id-p1-rel-168" source="id-t-nsb" target="id-t-ssub" xsi:type="Composition"/>
+    <relationship identifier="id-p1-rel-169" source="id-t-nsb" target="id-t-sinv" xsi:type="Composition"/>
+    <relationship identifier="id-p1-rel-170" source="id-t-nsb" target="id-t-sdoc" xsi:type="Composition"/>
+    <relationship identifier="id-p1-rel-171" source="id-t-nsb" target="id-t-srep" xsi:type="Composition"/>
+    <relationship identifier="id-p1-rel-172" source="id-t-alb" target="id-t-ing" xsi:type="Flow">
       <name xml:lang="es">TCP:80</name>
     </relationship>
-    <relationship identifier="id-p1-rel-168" source="id-t-ing" target="id-t-fe" xsi:type="Flow">
+    <relationship identifier="id-p1-rel-173" source="id-t-ing" target="id-t-fe" xsi:type="Flow">
       <name xml:lang="es">HTTP</name>
     </relationship>
-    <relationship identifier="id-p1-rel-169" source="id-t-fe" target="id-t-gw" xsi:type="Flow">
+    <relationship identifier="id-p1-rel-174" source="id-t-fe" target="id-t-gw" xsi:type="Flow">
       <name xml:lang="es">API REST</name>
     </relationship>
-    <relationship identifier="id-p1-rel-170" source="id-t-gw" target="id-t-auth" xsi:type="Flow">
+    <relationship identifier="id-p1-rel-175" source="id-t-gw" target="id-t-auth" xsi:type="Flow">
       <name xml:lang="es">gRPC/REST</name>
     </relationship>
-    <relationship identifier="id-p1-rel-171" source="id-t-gw" target="id-t-sprov" xsi:type="Flow">
+    <relationship identifier="id-p1-rel-176" source="id-t-gw" target="id-t-sprov" xsi:type="Flow">
       <name xml:lang="es">gRPC/REST</name>
     </relationship>
-    <relationship identifier="id-p1-rel-172" source="id-t-gw" target="id-t-sevt" xsi:type="Flow">
+    <relationship identifier="id-p1-rel-177" source="id-t-gw" target="id-t-scat" xsi:type="Flow">
       <name xml:lang="es">gRPC/REST</name>
     </relationship>
-    <relationship identifier="id-p1-rel-173" source="id-t-gw" target="id-t-sinv" xsi:type="Flow">
+    <relationship identifier="id-p1-rel-178" source="id-t-gw" target="id-t-sevt" xsi:type="Flow">
       <name xml:lang="es">gRPC/REST</name>
     </relationship>
-    <relationship identifier="id-p1-rel-174" source="id-t-gw" target="id-t-sdoc" xsi:type="Flow">
+    <relationship identifier="id-p1-rel-179" source="id-t-gw" target="id-t-sinv" xsi:type="Flow">
       <name xml:lang="es">gRPC/REST</name>
     </relationship>
-    <relationship identifier="id-p1-rel-175" source="id-t-gw" target="id-t-srep" xsi:type="Flow">
+    <relationship identifier="id-p1-rel-180" source="id-t-gw" target="id-t-sdoc" xsi:type="Flow">
       <name xml:lang="es">gRPC/REST</name>
     </relationship>
-    <relationship identifier="id-p1-rel-176" source="id-t-gw" target="id-t-ssub" xsi:type="Flow">
+    <relationship identifier="id-p1-rel-181" source="id-t-gw" target="id-t-srep" xsi:type="Flow">
+      <name xml:lang="es">gRPC/REST</name>
+    </relationship>
+    <relationship identifier="id-p1-rel-182" source="id-t-gw" target="id-t-ssub" xsi:type="Flow">
       <name xml:lang="es">WebSocket</name>
     </relationship>
-    <relationship identifier="id-p1-rel-177" source="id-t-auth" target="id-t-rds" xsi:type="Flow">
+    <relationship identifier="id-p1-rel-183" source="id-t-auth" target="id-t-rds" xsi:type="Flow">
       <name xml:lang="es">TCP:5432</name>
     </relationship>
-    <relationship identifier="id-p1-rel-178" source="id-t-sprov" target="id-t-rds" xsi:type="Flow">
+    <relationship identifier="id-p1-rel-184" source="id-t-sprov" target="id-t-rds" xsi:type="Flow">
       <name xml:lang="es">TCP:5432</name>
     </relationship>
-    <relationship identifier="id-p1-rel-179" source="id-t-sevt" target="id-t-rds" xsi:type="Flow">
+    <relationship identifier="id-p1-rel-185" source="id-t-scat" target="id-t-rds" xsi:type="Flow">
       <name xml:lang="es">TCP:5432</name>
     </relationship>
-    <relationship identifier="id-p1-rel-180" source="id-t-sinv" target="id-t-rds" xsi:type="Flow">
+    <relationship identifier="id-p1-rel-186" source="id-t-sevt" target="id-t-rds" xsi:type="Flow">
       <name xml:lang="es">TCP:5432</name>
     </relationship>
-    <relationship identifier="id-p1-rel-181" source="id-t-sdoc" target="id-t-rds" xsi:type="Flow">
+    <relationship identifier="id-p1-rel-187" source="id-t-sinv" target="id-t-rds" xsi:type="Flow">
       <name xml:lang="es">TCP:5432</name>
     </relationship>
-    <relationship identifier="id-p1-rel-182" source="id-t-srep" target="id-t-rds" xsi:type="Flow">
+    <relationship identifier="id-p1-rel-188" source="id-t-sdoc" target="id-t-rds" xsi:type="Flow">
       <name xml:lang="es">TCP:5432</name>
     </relationship>
-    <relationship identifier="id-p1-rel-183" source="id-t-ssub" target="id-t-redis" xsi:type="Flow">
+    <relationship identifier="id-p1-rel-189" source="id-t-srep" target="id-t-rdsr" xsi:type="Flow">
+      <name xml:lang="es">TCP:5432 (solo lectura)</name>
+    </relationship>
+    <relationship identifier="id-p1-rel-190" source="id-t-rds" target="id-t-rdsr" xsi:type="Flow">
+      <name xml:lang="es">replicación asíncrona</name>
+    </relationship>
+    <relationship identifier="id-p1-rel-191" source="id-t-ssub" target="id-t-redis" xsi:type="Flow">
       <name xml:lang="es">TCP:6379</name>
     </relationship>
-    <relationship identifier="id-p1-rel-184" source="id-t-sprov" target="id-t-s3" xsi:type="Flow">
+    <relationship identifier="id-p1-rel-192" source="id-t-sprov" target="id-t-s3" xsi:type="Flow">
       <name xml:lang="es">HTTPS:443</name>
     </relationship>
-    <relationship identifier="id-p1-rel-185" source="id-t-sdoc" target="id-t-s3" xsi:type="Flow">
+    <relationship identifier="id-p1-rel-193" source="id-t-sdoc" target="id-t-s3" xsi:type="Flow">
       <name xml:lang="es">HTTPS:443</name>
     </relationship>
-    <relationship identifier="id-p1-rel-186" source="id-t-alb" target="id-ts-lb" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-187" source="id-t-eks" target="id-ts-k8s" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-188" source="id-t-rds" target="id-ts-db" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-189" source="id-t-redis" target="id-ts-cache" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-190" source="id-t-s3" target="id-ts-obj" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-191" source="id-t-eks" target="id-ts-ntp" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-192" source="id-t-fe" target="id-art-fe" xsi:type="Assignment"/>
-    <relationship identifier="id-p1-rel-193" source="id-art-fe" target="id-a-srm" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-194" source="id-t-gw" target="id-art-gw" xsi:type="Assignment"/>
-    <relationship identifier="id-p1-rel-195" source="id-art-gw" target="id-a-srm" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-196" source="id-t-auth" target="id-art-auth" xsi:type="Assignment"/>
-    <relationship identifier="id-p1-rel-197" source="id-art-auth" target="id-m1" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-198" source="id-t-sprov" target="id-art-prov" xsi:type="Assignment"/>
-    <relationship identifier="id-p1-rel-199" source="id-art-prov" target="id-m2" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-200" source="id-art-prov" target="id-m3" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-201" source="id-t-sevt" target="id-art-evt" xsi:type="Assignment"/>
-    <relationship identifier="id-p1-rel-202" source="id-art-evt" target="id-m4" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-203" source="id-t-ssub" target="id-art-sub" xsi:type="Assignment"/>
-    <relationship identifier="id-p1-rel-204" source="id-art-sub" target="id-m5" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-205" source="id-t-sinv" target="id-art-inv" xsi:type="Assignment"/>
-    <relationship identifier="id-p1-rel-206" source="id-art-inv" target="id-m6" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-207" source="id-t-sdoc" target="id-art-doc" xsi:type="Assignment"/>
-    <relationship identifier="id-p1-rel-208" source="id-art-doc" target="id-m7" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-209" source="id-t-srep" target="id-art-rep" xsi:type="Assignment"/>
-    <relationship identifier="id-p1-rel-210" source="id-art-rep" target="id-m8" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-211" source="id-t-loc" target="id-art-fe" xsi:type="Aggregation"/>
-    <relationship identifier="id-p1-rel-212" source="id-t-loc" target="id-art-gw" xsi:type="Aggregation"/>
-    <relationship identifier="id-p1-rel-213" source="id-t-loc" target="id-art-auth" xsi:type="Aggregation"/>
-    <relationship identifier="id-p1-rel-214" source="id-t-loc" target="id-art-prov" xsi:type="Aggregation"/>
-    <relationship identifier="id-p1-rel-215" source="id-t-loc" target="id-art-evt" xsi:type="Aggregation"/>
-    <relationship identifier="id-p1-rel-216" source="id-t-loc" target="id-art-sub" xsi:type="Aggregation"/>
-    <relationship identifier="id-p1-rel-217" source="id-t-loc" target="id-art-inv" xsi:type="Aggregation"/>
-    <relationship identifier="id-p1-rel-218" source="id-t-loc" target="id-art-doc" xsi:type="Aggregation"/>
-    <relationship identifier="id-p1-rel-219" source="id-t-loc" target="id-art-rep" xsi:type="Aggregation"/>
-    <relationship identifier="id-p1-rel-220" source="id-t-loc" target="id-art-db" xsi:type="Aggregation"/>
-    <relationship identifier="id-p1-rel-221" source="id-t-loc" target="id-art-s3" xsi:type="Aggregation"/>
-    <relationship identifier="id-p1-rel-222" source="id-t-rds" target="id-art-db" xsi:type="Assignment"/>
-    <relationship identifier="id-p1-rel-223" source="id-t-s3" target="id-art-s3" xsi:type="Assignment"/>
-    <relationship identifier="id-p1-rel-224" source="id-art-db" target="id-d-prov" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-225" source="id-art-db" target="id-d-cat" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-226" source="id-art-db" target="id-d-evt" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-227" source="id-art-db" target="id-d-ofe" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-228" source="id-art-db" target="id-d-sub" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-229" source="id-art-db" target="id-d-oc" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-230" source="id-art-db" target="id-d-ctr" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-231" source="id-art-db" target="id-d-fac" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-232" source="id-art-db" target="id-d-ent" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-233" source="id-art-db" target="id-d-ubi" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-234" source="id-art-db" target="id-d-exi" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-235" source="id-art-db" target="id-d-bit" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-236" source="id-art-s3" target="id-d-fac" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-237" source="id-art-s3" target="id-d-ctr" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-238" source="id-ts-lb" target="id-a-srm" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-239" source="id-ts-k8s" target="id-a-srm" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-240" source="id-ts-db" target="id-a-srm" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-241" source="id-ts-cache" target="id-m5" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-242" source="id-ts-obj" target="id-m7" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-243" source="id-ts-ntp" target="id-m4" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-244" source="id-ts-ntp" target="id-m5" xsi:type="Serving"/>
-    <relationship identifier="id-p1-rel-245" source="id-p1" target="id-cap-prov" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-246" source="id-p2" target="id-cap-abast" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-247" source="id-p3" target="id-cap-abast" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-248" source="id-p4" target="id-cap-abast" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-249" source="id-p5" target="id-cap-bod" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-250" source="id-p6" target="id-cap-bod" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-251" source="id-m1" target="id-cap-bi" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-252" source="id-m8" target="id-cap-bi" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-253" source="id-t-rds" target="id-req-ha" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-254" source="id-t-eks" target="id-req-ha" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-255" source="id-ts-ntp" target="id-req-ha" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-256" source="id-m1" target="id-req-sec" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-257" source="id-ts-obj" target="id-req-sec" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-258" source="id-a-srm" target="id-coa-srm" xsi:type="Realization"/>
-    <relationship identifier="id-p1-rel-259" source="id-res-cloud" target="id-t-loc" xsi:type="Association"/>
-    <relationship identifier="id-p1-rel-260" source="id-pl-3" target="id-a-srm" xsi:type="Composition"/>
+    <relationship identifier="id-p1-rel-194" source="id-t-alb" target="id-ts-lb" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-195" source="id-t-eks" target="id-ts-k8s" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-196" source="id-t-rds" target="id-ts-db" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-197" source="id-t-redis" target="id-ts-cache" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-198" source="id-t-s3" target="id-ts-obj" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-199" source="id-t-eks" target="id-ts-ntp" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-200" source="id-t-rdsr" target="id-ts-rr" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-201" source="id-t-fe" target="id-art-fe" xsi:type="Assignment"/>
+    <relationship identifier="id-p1-rel-202" source="id-art-fe" target="id-a-srm" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-203" source="id-t-gw" target="id-art-gw" xsi:type="Assignment"/>
+    <relationship identifier="id-p1-rel-204" source="id-art-gw" target="id-a-srm" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-205" source="id-t-auth" target="id-art-auth" xsi:type="Assignment"/>
+    <relationship identifier="id-p1-rel-206" source="id-art-auth" target="id-m1" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-207" source="id-t-sprov" target="id-art-prov" xsi:type="Assignment"/>
+    <relationship identifier="id-p1-rel-208" source="id-art-prov" target="id-m2" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-209" source="id-t-scat" target="id-art-cat" xsi:type="Assignment"/>
+    <relationship identifier="id-p1-rel-210" source="id-art-cat" target="id-m3" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-211" source="id-t-sevt" target="id-art-evt" xsi:type="Assignment"/>
+    <relationship identifier="id-p1-rel-212" source="id-art-evt" target="id-m4" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-213" source="id-t-ssub" target="id-art-sub" xsi:type="Assignment"/>
+    <relationship identifier="id-p1-rel-214" source="id-art-sub" target="id-m5" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-215" source="id-t-sinv" target="id-art-inv" xsi:type="Assignment"/>
+    <relationship identifier="id-p1-rel-216" source="id-art-inv" target="id-m6" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-217" source="id-t-sdoc" target="id-art-doc" xsi:type="Assignment"/>
+    <relationship identifier="id-p1-rel-218" source="id-art-doc" target="id-m7" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-219" source="id-t-srep" target="id-art-rep" xsi:type="Assignment"/>
+    <relationship identifier="id-p1-rel-220" source="id-art-rep" target="id-m8" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-221" source="id-t-loc" target="id-art-fe" xsi:type="Aggregation"/>
+    <relationship identifier="id-p1-rel-222" source="id-t-loc" target="id-art-gw" xsi:type="Aggregation"/>
+    <relationship identifier="id-p1-rel-223" source="id-t-loc" target="id-art-auth" xsi:type="Aggregation"/>
+    <relationship identifier="id-p1-rel-224" source="id-t-loc" target="id-art-prov" xsi:type="Aggregation"/>
+    <relationship identifier="id-p1-rel-225" source="id-t-loc" target="id-art-cat" xsi:type="Aggregation"/>
+    <relationship identifier="id-p1-rel-226" source="id-t-loc" target="id-art-evt" xsi:type="Aggregation"/>
+    <relationship identifier="id-p1-rel-227" source="id-t-loc" target="id-art-sub" xsi:type="Aggregation"/>
+    <relationship identifier="id-p1-rel-228" source="id-t-loc" target="id-art-inv" xsi:type="Aggregation"/>
+    <relationship identifier="id-p1-rel-229" source="id-t-loc" target="id-art-doc" xsi:type="Aggregation"/>
+    <relationship identifier="id-p1-rel-230" source="id-t-loc" target="id-art-rep" xsi:type="Aggregation"/>
+    <relationship identifier="id-p1-rel-231" source="id-t-loc" target="id-art-db" xsi:type="Aggregation"/>
+    <relationship identifier="id-p1-rel-232" source="id-t-loc" target="id-art-s3" xsi:type="Aggregation"/>
+    <relationship identifier="id-p1-rel-233" source="id-t-rds" target="id-art-db" xsi:type="Assignment"/>
+    <relationship identifier="id-p1-rel-234" source="id-t-s3" target="id-art-s3" xsi:type="Assignment"/>
+    <relationship identifier="id-p1-rel-235" source="id-art-db" target="id-d-prov" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-236" source="id-art-db" target="id-d-cat" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-237" source="id-art-db" target="id-d-evt" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-238" source="id-art-db" target="id-d-ofe" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-239" source="id-art-db" target="id-d-sub" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-240" source="id-art-db" target="id-d-oc" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-241" source="id-art-db" target="id-d-ctr" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-242" source="id-art-db" target="id-d-fac" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-243" source="id-art-db" target="id-d-ent" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-244" source="id-art-db" target="id-d-ubi" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-245" source="id-art-db" target="id-d-exi" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-246" source="id-art-db" target="id-d-bit" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-247" source="id-art-s3" target="id-d-fac" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-248" source="id-art-s3" target="id-d-ctr" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-249" source="id-ts-lb" target="id-a-srm" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-250" source="id-ts-k8s" target="id-a-srm" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-251" source="id-ts-db" target="id-a-srm" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-252" source="id-ts-cache" target="id-m5" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-253" source="id-ts-obj" target="id-m7" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-254" source="id-ts-ntp" target="id-m4" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-255" source="id-ts-ntp" target="id-m5" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-256" source="id-ts-rr" target="id-m8" xsi:type="Serving"/>
+    <relationship identifier="id-p1-rel-257" source="id-p1" target="id-cap-prov" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-258" source="id-p2" target="id-cap-abast" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-259" source="id-p3" target="id-cap-abast" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-260" source="id-p4" target="id-cap-abast" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-261" source="id-p5" target="id-cap-bod" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-262" source="id-p6" target="id-cap-bod" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-263" source="id-m1" target="id-cap-bi" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-264" source="id-m8" target="id-cap-bi" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-265" source="id-t-rds" target="id-req-ha" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-266" source="id-t-eks" target="id-req-ha" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-267" source="id-ts-ntp" target="id-req-ha" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-268" source="id-m1" target="id-req-sec" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-269" source="id-ts-obj" target="id-req-sec" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-270" source="id-a-srm" target="id-coa-srm" xsi:type="Realization"/>
+    <relationship identifier="id-p1-rel-271" source="id-res-cloud" target="id-t-loc" xsi:type="Association"/>
+    <relationship identifier="id-p1-rel-272" source="id-pl-3" target="id-a-srm" xsi:type="Composition"/>
     <!-- ===== Modelo de P2 (Susana) ===== -->
     <!-- Relaciones Motivación -->
     <relationship identifier="id-rel-1" source="id-sh-dir" target="id-drv-ef" xsi:type="Association"/>
@@ -1029,45 +1059,48 @@
         <connection identifier="id-p1-view-2-c6" relationshipRef="id-p1-rel-7" xsi:type="Relationship" source="id-p1-view-2-n2" target="id-p1-view-2-n16"/>
         <connection identifier="id-p1-view-2-c7" relationshipRef="id-p1-rel-8" xsi:type="Relationship" source="id-p1-view-2-n2" target="id-p1-view-2-n18"/>
         <connection identifier="id-p1-view-2-c8" relationshipRef="id-p1-rel-15" xsi:type="Relationship" source="id-p1-view-2-n4" target="id-p1-view-2-n21"/>
-        <connection identifier="id-p1-view-2-c9" relationshipRef="id-p1-rel-16" xsi:type="Relationship" source="id-p1-view-2-n4" target="id-p1-view-2-n25"/>
-        <connection identifier="id-p1-view-2-c10" relationshipRef="id-p1-rel-17" xsi:type="Relationship" source="id-p1-view-2-n4" target="id-p1-view-2-n35"/>
-        <connection identifier="id-p1-view-2-c11" relationshipRef="id-p1-rel-18" xsi:type="Relationship" source="id-p1-view-2-n6" target="id-p1-view-2-n21"/>
-        <connection identifier="id-p1-view-2-c12" relationshipRef="id-p1-rel-19" xsi:type="Relationship" source="id-p1-view-2-n6" target="id-p1-view-2-n23"/>
-        <connection identifier="id-p1-view-2-c13" relationshipRef="id-p1-rel-20" xsi:type="Relationship" source="id-p1-view-2-n6" target="id-p1-view-2-n27"/>
-        <connection identifier="id-p1-view-2-c14" relationshipRef="id-p1-rel-21" xsi:type="Relationship" source="id-p1-view-2-n8" target="id-p1-view-2-n23"/>
-        <connection identifier="id-p1-view-2-c15" relationshipRef="id-p1-rel-22" xsi:type="Relationship" source="id-p1-view-2-n8" target="id-p1-view-2-n25"/>
-        <connection identifier="id-p1-view-2-c16" relationshipRef="id-p1-rel-23" xsi:type="Relationship" source="id-p1-view-2-n8" target="id-p1-view-2-n27"/>
-        <connection identifier="id-p1-view-2-c17" relationshipRef="id-p1-rel-24" xsi:type="Relationship" source="id-p1-view-2-n10" target="id-p1-view-2-n31"/>
-        <connection identifier="id-p1-view-2-c18" relationshipRef="id-p1-rel-25" xsi:type="Relationship" source="id-p1-view-2-n12" target="id-p1-view-2-n38"/>
-        <connection identifier="id-p1-view-2-c19" relationshipRef="id-p1-rel-26" xsi:type="Relationship" source="id-p1-view-2-n21" target="id-p1-view-2-n23"/>
-        <connection identifier="id-p1-view-2-c20" relationshipRef="id-p1-rel-27" xsi:type="Relationship" source="id-p1-view-2-n38" target="id-p1-view-2-n23"/>
-        <connection identifier="id-p1-view-2-c21" relationshipRef="id-p1-rel-28" xsi:type="Relationship" source="id-p1-view-2-n23" target="id-p1-view-2-n25"/>
-        <connection identifier="id-p1-view-2-c22" relationshipRef="id-p1-rel-29" xsi:type="Relationship" source="id-p1-view-2-n40" target="id-p1-view-2-n25"/>
-        <connection identifier="id-p1-view-2-c23" relationshipRef="id-p1-rel-30" xsi:type="Relationship" source="id-p1-view-2-n25" target="id-p1-view-2-n27"/>
-        <connection identifier="id-p1-view-2-c24" relationshipRef="id-p1-rel-31" xsi:type="Relationship" source="id-p1-view-2-n27" target="id-p1-view-2-n31"/>
-        <connection identifier="id-p1-view-2-c25" relationshipRef="id-p1-rel-32" xsi:type="Relationship" source="id-p1-view-2-n42" target="id-p1-view-2-n35"/>
-        <connection identifier="id-p1-view-2-c26" relationshipRef="id-p1-rel-33" xsi:type="Relationship" source="id-p1-view-2-n31" target="id-p1-view-2-n35"/>
-        <connection identifier="id-p1-view-2-c27" relationshipRef="id-p1-rel-34" xsi:type="Relationship" source="id-p1-view-2-n21" target="id-p1-view-2-n44"/>
-        <connection identifier="id-p1-view-2-c28" relationshipRef="id-p1-rel-35" xsi:type="Relationship" source="id-p1-view-2-n23" target="id-p1-view-2-n46"/>
-        <connection identifier="id-p1-view-2-c29" relationshipRef="id-p1-rel-36" xsi:type="Relationship" source="id-p1-view-2-n25" target="id-p1-view-2-n46"/>
-        <connection identifier="id-p1-view-2-c30" relationshipRef="id-p1-rel-37" xsi:type="Relationship" source="id-p1-view-2-n27" target="id-p1-view-2-n48"/>
-        <connection identifier="id-p1-view-2-c31" relationshipRef="id-p1-rel-38" xsi:type="Relationship" source="id-p1-view-2-n31" target="id-p1-view-2-n50"/>
-        <connection identifier="id-p1-view-2-c32" relationshipRef="id-p1-rel-39" xsi:type="Relationship" source="id-p1-view-2-n35" target="id-p1-view-2-n52"/>
-        <connection identifier="id-p1-view-2-c33" relationshipRef="id-p1-rel-40" xsi:type="Relationship" source="id-p1-view-2-n46" target="id-p1-view-2-n12"/>
-        <connection identifier="id-p1-view-2-c34" relationshipRef="id-p1-rel-41" xsi:type="Relationship" source="id-p1-view-2-n48" target="id-p1-view-2-n12"/>
-        <connection identifier="id-p1-view-2-c35" relationshipRef="id-p1-rel-42" xsi:type="Relationship" source="id-p1-view-2-n21" target="id-p1-view-2-n54"/>
-        <connection identifier="id-p1-view-2-c36" relationshipRef="id-p1-rel-43" xsi:type="Relationship" source="id-p1-view-2-n23" target="id-p1-view-2-n56"/>
-        <connection identifier="id-p1-view-2-c37" relationshipRef="id-p1-rel-44" xsi:type="Relationship" source="id-p1-view-2-n25" target="id-p1-view-2-n56"/>
-        <connection identifier="id-p1-view-2-c38" relationshipRef="id-p1-rel-45" xsi:type="Relationship" source="id-p1-view-2-n25" target="id-p1-view-2-n58"/>
-        <connection identifier="id-p1-view-2-c39" relationshipRef="id-p1-rel-46" xsi:type="Relationship" source="id-p1-view-2-n25" target="id-p1-view-2-n60"/>
-        <connection identifier="id-p1-view-2-c40" relationshipRef="id-p1-rel-47" xsi:type="Relationship" source="id-p1-view-2-n27" target="id-p1-view-2-n60"/>
-        <connection identifier="id-p1-view-2-c41" relationshipRef="id-p1-rel-48" xsi:type="Relationship" source="id-p1-view-2-n27" target="id-p1-view-2-n62"/>
-        <connection identifier="id-p1-view-2-c42" relationshipRef="id-p1-rel-49" xsi:type="Relationship" source="id-p1-view-2-n27" target="id-p1-view-2-n64"/>
-        <connection identifier="id-p1-view-2-c43" relationshipRef="id-p1-rel-50" xsi:type="Relationship" source="id-p1-view-2-n31" target="id-p1-view-2-n62"/>
-        <connection identifier="id-p1-view-2-c44" relationshipRef="id-p1-rel-51" xsi:type="Relationship" source="id-p1-view-2-n31" target="id-p1-view-2-n66"/>
-        <connection identifier="id-p1-view-2-c45" relationshipRef="id-p1-rel-52" xsi:type="Relationship" source="id-p1-view-2-n35" target="id-p1-view-2-n68"/>
-        <connection identifier="id-p1-view-2-c46" relationshipRef="id-p1-rel-53" xsi:type="Relationship" source="id-p1-view-2-n35" target="id-p1-view-2-n62"/>
-        <connection identifier="id-p1-view-2-c47" relationshipRef="id-p1-rel-54" xsi:type="Relationship" source="id-p1-view-2-n35" target="id-p1-view-2-n66"/>
+        <connection identifier="id-p1-view-2-c9" relationshipRef="id-p1-rel-16" xsi:type="Relationship" source="id-p1-view-2-n4" target="id-p1-view-2-n23"/>
+        <connection identifier="id-p1-view-2-c10" relationshipRef="id-p1-rel-17" xsi:type="Relationship" source="id-p1-view-2-n4" target="id-p1-view-2-n25"/>
+        <connection identifier="id-p1-view-2-c11" relationshipRef="id-p1-rel-18" xsi:type="Relationship" source="id-p1-view-2-n4" target="id-p1-view-2-n35"/>
+        <connection identifier="id-p1-view-2-c12" relationshipRef="id-p1-rel-19" xsi:type="Relationship" source="id-p1-view-2-n6" target="id-p1-view-2-n21"/>
+        <connection identifier="id-p1-view-2-c13" relationshipRef="id-p1-rel-20" xsi:type="Relationship" source="id-p1-view-2-n6" target="id-p1-view-2-n23"/>
+        <connection identifier="id-p1-view-2-c14" relationshipRef="id-p1-rel-21" xsi:type="Relationship" source="id-p1-view-2-n6" target="id-p1-view-2-n25"/>
+        <connection identifier="id-p1-view-2-c15" relationshipRef="id-p1-rel-22" xsi:type="Relationship" source="id-p1-view-2-n6" target="id-p1-view-2-n27"/>
+        <connection identifier="id-p1-view-2-c16" relationshipRef="id-p1-rel-23" xsi:type="Relationship" source="id-p1-view-2-n8" target="id-p1-view-2-n21"/>
+        <connection identifier="id-p1-view-2-c17" relationshipRef="id-p1-rel-24" xsi:type="Relationship" source="id-p1-view-2-n8" target="id-p1-view-2-n23"/>
+        <connection identifier="id-p1-view-2-c18" relationshipRef="id-p1-rel-25" xsi:type="Relationship" source="id-p1-view-2-n8" target="id-p1-view-2-n25"/>
+        <connection identifier="id-p1-view-2-c19" relationshipRef="id-p1-rel-26" xsi:type="Relationship" source="id-p1-view-2-n8" target="id-p1-view-2-n27"/>
+        <connection identifier="id-p1-view-2-c20" relationshipRef="id-p1-rel-27" xsi:type="Relationship" source="id-p1-view-2-n10" target="id-p1-view-2-n31"/>
+        <connection identifier="id-p1-view-2-c21" relationshipRef="id-p1-rel-28" xsi:type="Relationship" source="id-p1-view-2-n12" target="id-p1-view-2-n38"/>
+        <connection identifier="id-p1-view-2-c22" relationshipRef="id-p1-rel-29" xsi:type="Relationship" source="id-p1-view-2-n21" target="id-p1-view-2-n23"/>
+        <connection identifier="id-p1-view-2-c23" relationshipRef="id-p1-rel-30" xsi:type="Relationship" source="id-p1-view-2-n38" target="id-p1-view-2-n23"/>
+        <connection identifier="id-p1-view-2-c24" relationshipRef="id-p1-rel-31" xsi:type="Relationship" source="id-p1-view-2-n23" target="id-p1-view-2-n25"/>
+        <connection identifier="id-p1-view-2-c25" relationshipRef="id-p1-rel-32" xsi:type="Relationship" source="id-p1-view-2-n40" target="id-p1-view-2-n25"/>
+        <connection identifier="id-p1-view-2-c26" relationshipRef="id-p1-rel-33" xsi:type="Relationship" source="id-p1-view-2-n25" target="id-p1-view-2-n27"/>
+        <connection identifier="id-p1-view-2-c27" relationshipRef="id-p1-rel-34" xsi:type="Relationship" source="id-p1-view-2-n27" target="id-p1-view-2-n31"/>
+        <connection identifier="id-p1-view-2-c28" relationshipRef="id-p1-rel-35" xsi:type="Relationship" source="id-p1-view-2-n42" target="id-p1-view-2-n35"/>
+        <connection identifier="id-p1-view-2-c29" relationshipRef="id-p1-rel-36" xsi:type="Relationship" source="id-p1-view-2-n31" target="id-p1-view-2-n35"/>
+        <connection identifier="id-p1-view-2-c30" relationshipRef="id-p1-rel-37" xsi:type="Relationship" source="id-p1-view-2-n21" target="id-p1-view-2-n44"/>
+        <connection identifier="id-p1-view-2-c31" relationshipRef="id-p1-rel-38" xsi:type="Relationship" source="id-p1-view-2-n23" target="id-p1-view-2-n46"/>
+        <connection identifier="id-p1-view-2-c32" relationshipRef="id-p1-rel-39" xsi:type="Relationship" source="id-p1-view-2-n25" target="id-p1-view-2-n46"/>
+        <connection identifier="id-p1-view-2-c33" relationshipRef="id-p1-rel-40" xsi:type="Relationship" source="id-p1-view-2-n27" target="id-p1-view-2-n48"/>
+        <connection identifier="id-p1-view-2-c34" relationshipRef="id-p1-rel-41" xsi:type="Relationship" source="id-p1-view-2-n31" target="id-p1-view-2-n50"/>
+        <connection identifier="id-p1-view-2-c35" relationshipRef="id-p1-rel-42" xsi:type="Relationship" source="id-p1-view-2-n35" target="id-p1-view-2-n52"/>
+        <connection identifier="id-p1-view-2-c36" relationshipRef="id-p1-rel-43" xsi:type="Relationship" source="id-p1-view-2-n46" target="id-p1-view-2-n12"/>
+        <connection identifier="id-p1-view-2-c37" relationshipRef="id-p1-rel-44" xsi:type="Relationship" source="id-p1-view-2-n48" target="id-p1-view-2-n12"/>
+        <connection identifier="id-p1-view-2-c38" relationshipRef="id-p1-rel-45" xsi:type="Relationship" source="id-p1-view-2-n21" target="id-p1-view-2-n54"/>
+        <connection identifier="id-p1-view-2-c39" relationshipRef="id-p1-rel-46" xsi:type="Relationship" source="id-p1-view-2-n23" target="id-p1-view-2-n56"/>
+        <connection identifier="id-p1-view-2-c40" relationshipRef="id-p1-rel-47" xsi:type="Relationship" source="id-p1-view-2-n25" target="id-p1-view-2-n56"/>
+        <connection identifier="id-p1-view-2-c41" relationshipRef="id-p1-rel-48" xsi:type="Relationship" source="id-p1-view-2-n25" target="id-p1-view-2-n58"/>
+        <connection identifier="id-p1-view-2-c42" relationshipRef="id-p1-rel-49" xsi:type="Relationship" source="id-p1-view-2-n25" target="id-p1-view-2-n60"/>
+        <connection identifier="id-p1-view-2-c43" relationshipRef="id-p1-rel-50" xsi:type="Relationship" source="id-p1-view-2-n27" target="id-p1-view-2-n60"/>
+        <connection identifier="id-p1-view-2-c44" relationshipRef="id-p1-rel-51" xsi:type="Relationship" source="id-p1-view-2-n27" target="id-p1-view-2-n62"/>
+        <connection identifier="id-p1-view-2-c45" relationshipRef="id-p1-rel-52" xsi:type="Relationship" source="id-p1-view-2-n27" target="id-p1-view-2-n64"/>
+        <connection identifier="id-p1-view-2-c46" relationshipRef="id-p1-rel-53" xsi:type="Relationship" source="id-p1-view-2-n31" target="id-p1-view-2-n62"/>
+        <connection identifier="id-p1-view-2-c47" relationshipRef="id-p1-rel-54" xsi:type="Relationship" source="id-p1-view-2-n31" target="id-p1-view-2-n66"/>
+        <connection identifier="id-p1-view-2-c48" relationshipRef="id-p1-rel-55" xsi:type="Relationship" source="id-p1-view-2-n35" target="id-p1-view-2-n68"/>
+        <connection identifier="id-p1-view-2-c49" relationshipRef="id-p1-rel-56" xsi:type="Relationship" source="id-p1-view-2-n35" target="id-p1-view-2-n62"/>
+        <connection identifier="id-p1-view-2-c50" relationshipRef="id-p1-rel-57" xsi:type="Relationship" source="id-p1-view-2-n35" target="id-p1-view-2-n66"/>
       </view>
       <view identifier="id-p1-view-3" xsi:type="Diagram">
         <name xml:lang="es">03 - Vista de Capa de Aplicación</name>
@@ -1135,32 +1168,32 @@
         </node>
         <node identifier="id-p1-view-3-n62" elementRef="id-x-pagos" xsi:type="Element" x="1150" y="540" w="200" h="50">
         </node>
-        <connection identifier="id-p1-view-3-c0" relationshipRef="id-p1-rel-63" xsi:type="Relationship" source="id-p1-view-3-n6" target="id-p1-view-3-n0"/>
-        <connection identifier="id-p1-view-3-c1" relationshipRef="id-p1-rel-64" xsi:type="Relationship" source="id-p1-view-3-n6" target="id-p1-view-3-n2"/>
-        <connection identifier="id-p1-view-3-c2" relationshipRef="id-p1-rel-65" xsi:type="Relationship" source="id-p1-view-3-n6" target="id-p1-view-3-n4"/>
-        <connection identifier="id-p1-view-3-c3" relationshipRef="id-p1-rel-66" xsi:type="Relationship" source="id-p1-view-3-n7" target="id-p1-view-3-n24"/>
-        <connection identifier="id-p1-view-3-c4" relationshipRef="id-p1-rel-67" xsi:type="Relationship" source="id-p1-view-3-n9" target="id-p1-view-3-n26"/>
-        <connection identifier="id-p1-view-3-c5" relationshipRef="id-p1-rel-68" xsi:type="Relationship" source="id-p1-view-3-n11" target="id-p1-view-3-n28"/>
-        <connection identifier="id-p1-view-3-c6" relationshipRef="id-p1-rel-69" xsi:type="Relationship" source="id-p1-view-3-n13" target="id-p1-view-3-n30"/>
-        <connection identifier="id-p1-view-3-c7" relationshipRef="id-p1-rel-70" xsi:type="Relationship" source="id-p1-view-3-n15" target="id-p1-view-3-n32"/>
-        <connection identifier="id-p1-view-3-c8" relationshipRef="id-p1-rel-71" xsi:type="Relationship" source="id-p1-view-3-n17" target="id-p1-view-3-n34"/>
-        <connection identifier="id-p1-view-3-c9" relationshipRef="id-p1-rel-72" xsi:type="Relationship" source="id-p1-view-3-n19" target="id-p1-view-3-n36"/>
-        <connection identifier="id-p1-view-3-c10" relationshipRef="id-p1-rel-73" xsi:type="Relationship" source="id-p1-view-3-n21" target="id-p1-view-3-n38"/>
-        <connection identifier="id-p1-view-3-c11" relationshipRef="id-p1-rel-97" xsi:type="Relationship" source="id-p1-view-3-n40" target="id-p1-view-3-n7"/>
-        <connection identifier="id-p1-view-3-c12" relationshipRef="id-p1-rel-98" xsi:type="Relationship" source="id-p1-view-3-n42" target="id-p1-view-3-n7"/>
-        <connection identifier="id-p1-view-3-c13" relationshipRef="id-p1-rel-99" xsi:type="Relationship" source="id-p1-view-3-n44" target="id-p1-view-3-n6"/>
-        <connection identifier="id-p1-view-3-c14" relationshipRef="id-p1-rel-100" xsi:type="Relationship" source="id-p1-view-3-n9" target="id-p1-view-3-n50"/>
-        <connection identifier="id-p1-view-3-c15" relationshipRef="id-p1-rel-101" xsi:type="Relationship" source="id-p1-view-3-n19" target="id-p1-view-3-n50"/>
-        <connection identifier="id-p1-view-3-c16" relationshipRef="id-p1-rel-102" xsi:type="Relationship" source="id-p1-view-3-n50" target="id-p1-view-3-n19"/>
-        <connection identifier="id-p1-view-3-c17" relationshipRef="id-p1-rel-103" xsi:type="Relationship" source="id-p1-view-3-n52" target="id-p1-view-3-n13"/>
-        <connection identifier="id-p1-view-3-c18" relationshipRef="id-p1-rel-104" xsi:type="Relationship" source="id-p1-view-3-n21" target="id-p1-view-3-n54"/>
-        <connection identifier="id-p1-view-3-c19" relationshipRef="id-p1-rel-105" xsi:type="Relationship" source="id-p1-view-3-n6" target="id-p1-view-3-n56"/>
-        <connection identifier="id-p1-view-3-c20" relationshipRef="id-p1-rel-106" xsi:type="Relationship" source="id-p1-view-3-n46" target="id-p1-view-3-n9"/>
-        <connection identifier="id-p1-view-3-c21" relationshipRef="id-p1-rel-107" xsi:type="Relationship" source="id-p1-view-3-n46" target="id-p1-view-3-n19"/>
-        <connection identifier="id-p1-view-3-c22" relationshipRef="id-p1-rel-108" xsi:type="Relationship" source="id-p1-view-3-n48" target="id-p1-view-3-n19"/>
-        <connection identifier="id-p1-view-3-c23" relationshipRef="id-p1-rel-109" xsi:type="Relationship" source="id-p1-view-3-n17" target="id-p1-view-3-n60"/>
-        <connection identifier="id-p1-view-3-c24" relationshipRef="id-p1-rel-110" xsi:type="Relationship" source="id-p1-view-3-n17" target="id-p1-view-3-n58"/>
-        <connection identifier="id-p1-view-3-c25" relationshipRef="id-p1-rel-111" xsi:type="Relationship" source="id-p1-view-3-n62" target="id-p1-view-3-n60"/>
+        <connection identifier="id-p1-view-3-c0" relationshipRef="id-p1-rel-66" xsi:type="Relationship" source="id-p1-view-3-n6" target="id-p1-view-3-n0"/>
+        <connection identifier="id-p1-view-3-c1" relationshipRef="id-p1-rel-67" xsi:type="Relationship" source="id-p1-view-3-n6" target="id-p1-view-3-n2"/>
+        <connection identifier="id-p1-view-3-c2" relationshipRef="id-p1-rel-68" xsi:type="Relationship" source="id-p1-view-3-n6" target="id-p1-view-3-n4"/>
+        <connection identifier="id-p1-view-3-c3" relationshipRef="id-p1-rel-69" xsi:type="Relationship" source="id-p1-view-3-n7" target="id-p1-view-3-n24"/>
+        <connection identifier="id-p1-view-3-c4" relationshipRef="id-p1-rel-70" xsi:type="Relationship" source="id-p1-view-3-n9" target="id-p1-view-3-n26"/>
+        <connection identifier="id-p1-view-3-c5" relationshipRef="id-p1-rel-71" xsi:type="Relationship" source="id-p1-view-3-n11" target="id-p1-view-3-n28"/>
+        <connection identifier="id-p1-view-3-c6" relationshipRef="id-p1-rel-72" xsi:type="Relationship" source="id-p1-view-3-n13" target="id-p1-view-3-n30"/>
+        <connection identifier="id-p1-view-3-c7" relationshipRef="id-p1-rel-73" xsi:type="Relationship" source="id-p1-view-3-n15" target="id-p1-view-3-n32"/>
+        <connection identifier="id-p1-view-3-c8" relationshipRef="id-p1-rel-74" xsi:type="Relationship" source="id-p1-view-3-n17" target="id-p1-view-3-n34"/>
+        <connection identifier="id-p1-view-3-c9" relationshipRef="id-p1-rel-75" xsi:type="Relationship" source="id-p1-view-3-n19" target="id-p1-view-3-n36"/>
+        <connection identifier="id-p1-view-3-c10" relationshipRef="id-p1-rel-76" xsi:type="Relationship" source="id-p1-view-3-n21" target="id-p1-view-3-n38"/>
+        <connection identifier="id-p1-view-3-c11" relationshipRef="id-p1-rel-100" xsi:type="Relationship" source="id-p1-view-3-n40" target="id-p1-view-3-n7"/>
+        <connection identifier="id-p1-view-3-c12" relationshipRef="id-p1-rel-101" xsi:type="Relationship" source="id-p1-view-3-n42" target="id-p1-view-3-n7"/>
+        <connection identifier="id-p1-view-3-c13" relationshipRef="id-p1-rel-102" xsi:type="Relationship" source="id-p1-view-3-n44" target="id-p1-view-3-n6"/>
+        <connection identifier="id-p1-view-3-c14" relationshipRef="id-p1-rel-103" xsi:type="Relationship" source="id-p1-view-3-n9" target="id-p1-view-3-n50"/>
+        <connection identifier="id-p1-view-3-c15" relationshipRef="id-p1-rel-104" xsi:type="Relationship" source="id-p1-view-3-n19" target="id-p1-view-3-n50"/>
+        <connection identifier="id-p1-view-3-c16" relationshipRef="id-p1-rel-105" xsi:type="Relationship" source="id-p1-view-3-n50" target="id-p1-view-3-n19"/>
+        <connection identifier="id-p1-view-3-c17" relationshipRef="id-p1-rel-106" xsi:type="Relationship" source="id-p1-view-3-n52" target="id-p1-view-3-n13"/>
+        <connection identifier="id-p1-view-3-c18" relationshipRef="id-p1-rel-107" xsi:type="Relationship" source="id-p1-view-3-n21" target="id-p1-view-3-n54"/>
+        <connection identifier="id-p1-view-3-c19" relationshipRef="id-p1-rel-108" xsi:type="Relationship" source="id-p1-view-3-n6" target="id-p1-view-3-n56"/>
+        <connection identifier="id-p1-view-3-c20" relationshipRef="id-p1-rel-109" xsi:type="Relationship" source="id-p1-view-3-n46" target="id-p1-view-3-n9"/>
+        <connection identifier="id-p1-view-3-c21" relationshipRef="id-p1-rel-110" xsi:type="Relationship" source="id-p1-view-3-n46" target="id-p1-view-3-n19"/>
+        <connection identifier="id-p1-view-3-c22" relationshipRef="id-p1-rel-111" xsi:type="Relationship" source="id-p1-view-3-n48" target="id-p1-view-3-n19"/>
+        <connection identifier="id-p1-view-3-c23" relationshipRef="id-p1-rel-112" xsi:type="Relationship" source="id-p1-view-3-n17" target="id-p1-view-3-n60"/>
+        <connection identifier="id-p1-view-3-c24" relationshipRef="id-p1-rel-113" xsi:type="Relationship" source="id-p1-view-3-n17" target="id-p1-view-3-n58"/>
+        <connection identifier="id-p1-view-3-c25" relationshipRef="id-p1-rel-114" xsi:type="Relationship" source="id-p1-view-3-n62" target="id-p1-view-3-n60"/>
       </view>
       <view identifier="id-p1-view-4" xsi:type="Diagram">
         <name xml:lang="es">04 - Vista de Capa de Datos</name>
@@ -1220,41 +1253,41 @@
         </node>
         <node identifier="id-p1-view-4-n54" elementRef="id-m8" xsi:type="Element" x="1245" y="400" w="160" h="60">
         </node>
-        <connection identifier="id-p1-view-4-c0" relationshipRef="id-p1-rel-112" xsi:type="Relationship" source="id-p1-view-4-n16" target="id-p1-view-4-n0"/>
-        <connection identifier="id-p1-view-4-c1" relationshipRef="id-p1-rel-113" xsi:type="Relationship" source="id-p1-view-4-n20" target="id-p1-view-4-n2"/>
-        <connection identifier="id-p1-view-4-c2" relationshipRef="id-p1-rel-114" xsi:type="Relationship" source="id-p1-view-4-n20" target="id-p1-view-4-n4"/>
-        <connection identifier="id-p1-view-4-c3" relationshipRef="id-p1-rel-115" xsi:type="Relationship" source="id-p1-view-4-n24" target="id-p1-view-4-n6"/>
-        <connection identifier="id-p1-view-4-c4" relationshipRef="id-p1-rel-116" xsi:type="Relationship" source="id-p1-view-4-n26" target="id-p1-view-4-n8"/>
-        <connection identifier="id-p1-view-4-c5" relationshipRef="id-p1-rel-117" xsi:type="Relationship" source="id-p1-view-4-n28" target="id-p1-view-4-n10"/>
-        <connection identifier="id-p1-view-4-c6" relationshipRef="id-p1-rel-118" xsi:type="Relationship" source="id-p1-view-4-n32" target="id-p1-view-4-n12"/>
-        <connection identifier="id-p1-view-4-c7" relationshipRef="id-p1-rel-119" xsi:type="Relationship" source="id-p1-view-4-n30" target="id-p1-view-4-n14"/>
-        <connection identifier="id-p1-view-4-c8" relationshipRef="id-p1-rel-120" xsi:type="Relationship" source="id-p1-view-4-n40" target="id-p1-view-4-n38"/>
-        <connection identifier="id-p1-view-4-c9" relationshipRef="id-p1-rel-121" xsi:type="Relationship" source="id-p1-view-4-n42" target="id-p1-view-4-n16"/>
-        <connection identifier="id-p1-view-4-c10" relationshipRef="id-p1-rel-122" xsi:type="Relationship" source="id-p1-view-4-n44" target="id-p1-view-4-n18"/>
-        <connection identifier="id-p1-view-4-c11" relationshipRef="id-p1-rel-123" xsi:type="Relationship" source="id-p1-view-4-n46" target="id-p1-view-4-n20"/>
-        <connection identifier="id-p1-view-4-c12" relationshipRef="id-p1-rel-124" xsi:type="Relationship" source="id-p1-view-4-n46" target="id-p1-view-4-n24"/>
-        <connection identifier="id-p1-view-4-c13" relationshipRef="id-p1-rel-125" xsi:type="Relationship" source="id-p1-view-4-n48" target="id-p1-view-4-n22"/>
-        <connection identifier="id-p1-view-4-c14" relationshipRef="id-p1-rel-126" xsi:type="Relationship" source="id-p1-view-4-n48" target="id-p1-view-4-n24"/>
-        <connection identifier="id-p1-view-4-c15" relationshipRef="id-p1-rel-127" xsi:type="Relationship" source="id-p1-view-4-n50" target="id-p1-view-4-n32"/>
-        <connection identifier="id-p1-view-4-c16" relationshipRef="id-p1-rel-128" xsi:type="Relationship" source="id-p1-view-4-n50" target="id-p1-view-4-n34"/>
-        <connection identifier="id-p1-view-4-c17" relationshipRef="id-p1-rel-129" xsi:type="Relationship" source="id-p1-view-4-n50" target="id-p1-view-4-n36"/>
-        <connection identifier="id-p1-view-4-c18" relationshipRef="id-p1-rel-130" xsi:type="Relationship" source="id-p1-view-4-n52" target="id-p1-view-4-n26"/>
-        <connection identifier="id-p1-view-4-c19" relationshipRef="id-p1-rel-131" xsi:type="Relationship" source="id-p1-view-4-n52" target="id-p1-view-4-n28"/>
-        <connection identifier="id-p1-view-4-c20" relationshipRef="id-p1-rel-132" xsi:type="Relationship" source="id-p1-view-4-n52" target="id-p1-view-4-n30"/>
-        <connection identifier="id-p1-view-4-c21" relationshipRef="id-p1-rel-133" xsi:type="Relationship" source="id-p1-view-4-n54" target="id-p1-view-4-n20"/>
-        <connection identifier="id-p1-view-4-c22" relationshipRef="id-p1-rel-134" xsi:type="Relationship" source="id-p1-view-4-n54" target="id-p1-view-4-n26"/>
-        <connection identifier="id-p1-view-4-c23" relationshipRef="id-p1-rel-135" xsi:type="Relationship" source="id-p1-view-4-n54" target="id-p1-view-4-n30"/>
-        <connection identifier="id-p1-view-4-c24" relationshipRef="id-p1-rel-136" xsi:type="Relationship" source="id-p1-view-4-n54" target="id-p1-view-4-n36"/>
-        <connection identifier="id-p1-view-4-c25" relationshipRef="id-p1-rel-137" xsi:type="Relationship" source="id-p1-view-4-n20" target="id-p1-view-4-n24"/>
-        <connection identifier="id-p1-view-4-c26" relationshipRef="id-p1-rel-138" xsi:type="Relationship" source="id-p1-view-4-n22" target="id-p1-view-4-n24"/>
-        <connection identifier="id-p1-view-4-c27" relationshipRef="id-p1-rel-139" xsi:type="Relationship" source="id-p1-view-4-n16" target="id-p1-view-4-n18"/>
-        <connection identifier="id-p1-view-4-c28" relationshipRef="id-p1-rel-140" xsi:type="Relationship" source="id-p1-view-4-n16" target="id-p1-view-4-n24"/>
-        <connection identifier="id-p1-view-4-c29" relationshipRef="id-p1-rel-141" xsi:type="Relationship" source="id-p1-view-4-n28" target="id-p1-view-4-n26"/>
-        <connection identifier="id-p1-view-4-c30" relationshipRef="id-p1-rel-142" xsi:type="Relationship" source="id-p1-view-4-n26" target="id-p1-view-4-n32"/>
-        <connection identifier="id-p1-view-4-c31" relationshipRef="id-p1-rel-143" xsi:type="Relationship" source="id-p1-view-4-n26" target="id-p1-view-4-n30"/>
-        <connection identifier="id-p1-view-4-c32" relationshipRef="id-p1-rel-144" xsi:type="Relationship" source="id-p1-view-4-n32" target="id-p1-view-4-n34"/>
-        <connection identifier="id-p1-view-4-c33" relationshipRef="id-p1-rel-145" xsi:type="Relationship" source="id-p1-view-4-n34" target="id-p1-view-4-n36"/>
-        <connection identifier="id-p1-view-4-c34" relationshipRef="id-p1-rel-146" xsi:type="Relationship" source="id-p1-view-4-n18" target="id-p1-view-4-n36"/>
+        <connection identifier="id-p1-view-4-c0" relationshipRef="id-p1-rel-115" xsi:type="Relationship" source="id-p1-view-4-n16" target="id-p1-view-4-n0"/>
+        <connection identifier="id-p1-view-4-c1" relationshipRef="id-p1-rel-116" xsi:type="Relationship" source="id-p1-view-4-n20" target="id-p1-view-4-n2"/>
+        <connection identifier="id-p1-view-4-c2" relationshipRef="id-p1-rel-117" xsi:type="Relationship" source="id-p1-view-4-n20" target="id-p1-view-4-n4"/>
+        <connection identifier="id-p1-view-4-c3" relationshipRef="id-p1-rel-118" xsi:type="Relationship" source="id-p1-view-4-n24" target="id-p1-view-4-n6"/>
+        <connection identifier="id-p1-view-4-c4" relationshipRef="id-p1-rel-119" xsi:type="Relationship" source="id-p1-view-4-n26" target="id-p1-view-4-n8"/>
+        <connection identifier="id-p1-view-4-c5" relationshipRef="id-p1-rel-120" xsi:type="Relationship" source="id-p1-view-4-n28" target="id-p1-view-4-n10"/>
+        <connection identifier="id-p1-view-4-c6" relationshipRef="id-p1-rel-121" xsi:type="Relationship" source="id-p1-view-4-n32" target="id-p1-view-4-n12"/>
+        <connection identifier="id-p1-view-4-c7" relationshipRef="id-p1-rel-122" xsi:type="Relationship" source="id-p1-view-4-n30" target="id-p1-view-4-n14"/>
+        <connection identifier="id-p1-view-4-c8" relationshipRef="id-p1-rel-123" xsi:type="Relationship" source="id-p1-view-4-n40" target="id-p1-view-4-n38"/>
+        <connection identifier="id-p1-view-4-c9" relationshipRef="id-p1-rel-124" xsi:type="Relationship" source="id-p1-view-4-n42" target="id-p1-view-4-n16"/>
+        <connection identifier="id-p1-view-4-c10" relationshipRef="id-p1-rel-125" xsi:type="Relationship" source="id-p1-view-4-n44" target="id-p1-view-4-n18"/>
+        <connection identifier="id-p1-view-4-c11" relationshipRef="id-p1-rel-126" xsi:type="Relationship" source="id-p1-view-4-n46" target="id-p1-view-4-n20"/>
+        <connection identifier="id-p1-view-4-c12" relationshipRef="id-p1-rel-127" xsi:type="Relationship" source="id-p1-view-4-n46" target="id-p1-view-4-n24"/>
+        <connection identifier="id-p1-view-4-c13" relationshipRef="id-p1-rel-128" xsi:type="Relationship" source="id-p1-view-4-n48" target="id-p1-view-4-n22"/>
+        <connection identifier="id-p1-view-4-c14" relationshipRef="id-p1-rel-129" xsi:type="Relationship" source="id-p1-view-4-n48" target="id-p1-view-4-n24"/>
+        <connection identifier="id-p1-view-4-c15" relationshipRef="id-p1-rel-130" xsi:type="Relationship" source="id-p1-view-4-n50" target="id-p1-view-4-n32"/>
+        <connection identifier="id-p1-view-4-c16" relationshipRef="id-p1-rel-131" xsi:type="Relationship" source="id-p1-view-4-n50" target="id-p1-view-4-n34"/>
+        <connection identifier="id-p1-view-4-c17" relationshipRef="id-p1-rel-132" xsi:type="Relationship" source="id-p1-view-4-n50" target="id-p1-view-4-n36"/>
+        <connection identifier="id-p1-view-4-c18" relationshipRef="id-p1-rel-133" xsi:type="Relationship" source="id-p1-view-4-n52" target="id-p1-view-4-n26"/>
+        <connection identifier="id-p1-view-4-c19" relationshipRef="id-p1-rel-134" xsi:type="Relationship" source="id-p1-view-4-n52" target="id-p1-view-4-n28"/>
+        <connection identifier="id-p1-view-4-c20" relationshipRef="id-p1-rel-135" xsi:type="Relationship" source="id-p1-view-4-n52" target="id-p1-view-4-n30"/>
+        <connection identifier="id-p1-view-4-c21" relationshipRef="id-p1-rel-136" xsi:type="Relationship" source="id-p1-view-4-n54" target="id-p1-view-4-n20"/>
+        <connection identifier="id-p1-view-4-c22" relationshipRef="id-p1-rel-137" xsi:type="Relationship" source="id-p1-view-4-n54" target="id-p1-view-4-n26"/>
+        <connection identifier="id-p1-view-4-c23" relationshipRef="id-p1-rel-138" xsi:type="Relationship" source="id-p1-view-4-n54" target="id-p1-view-4-n30"/>
+        <connection identifier="id-p1-view-4-c24" relationshipRef="id-p1-rel-139" xsi:type="Relationship" source="id-p1-view-4-n54" target="id-p1-view-4-n36"/>
+        <connection identifier="id-p1-view-4-c25" relationshipRef="id-p1-rel-140" xsi:type="Relationship" source="id-p1-view-4-n20" target="id-p1-view-4-n24"/>
+        <connection identifier="id-p1-view-4-c26" relationshipRef="id-p1-rel-141" xsi:type="Relationship" source="id-p1-view-4-n22" target="id-p1-view-4-n24"/>
+        <connection identifier="id-p1-view-4-c27" relationshipRef="id-p1-rel-142" xsi:type="Relationship" source="id-p1-view-4-n16" target="id-p1-view-4-n18"/>
+        <connection identifier="id-p1-view-4-c28" relationshipRef="id-p1-rel-143" xsi:type="Relationship" source="id-p1-view-4-n16" target="id-p1-view-4-n24"/>
+        <connection identifier="id-p1-view-4-c29" relationshipRef="id-p1-rel-144" xsi:type="Relationship" source="id-p1-view-4-n28" target="id-p1-view-4-n26"/>
+        <connection identifier="id-p1-view-4-c30" relationshipRef="id-p1-rel-145" xsi:type="Relationship" source="id-p1-view-4-n26" target="id-p1-view-4-n32"/>
+        <connection identifier="id-p1-view-4-c31" relationshipRef="id-p1-rel-146" xsi:type="Relationship" source="id-p1-view-4-n26" target="id-p1-view-4-n30"/>
+        <connection identifier="id-p1-view-4-c32" relationshipRef="id-p1-rel-147" xsi:type="Relationship" source="id-p1-view-4-n32" target="id-p1-view-4-n34"/>
+        <connection identifier="id-p1-view-4-c33" relationshipRef="id-p1-rel-148" xsi:type="Relationship" source="id-p1-view-4-n34" target="id-p1-view-4-n36"/>
+        <connection identifier="id-p1-view-4-c34" relationshipRef="id-p1-rel-149" xsi:type="Relationship" source="id-p1-view-4-n18" target="id-p1-view-4-n36"/>
       </view>
       <view identifier="id-p1-view-5" xsi:type="Diagram">
         <name xml:lang="es">05 - Vista de Capa de Tecnología</name>
@@ -1264,7 +1297,7 @@
         </node>
         <node identifier="id-p1-view-5-n4" elementRef="id-t-net" xsi:type="Element" x="560" y="140" w="230" h="50">
         </node>
-        <node identifier="id-p1-view-5-n6" elementRef="id-t-loc" xsi:type="Element" x="20" y="220" w="1660" h="780">
+        <node identifier="id-p1-view-5-n6" elementRef="id-t-loc" xsi:type="Element" x="20" y="220" w="1800" h="780">
           <node identifier="id-p1-view-5-n7" elementRef="id-t-alb" xsi:type="Element" x="590" y="250" w="170" h="55">
           </node>
           <node identifier="id-p1-view-5-n9" elementRef="id-t-eks" xsi:type="Element" x="60" y="340" w="1440" h="420">
@@ -1281,97 +1314,110 @@
               </node>
               <node identifier="id-p1-view-5-n21" elementRef="id-t-sprov" xsi:type="Element" x="295" y="640" w="150" h="65">
               </node>
-              <node identifier="id-p1-view-5-n23" elementRef="id-t-sevt" xsi:type="Element" x="460" y="640" w="150" h="65">
+              <node identifier="id-p1-view-5-n23" elementRef="id-t-scat" xsi:type="Element" x="460" y="640" w="150" h="65">
               </node>
-              <node identifier="id-p1-view-5-n25" elementRef="id-t-ssub" xsi:type="Element" x="625" y="640" w="150" h="65">
+              <node identifier="id-p1-view-5-n25" elementRef="id-t-sevt" xsi:type="Element" x="625" y="640" w="150" h="65">
               </node>
-              <node identifier="id-p1-view-5-n27" elementRef="id-t-sinv" xsi:type="Element" x="790" y="640" w="150" h="65">
+              <node identifier="id-p1-view-5-n27" elementRef="id-t-ssub" xsi:type="Element" x="790" y="640" w="150" h="65">
               </node>
-              <node identifier="id-p1-view-5-n29" elementRef="id-t-sdoc" xsi:type="Element" x="955" y="640" w="150" h="65">
+              <node identifier="id-p1-view-5-n29" elementRef="id-t-sinv" xsi:type="Element" x="955" y="640" w="150" h="65">
               </node>
-              <node identifier="id-p1-view-5-n31" elementRef="id-t-srep" xsi:type="Element" x="1120" y="640" w="150" h="65">
+              <node identifier="id-p1-view-5-n31" elementRef="id-t-sdoc" xsi:type="Element" x="1120" y="640" w="150" h="65">
+              </node>
+              <node identifier="id-p1-view-5-n33" elementRef="id-t-srep" xsi:type="Element" x="1285" y="640" w="150" h="65">
               </node>
             </node>
           </node>
-          <node identifier="id-p1-view-5-n35" elementRef="id-art-auth" xsi:type="Element" x="130" y="790" w="150" h="50">
+          <node identifier="id-p1-view-5-n37" elementRef="id-art-auth" xsi:type="Element" x="130" y="790" w="150" h="50">
           </node>
-          <node identifier="id-p1-view-5-n37" elementRef="id-art-prov" xsi:type="Element" x="295" y="790" w="150" h="50">
+          <node identifier="id-p1-view-5-n39" elementRef="id-art-prov" xsi:type="Element" x="295" y="790" w="150" h="50">
           </node>
-          <node identifier="id-p1-view-5-n39" elementRef="id-art-evt" xsi:type="Element" x="460" y="790" w="150" h="50">
+          <node identifier="id-p1-view-5-n41" elementRef="id-art-cat" xsi:type="Element" x="460" y="790" w="150" h="50">
           </node>
-          <node identifier="id-p1-view-5-n41" elementRef="id-art-sub" xsi:type="Element" x="625" y="790" w="150" h="50">
+          <node identifier="id-p1-view-5-n43" elementRef="id-art-evt" xsi:type="Element" x="625" y="790" w="150" h="50">
           </node>
-          <node identifier="id-p1-view-5-n43" elementRef="id-art-inv" xsi:type="Element" x="790" y="790" w="150" h="50">
+          <node identifier="id-p1-view-5-n45" elementRef="id-art-sub" xsi:type="Element" x="790" y="790" w="150" h="50">
           </node>
-          <node identifier="id-p1-view-5-n45" elementRef="id-art-doc" xsi:type="Element" x="955" y="790" w="150" h="50">
+          <node identifier="id-p1-view-5-n47" elementRef="id-art-inv" xsi:type="Element" x="955" y="790" w="150" h="50">
           </node>
-          <node identifier="id-p1-view-5-n47" elementRef="id-art-rep" xsi:type="Element" x="1120" y="790" w="150" h="50">
+          <node identifier="id-p1-view-5-n49" elementRef="id-art-doc" xsi:type="Element" x="1120" y="790" w="150" h="50">
           </node>
-          <node identifier="id-p1-view-5-n49" elementRef="id-art-gw" xsi:type="Element" x="1310" y="790" w="150" h="50">
+          <node identifier="id-p1-view-5-n51" elementRef="id-art-rep" xsi:type="Element" x="1285" y="790" w="150" h="50">
           </node>
-          <node identifier="id-p1-view-5-n51" elementRef="id-art-fe" xsi:type="Element" x="1475" y="790" w="150" h="50">
+          <node identifier="id-p1-view-5-n53" elementRef="id-art-gw" xsi:type="Element" x="1460" y="790" w="150" h="50">
           </node>
-          <node identifier="id-p1-view-5-n53" elementRef="id-t-s3" xsi:type="Element" x="130" y="880" w="200" h="60">
+          <node identifier="id-p1-view-5-n55" elementRef="id-art-fe" xsi:type="Element" x="1625" y="790" w="150" h="50">
           </node>
-          <node identifier="id-p1-view-5-n55" elementRef="id-art-s3" xsi:type="Element" x="380" y="880" w="200" h="60">
+          <node identifier="id-p1-view-5-n57" elementRef="id-t-s3" xsi:type="Element" x="130" y="880" w="200" h="60">
           </node>
-          <node identifier="id-p1-view-5-n57" elementRef="id-t-redis" xsi:type="Element" x="630" y="880" w="200" h="60">
+          <node identifier="id-p1-view-5-n59" elementRef="id-art-s3" xsi:type="Element" x="380" y="880" w="200" h="60">
           </node>
-          <node identifier="id-p1-view-5-n59" elementRef="id-t-rds" xsi:type="Element" x="880" y="880" w="200" h="60">
+          <node identifier="id-p1-view-5-n61" elementRef="id-t-redis" xsi:type="Element" x="630" y="880" w="200" h="60">
           </node>
-          <node identifier="id-p1-view-5-n61" elementRef="id-art-db" xsi:type="Element" x="1130" y="880" w="200" h="60">
+          <node identifier="id-p1-view-5-n63" elementRef="id-art-db" xsi:type="Element" x="880" y="880" w="200" h="60">
+          </node>
+          <node identifier="id-p1-view-5-n65" elementRef="id-t-rds" xsi:type="Element" x="1130" y="880" w="200" h="60">
+          </node>
+          <node identifier="id-p1-view-5-n67" elementRef="id-t-rdsr" xsi:type="Element" x="1380" y="880" w="200" h="60">
           </node>
         </node>
-        <node identifier="id-p1-view-5-n64" elementRef="id-ts-lb" xsi:type="Element" x="20" y="1030" w="230" h="55">
+        <node identifier="id-p1-view-5-n70" elementRef="id-ts-lb" xsi:type="Element" x="20" y="1030" w="230" h="55">
         </node>
-        <node identifier="id-p1-view-5-n66" elementRef="id-ts-k8s" xsi:type="Element" x="270" y="1030" w="230" h="55">
+        <node identifier="id-p1-view-5-n72" elementRef="id-ts-k8s" xsi:type="Element" x="270" y="1030" w="230" h="55">
         </node>
-        <node identifier="id-p1-view-5-n68" elementRef="id-ts-db" xsi:type="Element" x="520" y="1030" w="230" h="55">
+        <node identifier="id-p1-view-5-n74" elementRef="id-ts-db" xsi:type="Element" x="520" y="1030" w="230" h="55">
         </node>
-        <node identifier="id-p1-view-5-n70" elementRef="id-ts-cache" xsi:type="Element" x="770" y="1030" w="230" h="55">
+        <node identifier="id-p1-view-5-n76" elementRef="id-ts-cache" xsi:type="Element" x="770" y="1030" w="230" h="55">
         </node>
-        <node identifier="id-p1-view-5-n72" elementRef="id-ts-obj" xsi:type="Element" x="1020" y="1030" w="230" h="55">
+        <node identifier="id-p1-view-5-n78" elementRef="id-ts-obj" xsi:type="Element" x="1020" y="1030" w="230" h="55">
         </node>
-        <node identifier="id-p1-view-5-n74" elementRef="id-ts-ntp" xsi:type="Element" x="1270" y="1030" w="230" h="55">
+        <node identifier="id-p1-view-5-n80" elementRef="id-ts-ntp" xsi:type="Element" x="1270" y="1030" w="230" h="55">
         </node>
-        <connection identifier="id-p1-view-5-c0" relationshipRef="id-p1-rel-148" xsi:type="Relationship" source="id-p1-view-5-n4" target="id-p1-view-5-n0"/>
-        <connection identifier="id-p1-view-5-c1" relationshipRef="id-p1-rel-149" xsi:type="Relationship" source="id-p1-view-5-n4" target="id-p1-view-5-n7"/>
-        <connection identifier="id-p1-view-5-c2" relationshipRef="id-p1-rel-167" xsi:type="Relationship" source="id-p1-view-5-n7" target="id-p1-view-5-n11"/>
-        <connection identifier="id-p1-view-5-c3" relationshipRef="id-p1-rel-168" xsi:type="Relationship" source="id-p1-view-5-n11" target="id-p1-view-5-n13"/>
-        <connection identifier="id-p1-view-5-c4" relationshipRef="id-p1-rel-169" xsi:type="Relationship" source="id-p1-view-5-n13" target="id-p1-view-5-n17"/>
-        <connection identifier="id-p1-view-5-c5" relationshipRef="id-p1-rel-170" xsi:type="Relationship" source="id-p1-view-5-n17" target="id-p1-view-5-n19"/>
-        <connection identifier="id-p1-view-5-c6" relationshipRef="id-p1-rel-171" xsi:type="Relationship" source="id-p1-view-5-n17" target="id-p1-view-5-n21"/>
-        <connection identifier="id-p1-view-5-c7" relationshipRef="id-p1-rel-172" xsi:type="Relationship" source="id-p1-view-5-n17" target="id-p1-view-5-n23"/>
-        <connection identifier="id-p1-view-5-c8" relationshipRef="id-p1-rel-173" xsi:type="Relationship" source="id-p1-view-5-n17" target="id-p1-view-5-n27"/>
-        <connection identifier="id-p1-view-5-c9" relationshipRef="id-p1-rel-174" xsi:type="Relationship" source="id-p1-view-5-n17" target="id-p1-view-5-n29"/>
-        <connection identifier="id-p1-view-5-c10" relationshipRef="id-p1-rel-175" xsi:type="Relationship" source="id-p1-view-5-n17" target="id-p1-view-5-n31"/>
-        <connection identifier="id-p1-view-5-c11" relationshipRef="id-p1-rel-176" xsi:type="Relationship" source="id-p1-view-5-n17" target="id-p1-view-5-n25"/>
-        <connection identifier="id-p1-view-5-c12" relationshipRef="id-p1-rel-177" xsi:type="Relationship" source="id-p1-view-5-n19" target="id-p1-view-5-n59"/>
-        <connection identifier="id-p1-view-5-c13" relationshipRef="id-p1-rel-178" xsi:type="Relationship" source="id-p1-view-5-n21" target="id-p1-view-5-n59"/>
-        <connection identifier="id-p1-view-5-c14" relationshipRef="id-p1-rel-179" xsi:type="Relationship" source="id-p1-view-5-n23" target="id-p1-view-5-n59"/>
-        <connection identifier="id-p1-view-5-c15" relationshipRef="id-p1-rel-180" xsi:type="Relationship" source="id-p1-view-5-n27" target="id-p1-view-5-n59"/>
-        <connection identifier="id-p1-view-5-c16" relationshipRef="id-p1-rel-181" xsi:type="Relationship" source="id-p1-view-5-n29" target="id-p1-view-5-n59"/>
-        <connection identifier="id-p1-view-5-c17" relationshipRef="id-p1-rel-182" xsi:type="Relationship" source="id-p1-view-5-n31" target="id-p1-view-5-n59"/>
-        <connection identifier="id-p1-view-5-c18" relationshipRef="id-p1-rel-183" xsi:type="Relationship" source="id-p1-view-5-n25" target="id-p1-view-5-n57"/>
-        <connection identifier="id-p1-view-5-c19" relationshipRef="id-p1-rel-184" xsi:type="Relationship" source="id-p1-view-5-n21" target="id-p1-view-5-n53"/>
-        <connection identifier="id-p1-view-5-c20" relationshipRef="id-p1-rel-185" xsi:type="Relationship" source="id-p1-view-5-n29" target="id-p1-view-5-n53"/>
-        <connection identifier="id-p1-view-5-c21" relationshipRef="id-p1-rel-186" xsi:type="Relationship" source="id-p1-view-5-n7" target="id-p1-view-5-n64"/>
-        <connection identifier="id-p1-view-5-c22" relationshipRef="id-p1-rel-187" xsi:type="Relationship" source="id-p1-view-5-n9" target="id-p1-view-5-n66"/>
-        <connection identifier="id-p1-view-5-c23" relationshipRef="id-p1-rel-188" xsi:type="Relationship" source="id-p1-view-5-n59" target="id-p1-view-5-n68"/>
-        <connection identifier="id-p1-view-5-c24" relationshipRef="id-p1-rel-189" xsi:type="Relationship" source="id-p1-view-5-n57" target="id-p1-view-5-n70"/>
-        <connection identifier="id-p1-view-5-c25" relationshipRef="id-p1-rel-190" xsi:type="Relationship" source="id-p1-view-5-n53" target="id-p1-view-5-n72"/>
-        <connection identifier="id-p1-view-5-c26" relationshipRef="id-p1-rel-191" xsi:type="Relationship" source="id-p1-view-5-n9" target="id-p1-view-5-n74"/>
-        <connection identifier="id-p1-view-5-c27" relationshipRef="id-p1-rel-192" xsi:type="Relationship" source="id-p1-view-5-n13" target="id-p1-view-5-n51"/>
-        <connection identifier="id-p1-view-5-c28" relationshipRef="id-p1-rel-194" xsi:type="Relationship" source="id-p1-view-5-n17" target="id-p1-view-5-n49"/>
-        <connection identifier="id-p1-view-5-c29" relationshipRef="id-p1-rel-196" xsi:type="Relationship" source="id-p1-view-5-n19" target="id-p1-view-5-n35"/>
-        <connection identifier="id-p1-view-5-c30" relationshipRef="id-p1-rel-198" xsi:type="Relationship" source="id-p1-view-5-n21" target="id-p1-view-5-n37"/>
-        <connection identifier="id-p1-view-5-c31" relationshipRef="id-p1-rel-201" xsi:type="Relationship" source="id-p1-view-5-n23" target="id-p1-view-5-n39"/>
-        <connection identifier="id-p1-view-5-c32" relationshipRef="id-p1-rel-203" xsi:type="Relationship" source="id-p1-view-5-n25" target="id-p1-view-5-n41"/>
-        <connection identifier="id-p1-view-5-c33" relationshipRef="id-p1-rel-205" xsi:type="Relationship" source="id-p1-view-5-n27" target="id-p1-view-5-n43"/>
-        <connection identifier="id-p1-view-5-c34" relationshipRef="id-p1-rel-207" xsi:type="Relationship" source="id-p1-view-5-n29" target="id-p1-view-5-n45"/>
-        <connection identifier="id-p1-view-5-c35" relationshipRef="id-p1-rel-209" xsi:type="Relationship" source="id-p1-view-5-n31" target="id-p1-view-5-n47"/>
-        <connection identifier="id-p1-view-5-c36" relationshipRef="id-p1-rel-222" xsi:type="Relationship" source="id-p1-view-5-n59" target="id-p1-view-5-n61"/>
-        <connection identifier="id-p1-view-5-c37" relationshipRef="id-p1-rel-223" xsi:type="Relationship" source="id-p1-view-5-n53" target="id-p1-view-5-n55"/>
+        <node identifier="id-p1-view-5-n82" elementRef="id-ts-rr" xsi:type="Element" x="1520" y="1030" w="230" h="55">
+        </node>
+        <connection identifier="id-p1-view-5-c0" relationshipRef="id-p1-rel-151" xsi:type="Relationship" source="id-p1-view-5-n4" target="id-p1-view-5-n0"/>
+        <connection identifier="id-p1-view-5-c1" relationshipRef="id-p1-rel-152" xsi:type="Relationship" source="id-p1-view-5-n4" target="id-p1-view-5-n7"/>
+        <connection identifier="id-p1-view-5-c2" relationshipRef="id-p1-rel-172" xsi:type="Relationship" source="id-p1-view-5-n7" target="id-p1-view-5-n11"/>
+        <connection identifier="id-p1-view-5-c3" relationshipRef="id-p1-rel-173" xsi:type="Relationship" source="id-p1-view-5-n11" target="id-p1-view-5-n13"/>
+        <connection identifier="id-p1-view-5-c4" relationshipRef="id-p1-rel-174" xsi:type="Relationship" source="id-p1-view-5-n13" target="id-p1-view-5-n17"/>
+        <connection identifier="id-p1-view-5-c5" relationshipRef="id-p1-rel-175" xsi:type="Relationship" source="id-p1-view-5-n17" target="id-p1-view-5-n19"/>
+        <connection identifier="id-p1-view-5-c6" relationshipRef="id-p1-rel-176" xsi:type="Relationship" source="id-p1-view-5-n17" target="id-p1-view-5-n21"/>
+        <connection identifier="id-p1-view-5-c7" relationshipRef="id-p1-rel-177" xsi:type="Relationship" source="id-p1-view-5-n17" target="id-p1-view-5-n23"/>
+        <connection identifier="id-p1-view-5-c8" relationshipRef="id-p1-rel-178" xsi:type="Relationship" source="id-p1-view-5-n17" target="id-p1-view-5-n25"/>
+        <connection identifier="id-p1-view-5-c9" relationshipRef="id-p1-rel-179" xsi:type="Relationship" source="id-p1-view-5-n17" target="id-p1-view-5-n29"/>
+        <connection identifier="id-p1-view-5-c10" relationshipRef="id-p1-rel-180" xsi:type="Relationship" source="id-p1-view-5-n17" target="id-p1-view-5-n31"/>
+        <connection identifier="id-p1-view-5-c11" relationshipRef="id-p1-rel-181" xsi:type="Relationship" source="id-p1-view-5-n17" target="id-p1-view-5-n33"/>
+        <connection identifier="id-p1-view-5-c12" relationshipRef="id-p1-rel-182" xsi:type="Relationship" source="id-p1-view-5-n17" target="id-p1-view-5-n27"/>
+        <connection identifier="id-p1-view-5-c13" relationshipRef="id-p1-rel-183" xsi:type="Relationship" source="id-p1-view-5-n19" target="id-p1-view-5-n65"/>
+        <connection identifier="id-p1-view-5-c14" relationshipRef="id-p1-rel-184" xsi:type="Relationship" source="id-p1-view-5-n21" target="id-p1-view-5-n65"/>
+        <connection identifier="id-p1-view-5-c15" relationshipRef="id-p1-rel-185" xsi:type="Relationship" source="id-p1-view-5-n23" target="id-p1-view-5-n65"/>
+        <connection identifier="id-p1-view-5-c16" relationshipRef="id-p1-rel-186" xsi:type="Relationship" source="id-p1-view-5-n25" target="id-p1-view-5-n65"/>
+        <connection identifier="id-p1-view-5-c17" relationshipRef="id-p1-rel-187" xsi:type="Relationship" source="id-p1-view-5-n29" target="id-p1-view-5-n65"/>
+        <connection identifier="id-p1-view-5-c18" relationshipRef="id-p1-rel-188" xsi:type="Relationship" source="id-p1-view-5-n31" target="id-p1-view-5-n65"/>
+        <connection identifier="id-p1-view-5-c19" relationshipRef="id-p1-rel-189" xsi:type="Relationship" source="id-p1-view-5-n33" target="id-p1-view-5-n67"/>
+        <connection identifier="id-p1-view-5-c20" relationshipRef="id-p1-rel-190" xsi:type="Relationship" source="id-p1-view-5-n65" target="id-p1-view-5-n67"/>
+        <connection identifier="id-p1-view-5-c21" relationshipRef="id-p1-rel-191" xsi:type="Relationship" source="id-p1-view-5-n27" target="id-p1-view-5-n61"/>
+        <connection identifier="id-p1-view-5-c22" relationshipRef="id-p1-rel-192" xsi:type="Relationship" source="id-p1-view-5-n21" target="id-p1-view-5-n57"/>
+        <connection identifier="id-p1-view-5-c23" relationshipRef="id-p1-rel-193" xsi:type="Relationship" source="id-p1-view-5-n31" target="id-p1-view-5-n57"/>
+        <connection identifier="id-p1-view-5-c24" relationshipRef="id-p1-rel-194" xsi:type="Relationship" source="id-p1-view-5-n7" target="id-p1-view-5-n70"/>
+        <connection identifier="id-p1-view-5-c25" relationshipRef="id-p1-rel-195" xsi:type="Relationship" source="id-p1-view-5-n9" target="id-p1-view-5-n72"/>
+        <connection identifier="id-p1-view-5-c26" relationshipRef="id-p1-rel-196" xsi:type="Relationship" source="id-p1-view-5-n65" target="id-p1-view-5-n74"/>
+        <connection identifier="id-p1-view-5-c27" relationshipRef="id-p1-rel-197" xsi:type="Relationship" source="id-p1-view-5-n61" target="id-p1-view-5-n76"/>
+        <connection identifier="id-p1-view-5-c28" relationshipRef="id-p1-rel-198" xsi:type="Relationship" source="id-p1-view-5-n57" target="id-p1-view-5-n78"/>
+        <connection identifier="id-p1-view-5-c29" relationshipRef="id-p1-rel-199" xsi:type="Relationship" source="id-p1-view-5-n9" target="id-p1-view-5-n80"/>
+        <connection identifier="id-p1-view-5-c30" relationshipRef="id-p1-rel-200" xsi:type="Relationship" source="id-p1-view-5-n67" target="id-p1-view-5-n82"/>
+        <connection identifier="id-p1-view-5-c31" relationshipRef="id-p1-rel-201" xsi:type="Relationship" source="id-p1-view-5-n13" target="id-p1-view-5-n55"/>
+        <connection identifier="id-p1-view-5-c32" relationshipRef="id-p1-rel-203" xsi:type="Relationship" source="id-p1-view-5-n17" target="id-p1-view-5-n53"/>
+        <connection identifier="id-p1-view-5-c33" relationshipRef="id-p1-rel-205" xsi:type="Relationship" source="id-p1-view-5-n19" target="id-p1-view-5-n37"/>
+        <connection identifier="id-p1-view-5-c34" relationshipRef="id-p1-rel-207" xsi:type="Relationship" source="id-p1-view-5-n21" target="id-p1-view-5-n39"/>
+        <connection identifier="id-p1-view-5-c35" relationshipRef="id-p1-rel-209" xsi:type="Relationship" source="id-p1-view-5-n23" target="id-p1-view-5-n41"/>
+        <connection identifier="id-p1-view-5-c36" relationshipRef="id-p1-rel-211" xsi:type="Relationship" source="id-p1-view-5-n25" target="id-p1-view-5-n43"/>
+        <connection identifier="id-p1-view-5-c37" relationshipRef="id-p1-rel-213" xsi:type="Relationship" source="id-p1-view-5-n27" target="id-p1-view-5-n45"/>
+        <connection identifier="id-p1-view-5-c38" relationshipRef="id-p1-rel-215" xsi:type="Relationship" source="id-p1-view-5-n29" target="id-p1-view-5-n47"/>
+        <connection identifier="id-p1-view-5-c39" relationshipRef="id-p1-rel-217" xsi:type="Relationship" source="id-p1-view-5-n31" target="id-p1-view-5-n49"/>
+        <connection identifier="id-p1-view-5-c40" relationshipRef="id-p1-rel-219" xsi:type="Relationship" source="id-p1-view-5-n33" target="id-p1-view-5-n51"/>
+        <connection identifier="id-p1-view-5-c41" relationshipRef="id-p1-rel-233" xsi:type="Relationship" source="id-p1-view-5-n65" target="id-p1-view-5-n63"/>
+        <connection identifier="id-p1-view-5-c42" relationshipRef="id-p1-rel-234" xsi:type="Relationship" source="id-p1-view-5-n57" target="id-p1-view-5-n59"/>
       </view>
       <view identifier="id-p1-view-6" xsi:type="Diagram">
         <name xml:lang="es">06 - Vista de Capas Integradas</name>
@@ -1456,120 +1502,132 @@
           </node>
           <node identifier="id-p1-view-6-n79" elementRef="id-art-prov" xsi:type="Element" x="247" y="660" w="195" h="50">
           </node>
-          <node identifier="id-p1-view-6-n81" elementRef="id-art-evt" xsi:type="Element" x="661" y="660" w="195" h="50">
+          <node identifier="id-p1-view-6-n81" elementRef="id-art-cat" xsi:type="Element" x="454" y="660" w="195" h="50">
           </node>
-          <node identifier="id-p1-view-6-n83" elementRef="id-art-sub" xsi:type="Element" x="868" y="660" w="195" h="50">
+          <node identifier="id-p1-view-6-n83" elementRef="id-art-evt" xsi:type="Element" x="661" y="660" w="195" h="50">
           </node>
-          <node identifier="id-p1-view-6-n85" elementRef="id-art-inv" xsi:type="Element" x="1075" y="660" w="195" h="50">
+          <node identifier="id-p1-view-6-n85" elementRef="id-art-sub" xsi:type="Element" x="868" y="660" w="195" h="50">
           </node>
-          <node identifier="id-p1-view-6-n87" elementRef="id-art-doc" xsi:type="Element" x="1282" y="660" w="195" h="50">
+          <node identifier="id-p1-view-6-n87" elementRef="id-art-inv" xsi:type="Element" x="1075" y="660" w="195" h="50">
           </node>
-          <node identifier="id-p1-view-6-n89" elementRef="id-art-rep" xsi:type="Element" x="1489" y="660" w="195" h="50">
+          <node identifier="id-p1-view-6-n89" elementRef="id-art-doc" xsi:type="Element" x="1282" y="660" w="195" h="50">
           </node>
-          <node identifier="id-p1-view-6-n91" elementRef="id-t-eks" xsi:type="Element" x="30" y="740" w="1680" h="160">
-            <node identifier="id-p1-view-6-n92" elementRef="id-t-nsb" xsi:type="Element" x="40" y="765" w="1660" h="125">
-              <node identifier="id-p1-view-6-n93" elementRef="id-t-auth" xsi:type="Element" x="40" y="795" w="195" h="65">
+          <node identifier="id-p1-view-6-n91" elementRef="id-art-rep" xsi:type="Element" x="1489" y="660" w="195" h="50">
+          </node>
+          <node identifier="id-p1-view-6-n93" elementRef="id-t-eks" xsi:type="Element" x="30" y="740" w="1680" h="160">
+            <node identifier="id-p1-view-6-n94" elementRef="id-t-nsb" xsi:type="Element" x="40" y="765" w="1660" h="125">
+              <node identifier="id-p1-view-6-n95" elementRef="id-t-auth" xsi:type="Element" x="40" y="795" w="195" h="65">
               </node>
-              <node identifier="id-p1-view-6-n95" elementRef="id-t-sprov" xsi:type="Element" x="247" y="795" w="195" h="65">
+              <node identifier="id-p1-view-6-n97" elementRef="id-t-sprov" xsi:type="Element" x="247" y="795" w="195" h="65">
               </node>
-              <node identifier="id-p1-view-6-n97" elementRef="id-t-sevt" xsi:type="Element" x="661" y="795" w="195" h="65">
+              <node identifier="id-p1-view-6-n99" elementRef="id-t-scat" xsi:type="Element" x="454" y="795" w="195" h="65">
               </node>
-              <node identifier="id-p1-view-6-n99" elementRef="id-t-ssub" xsi:type="Element" x="868" y="795" w="195" h="65">
+              <node identifier="id-p1-view-6-n101" elementRef="id-t-sevt" xsi:type="Element" x="661" y="795" w="195" h="65">
               </node>
-              <node identifier="id-p1-view-6-n101" elementRef="id-t-sinv" xsi:type="Element" x="1075" y="795" w="195" h="65">
+              <node identifier="id-p1-view-6-n103" elementRef="id-t-ssub" xsi:type="Element" x="868" y="795" w="195" h="65">
               </node>
-              <node identifier="id-p1-view-6-n103" elementRef="id-t-sdoc" xsi:type="Element" x="1282" y="795" w="195" h="65">
+              <node identifier="id-p1-view-6-n105" elementRef="id-t-sinv" xsi:type="Element" x="1075" y="795" w="195" h="65">
               </node>
-              <node identifier="id-p1-view-6-n105" elementRef="id-t-srep" xsi:type="Element" x="1489" y="795" w="195" h="65">
+              <node identifier="id-p1-view-6-n107" elementRef="id-t-sdoc" xsi:type="Element" x="1282" y="795" w="195" h="65">
+              </node>
+              <node identifier="id-p1-view-6-n109" elementRef="id-t-srep" xsi:type="Element" x="1489" y="795" w="195" h="65">
               </node>
             </node>
           </node>
-          <node identifier="id-p1-view-6-n109" elementRef="id-ts-ntp" xsi:type="Element" x="40" y="930" w="195" h="60">
+          <node identifier="id-p1-view-6-n113" elementRef="id-ts-ntp" xsi:type="Element" x="40" y="930" w="195" h="60">
           </node>
-          <node identifier="id-p1-view-6-n111" elementRef="id-art-db" xsi:type="Element" x="247" y="930" w="195" h="60">
+          <node identifier="id-p1-view-6-n115" elementRef="id-art-db" xsi:type="Element" x="247" y="930" w="195" h="60">
           </node>
-          <node identifier="id-p1-view-6-n113" elementRef="id-t-rds" xsi:type="Element" x="454" y="930" w="195" h="60">
+          <node identifier="id-p1-view-6-n117" elementRef="id-t-rds" xsi:type="Element" x="454" y="930" w="195" h="60">
           </node>
-          <node identifier="id-p1-view-6-n115" elementRef="id-t-redis" xsi:type="Element" x="868" y="930" w="195" h="60">
+          <node identifier="id-p1-view-6-n119" elementRef="id-t-redis" xsi:type="Element" x="868" y="930" w="195" h="60">
           </node>
-          <node identifier="id-p1-view-6-n117" elementRef="id-t-s3" xsi:type="Element" x="1282" y="930" w="195" h="60">
+          <node identifier="id-p1-view-6-n121" elementRef="id-t-rdsr" xsi:type="Element" x="661" y="930" w="195" h="60">
+          </node>
+          <node identifier="id-p1-view-6-n123" elementRef="id-t-s3" xsi:type="Element" x="1282" y="930" w="195" h="60">
           </node>
         </node>
         <connection identifier="id-p1-view-6-c0" relationshipRef="id-p1-rel-15" xsi:type="Relationship" source="id-p1-view-6-n17" target="id-p1-view-6-n25"/>
-        <connection identifier="id-p1-view-6-c1" relationshipRef="id-p1-rel-16" xsi:type="Relationship" source="id-p1-view-6-n17" target="id-p1-view-6-n29"/>
-        <connection identifier="id-p1-view-6-c2" relationshipRef="id-p1-rel-17" xsi:type="Relationship" source="id-p1-view-6-n17" target="id-p1-view-6-n35"/>
-        <connection identifier="id-p1-view-6-c3" relationshipRef="id-p1-rel-18" xsi:type="Relationship" source="id-p1-view-6-n19" target="id-p1-view-6-n25"/>
-        <connection identifier="id-p1-view-6-c4" relationshipRef="id-p1-rel-19" xsi:type="Relationship" source="id-p1-view-6-n19" target="id-p1-view-6-n27"/>
-        <connection identifier="id-p1-view-6-c5" relationshipRef="id-p1-rel-20" xsi:type="Relationship" source="id-p1-view-6-n19" target="id-p1-view-6-n31"/>
-        <connection identifier="id-p1-view-6-c6" relationshipRef="id-p1-rel-21" xsi:type="Relationship" source="id-p1-view-6-n21" target="id-p1-view-6-n27"/>
-        <connection identifier="id-p1-view-6-c7" relationshipRef="id-p1-rel-22" xsi:type="Relationship" source="id-p1-view-6-n21" target="id-p1-view-6-n29"/>
-        <connection identifier="id-p1-view-6-c8" relationshipRef="id-p1-rel-23" xsi:type="Relationship" source="id-p1-view-6-n21" target="id-p1-view-6-n31"/>
-        <connection identifier="id-p1-view-6-c9" relationshipRef="id-p1-rel-24" xsi:type="Relationship" source="id-p1-view-6-n23" target="id-p1-view-6-n33"/>
-        <connection identifier="id-p1-view-6-c10" relationshipRef="id-p1-rel-26" xsi:type="Relationship" source="id-p1-view-6-n25" target="id-p1-view-6-n27"/>
-        <connection identifier="id-p1-view-6-c11" relationshipRef="id-p1-rel-28" xsi:type="Relationship" source="id-p1-view-6-n27" target="id-p1-view-6-n29"/>
-        <connection identifier="id-p1-view-6-c12" relationshipRef="id-p1-rel-30" xsi:type="Relationship" source="id-p1-view-6-n29" target="id-p1-view-6-n31"/>
-        <connection identifier="id-p1-view-6-c13" relationshipRef="id-p1-rel-31" xsi:type="Relationship" source="id-p1-view-6-n31" target="id-p1-view-6-n33"/>
-        <connection identifier="id-p1-view-6-c14" relationshipRef="id-p1-rel-33" xsi:type="Relationship" source="id-p1-view-6-n33" target="id-p1-view-6-n35"/>
-        <connection identifier="id-p1-view-6-c15" relationshipRef="id-p1-rel-66" xsi:type="Relationship" source="id-p1-view-6-n57" target="id-p1-view-6-n40"/>
-        <connection identifier="id-p1-view-6-c16" relationshipRef="id-p1-rel-67" xsi:type="Relationship" source="id-p1-view-6-n59" target="id-p1-view-6-n42"/>
-        <connection identifier="id-p1-view-6-c17" relationshipRef="id-p1-rel-68" xsi:type="Relationship" source="id-p1-view-6-n61" target="id-p1-view-6-n44"/>
-        <connection identifier="id-p1-view-6-c18" relationshipRef="id-p1-rel-69" xsi:type="Relationship" source="id-p1-view-6-n63" target="id-p1-view-6-n46"/>
-        <connection identifier="id-p1-view-6-c19" relationshipRef="id-p1-rel-70" xsi:type="Relationship" source="id-p1-view-6-n65" target="id-p1-view-6-n48"/>
-        <connection identifier="id-p1-view-6-c20" relationshipRef="id-p1-rel-71" xsi:type="Relationship" source="id-p1-view-6-n67" target="id-p1-view-6-n50"/>
-        <connection identifier="id-p1-view-6-c21" relationshipRef="id-p1-rel-72" xsi:type="Relationship" source="id-p1-view-6-n69" target="id-p1-view-6-n52"/>
-        <connection identifier="id-p1-view-6-c22" relationshipRef="id-p1-rel-73" xsi:type="Relationship" source="id-p1-view-6-n71" target="id-p1-view-6-n54"/>
-        <connection identifier="id-p1-view-6-c23" relationshipRef="id-p1-rel-74" xsi:type="Relationship" source="id-p1-view-6-n40" target="id-p1-view-6-n25"/>
-        <connection identifier="id-p1-view-6-c24" relationshipRef="id-p1-rel-75" xsi:type="Relationship" source="id-p1-view-6-n42" target="id-p1-view-6-n25"/>
-        <connection identifier="id-p1-view-6-c25" relationshipRef="id-p1-rel-76" xsi:type="Relationship" source="id-p1-view-6-n44" target="id-p1-view-6-n25"/>
-        <connection identifier="id-p1-view-6-c26" relationshipRef="id-p1-rel-77" xsi:type="Relationship" source="id-p1-view-6-n44" target="id-p1-view-6-n27"/>
-        <connection identifier="id-p1-view-6-c27" relationshipRef="id-p1-rel-78" xsi:type="Relationship" source="id-p1-view-6-n46" target="id-p1-view-6-n27"/>
-        <connection identifier="id-p1-view-6-c28" relationshipRef="id-p1-rel-79" xsi:type="Relationship" source="id-p1-view-6-n46" target="id-p1-view-6-n29"/>
-        <connection identifier="id-p1-view-6-c29" relationshipRef="id-p1-rel-80" xsi:type="Relationship" source="id-p1-view-6-n46" target="id-p1-view-6-n31"/>
-        <connection identifier="id-p1-view-6-c30" relationshipRef="id-p1-rel-81" xsi:type="Relationship" source="id-p1-view-6-n48" target="id-p1-view-6-n29"/>
-        <connection identifier="id-p1-view-6-c31" relationshipRef="id-p1-rel-82" xsi:type="Relationship" source="id-p1-view-6-n50" target="id-p1-view-6-n33"/>
-        <connection identifier="id-p1-view-6-c32" relationshipRef="id-p1-rel-83" xsi:type="Relationship" source="id-p1-view-6-n52" target="id-p1-view-6-n31"/>
-        <connection identifier="id-p1-view-6-c33" relationshipRef="id-p1-rel-84" xsi:type="Relationship" source="id-p1-view-6-n52" target="id-p1-view-6-n33"/>
-        <connection identifier="id-p1-view-6-c34" relationshipRef="id-p1-rel-85" xsi:type="Relationship" source="id-p1-view-6-n52" target="id-p1-view-6-n35"/>
-        <connection identifier="id-p1-view-6-c35" relationshipRef="id-p1-rel-177" xsi:type="Relationship" source="id-p1-view-6-n93" target="id-p1-view-6-n113"/>
-        <connection identifier="id-p1-view-6-c36" relationshipRef="id-p1-rel-178" xsi:type="Relationship" source="id-p1-view-6-n95" target="id-p1-view-6-n113"/>
-        <connection identifier="id-p1-view-6-c37" relationshipRef="id-p1-rel-179" xsi:type="Relationship" source="id-p1-view-6-n97" target="id-p1-view-6-n113"/>
-        <connection identifier="id-p1-view-6-c38" relationshipRef="id-p1-rel-180" xsi:type="Relationship" source="id-p1-view-6-n101" target="id-p1-view-6-n113"/>
-        <connection identifier="id-p1-view-6-c39" relationshipRef="id-p1-rel-181" xsi:type="Relationship" source="id-p1-view-6-n103" target="id-p1-view-6-n113"/>
-        <connection identifier="id-p1-view-6-c40" relationshipRef="id-p1-rel-182" xsi:type="Relationship" source="id-p1-view-6-n105" target="id-p1-view-6-n113"/>
-        <connection identifier="id-p1-view-6-c41" relationshipRef="id-p1-rel-183" xsi:type="Relationship" source="id-p1-view-6-n99" target="id-p1-view-6-n115"/>
-        <connection identifier="id-p1-view-6-c42" relationshipRef="id-p1-rel-184" xsi:type="Relationship" source="id-p1-view-6-n95" target="id-p1-view-6-n117"/>
-        <connection identifier="id-p1-view-6-c43" relationshipRef="id-p1-rel-185" xsi:type="Relationship" source="id-p1-view-6-n103" target="id-p1-view-6-n117"/>
-        <connection identifier="id-p1-view-6-c44" relationshipRef="id-p1-rel-191" xsi:type="Relationship" source="id-p1-view-6-n91" target="id-p1-view-6-n109"/>
-        <connection identifier="id-p1-view-6-c45" relationshipRef="id-p1-rel-196" xsi:type="Relationship" source="id-p1-view-6-n93" target="id-p1-view-6-n77"/>
-        <connection identifier="id-p1-view-6-c46" relationshipRef="id-p1-rel-197" xsi:type="Relationship" source="id-p1-view-6-n77" target="id-p1-view-6-n57"/>
-        <connection identifier="id-p1-view-6-c47" relationshipRef="id-p1-rel-198" xsi:type="Relationship" source="id-p1-view-6-n95" target="id-p1-view-6-n79"/>
-        <connection identifier="id-p1-view-6-c48" relationshipRef="id-p1-rel-199" xsi:type="Relationship" source="id-p1-view-6-n79" target="id-p1-view-6-n59"/>
-        <connection identifier="id-p1-view-6-c49" relationshipRef="id-p1-rel-200" xsi:type="Relationship" source="id-p1-view-6-n79" target="id-p1-view-6-n61"/>
-        <connection identifier="id-p1-view-6-c50" relationshipRef="id-p1-rel-201" xsi:type="Relationship" source="id-p1-view-6-n97" target="id-p1-view-6-n81"/>
-        <connection identifier="id-p1-view-6-c51" relationshipRef="id-p1-rel-202" xsi:type="Relationship" source="id-p1-view-6-n81" target="id-p1-view-6-n63"/>
-        <connection identifier="id-p1-view-6-c52" relationshipRef="id-p1-rel-203" xsi:type="Relationship" source="id-p1-view-6-n99" target="id-p1-view-6-n83"/>
-        <connection identifier="id-p1-view-6-c53" relationshipRef="id-p1-rel-204" xsi:type="Relationship" source="id-p1-view-6-n83" target="id-p1-view-6-n65"/>
-        <connection identifier="id-p1-view-6-c54" relationshipRef="id-p1-rel-205" xsi:type="Relationship" source="id-p1-view-6-n101" target="id-p1-view-6-n85"/>
-        <connection identifier="id-p1-view-6-c55" relationshipRef="id-p1-rel-206" xsi:type="Relationship" source="id-p1-view-6-n85" target="id-p1-view-6-n67"/>
-        <connection identifier="id-p1-view-6-c56" relationshipRef="id-p1-rel-207" xsi:type="Relationship" source="id-p1-view-6-n103" target="id-p1-view-6-n87"/>
-        <connection identifier="id-p1-view-6-c57" relationshipRef="id-p1-rel-208" xsi:type="Relationship" source="id-p1-view-6-n87" target="id-p1-view-6-n69"/>
-        <connection identifier="id-p1-view-6-c58" relationshipRef="id-p1-rel-209" xsi:type="Relationship" source="id-p1-view-6-n105" target="id-p1-view-6-n89"/>
-        <connection identifier="id-p1-view-6-c59" relationshipRef="id-p1-rel-210" xsi:type="Relationship" source="id-p1-view-6-n89" target="id-p1-view-6-n71"/>
-        <connection identifier="id-p1-view-6-c60" relationshipRef="id-p1-rel-222" xsi:type="Relationship" source="id-p1-view-6-n113" target="id-p1-view-6-n111"/>
-        <connection identifier="id-p1-view-6-c61" relationshipRef="id-p1-rel-243" xsi:type="Relationship" source="id-p1-view-6-n109" target="id-p1-view-6-n63"/>
-        <connection identifier="id-p1-view-6-c62" relationshipRef="id-p1-rel-244" xsi:type="Relationship" source="id-p1-view-6-n109" target="id-p1-view-6-n65"/>
-        <connection identifier="id-p1-view-6-c63" relationshipRef="id-p1-rel-245" xsi:type="Relationship" source="id-p1-view-6-n25" target="id-p1-view-6-n2"/>
-        <connection identifier="id-p1-view-6-c64" relationshipRef="id-p1-rel-246" xsi:type="Relationship" source="id-p1-view-6-n27" target="id-p1-view-6-n4"/>
-        <connection identifier="id-p1-view-6-c65" relationshipRef="id-p1-rel-247" xsi:type="Relationship" source="id-p1-view-6-n29" target="id-p1-view-6-n4"/>
-        <connection identifier="id-p1-view-6-c66" relationshipRef="id-p1-rel-248" xsi:type="Relationship" source="id-p1-view-6-n31" target="id-p1-view-6-n4"/>
-        <connection identifier="id-p1-view-6-c67" relationshipRef="id-p1-rel-249" xsi:type="Relationship" source="id-p1-view-6-n33" target="id-p1-view-6-n6"/>
-        <connection identifier="id-p1-view-6-c68" relationshipRef="id-p1-rel-250" xsi:type="Relationship" source="id-p1-view-6-n35" target="id-p1-view-6-n6"/>
-        <connection identifier="id-p1-view-6-c69" relationshipRef="id-p1-rel-251" xsi:type="Relationship" source="id-p1-view-6-n57" target="id-p1-view-6-n8"/>
-        <connection identifier="id-p1-view-6-c70" relationshipRef="id-p1-rel-252" xsi:type="Relationship" source="id-p1-view-6-n71" target="id-p1-view-6-n8"/>
-        <connection identifier="id-p1-view-6-c71" relationshipRef="id-p1-rel-253" xsi:type="Relationship" source="id-p1-view-6-n113" target="id-p1-view-6-n10"/>
-        <connection identifier="id-p1-view-6-c72" relationshipRef="id-p1-rel-254" xsi:type="Relationship" source="id-p1-view-6-n91" target="id-p1-view-6-n10"/>
-        <connection identifier="id-p1-view-6-c73" relationshipRef="id-p1-rel-255" xsi:type="Relationship" source="id-p1-view-6-n109" target="id-p1-view-6-n10"/>
-        <connection identifier="id-p1-view-6-c74" relationshipRef="id-p1-rel-256" xsi:type="Relationship" source="id-p1-view-6-n57" target="id-p1-view-6-n12"/>
+        <connection identifier="id-p1-view-6-c1" relationshipRef="id-p1-rel-16" xsi:type="Relationship" source="id-p1-view-6-n17" target="id-p1-view-6-n27"/>
+        <connection identifier="id-p1-view-6-c2" relationshipRef="id-p1-rel-17" xsi:type="Relationship" source="id-p1-view-6-n17" target="id-p1-view-6-n29"/>
+        <connection identifier="id-p1-view-6-c3" relationshipRef="id-p1-rel-18" xsi:type="Relationship" source="id-p1-view-6-n17" target="id-p1-view-6-n35"/>
+        <connection identifier="id-p1-view-6-c4" relationshipRef="id-p1-rel-19" xsi:type="Relationship" source="id-p1-view-6-n19" target="id-p1-view-6-n25"/>
+        <connection identifier="id-p1-view-6-c5" relationshipRef="id-p1-rel-20" xsi:type="Relationship" source="id-p1-view-6-n19" target="id-p1-view-6-n27"/>
+        <connection identifier="id-p1-view-6-c6" relationshipRef="id-p1-rel-21" xsi:type="Relationship" source="id-p1-view-6-n19" target="id-p1-view-6-n29"/>
+        <connection identifier="id-p1-view-6-c7" relationshipRef="id-p1-rel-22" xsi:type="Relationship" source="id-p1-view-6-n19" target="id-p1-view-6-n31"/>
+        <connection identifier="id-p1-view-6-c8" relationshipRef="id-p1-rel-23" xsi:type="Relationship" source="id-p1-view-6-n21" target="id-p1-view-6-n25"/>
+        <connection identifier="id-p1-view-6-c9" relationshipRef="id-p1-rel-24" xsi:type="Relationship" source="id-p1-view-6-n21" target="id-p1-view-6-n27"/>
+        <connection identifier="id-p1-view-6-c10" relationshipRef="id-p1-rel-25" xsi:type="Relationship" source="id-p1-view-6-n21" target="id-p1-view-6-n29"/>
+        <connection identifier="id-p1-view-6-c11" relationshipRef="id-p1-rel-26" xsi:type="Relationship" source="id-p1-view-6-n21" target="id-p1-view-6-n31"/>
+        <connection identifier="id-p1-view-6-c12" relationshipRef="id-p1-rel-27" xsi:type="Relationship" source="id-p1-view-6-n23" target="id-p1-view-6-n33"/>
+        <connection identifier="id-p1-view-6-c13" relationshipRef="id-p1-rel-29" xsi:type="Relationship" source="id-p1-view-6-n25" target="id-p1-view-6-n27"/>
+        <connection identifier="id-p1-view-6-c14" relationshipRef="id-p1-rel-31" xsi:type="Relationship" source="id-p1-view-6-n27" target="id-p1-view-6-n29"/>
+        <connection identifier="id-p1-view-6-c15" relationshipRef="id-p1-rel-33" xsi:type="Relationship" source="id-p1-view-6-n29" target="id-p1-view-6-n31"/>
+        <connection identifier="id-p1-view-6-c16" relationshipRef="id-p1-rel-34" xsi:type="Relationship" source="id-p1-view-6-n31" target="id-p1-view-6-n33"/>
+        <connection identifier="id-p1-view-6-c17" relationshipRef="id-p1-rel-36" xsi:type="Relationship" source="id-p1-view-6-n33" target="id-p1-view-6-n35"/>
+        <connection identifier="id-p1-view-6-c18" relationshipRef="id-p1-rel-69" xsi:type="Relationship" source="id-p1-view-6-n57" target="id-p1-view-6-n40"/>
+        <connection identifier="id-p1-view-6-c19" relationshipRef="id-p1-rel-70" xsi:type="Relationship" source="id-p1-view-6-n59" target="id-p1-view-6-n42"/>
+        <connection identifier="id-p1-view-6-c20" relationshipRef="id-p1-rel-71" xsi:type="Relationship" source="id-p1-view-6-n61" target="id-p1-view-6-n44"/>
+        <connection identifier="id-p1-view-6-c21" relationshipRef="id-p1-rel-72" xsi:type="Relationship" source="id-p1-view-6-n63" target="id-p1-view-6-n46"/>
+        <connection identifier="id-p1-view-6-c22" relationshipRef="id-p1-rel-73" xsi:type="Relationship" source="id-p1-view-6-n65" target="id-p1-view-6-n48"/>
+        <connection identifier="id-p1-view-6-c23" relationshipRef="id-p1-rel-74" xsi:type="Relationship" source="id-p1-view-6-n67" target="id-p1-view-6-n50"/>
+        <connection identifier="id-p1-view-6-c24" relationshipRef="id-p1-rel-75" xsi:type="Relationship" source="id-p1-view-6-n69" target="id-p1-view-6-n52"/>
+        <connection identifier="id-p1-view-6-c25" relationshipRef="id-p1-rel-76" xsi:type="Relationship" source="id-p1-view-6-n71" target="id-p1-view-6-n54"/>
+        <connection identifier="id-p1-view-6-c26" relationshipRef="id-p1-rel-77" xsi:type="Relationship" source="id-p1-view-6-n40" target="id-p1-view-6-n25"/>
+        <connection identifier="id-p1-view-6-c27" relationshipRef="id-p1-rel-78" xsi:type="Relationship" source="id-p1-view-6-n42" target="id-p1-view-6-n25"/>
+        <connection identifier="id-p1-view-6-c28" relationshipRef="id-p1-rel-79" xsi:type="Relationship" source="id-p1-view-6-n44" target="id-p1-view-6-n25"/>
+        <connection identifier="id-p1-view-6-c29" relationshipRef="id-p1-rel-80" xsi:type="Relationship" source="id-p1-view-6-n44" target="id-p1-view-6-n27"/>
+        <connection identifier="id-p1-view-6-c30" relationshipRef="id-p1-rel-81" xsi:type="Relationship" source="id-p1-view-6-n46" target="id-p1-view-6-n27"/>
+        <connection identifier="id-p1-view-6-c31" relationshipRef="id-p1-rel-82" xsi:type="Relationship" source="id-p1-view-6-n46" target="id-p1-view-6-n29"/>
+        <connection identifier="id-p1-view-6-c32" relationshipRef="id-p1-rel-83" xsi:type="Relationship" source="id-p1-view-6-n46" target="id-p1-view-6-n31"/>
+        <connection identifier="id-p1-view-6-c33" relationshipRef="id-p1-rel-84" xsi:type="Relationship" source="id-p1-view-6-n48" target="id-p1-view-6-n29"/>
+        <connection identifier="id-p1-view-6-c34" relationshipRef="id-p1-rel-85" xsi:type="Relationship" source="id-p1-view-6-n50" target="id-p1-view-6-n33"/>
+        <connection identifier="id-p1-view-6-c35" relationshipRef="id-p1-rel-86" xsi:type="Relationship" source="id-p1-view-6-n52" target="id-p1-view-6-n31"/>
+        <connection identifier="id-p1-view-6-c36" relationshipRef="id-p1-rel-87" xsi:type="Relationship" source="id-p1-view-6-n52" target="id-p1-view-6-n33"/>
+        <connection identifier="id-p1-view-6-c37" relationshipRef="id-p1-rel-88" xsi:type="Relationship" source="id-p1-view-6-n52" target="id-p1-view-6-n35"/>
+        <connection identifier="id-p1-view-6-c38" relationshipRef="id-p1-rel-183" xsi:type="Relationship" source="id-p1-view-6-n95" target="id-p1-view-6-n117"/>
+        <connection identifier="id-p1-view-6-c39" relationshipRef="id-p1-rel-184" xsi:type="Relationship" source="id-p1-view-6-n97" target="id-p1-view-6-n117"/>
+        <connection identifier="id-p1-view-6-c40" relationshipRef="id-p1-rel-185" xsi:type="Relationship" source="id-p1-view-6-n99" target="id-p1-view-6-n117"/>
+        <connection identifier="id-p1-view-6-c41" relationshipRef="id-p1-rel-186" xsi:type="Relationship" source="id-p1-view-6-n101" target="id-p1-view-6-n117"/>
+        <connection identifier="id-p1-view-6-c42" relationshipRef="id-p1-rel-187" xsi:type="Relationship" source="id-p1-view-6-n105" target="id-p1-view-6-n117"/>
+        <connection identifier="id-p1-view-6-c43" relationshipRef="id-p1-rel-188" xsi:type="Relationship" source="id-p1-view-6-n107" target="id-p1-view-6-n117"/>
+        <connection identifier="id-p1-view-6-c44" relationshipRef="id-p1-rel-189" xsi:type="Relationship" source="id-p1-view-6-n109" target="id-p1-view-6-n121"/>
+        <connection identifier="id-p1-view-6-c45" relationshipRef="id-p1-rel-190" xsi:type="Relationship" source="id-p1-view-6-n117" target="id-p1-view-6-n121"/>
+        <connection identifier="id-p1-view-6-c46" relationshipRef="id-p1-rel-191" xsi:type="Relationship" source="id-p1-view-6-n103" target="id-p1-view-6-n119"/>
+        <connection identifier="id-p1-view-6-c47" relationshipRef="id-p1-rel-192" xsi:type="Relationship" source="id-p1-view-6-n97" target="id-p1-view-6-n123"/>
+        <connection identifier="id-p1-view-6-c48" relationshipRef="id-p1-rel-193" xsi:type="Relationship" source="id-p1-view-6-n107" target="id-p1-view-6-n123"/>
+        <connection identifier="id-p1-view-6-c49" relationshipRef="id-p1-rel-199" xsi:type="Relationship" source="id-p1-view-6-n93" target="id-p1-view-6-n113"/>
+        <connection identifier="id-p1-view-6-c50" relationshipRef="id-p1-rel-205" xsi:type="Relationship" source="id-p1-view-6-n95" target="id-p1-view-6-n77"/>
+        <connection identifier="id-p1-view-6-c51" relationshipRef="id-p1-rel-206" xsi:type="Relationship" source="id-p1-view-6-n77" target="id-p1-view-6-n57"/>
+        <connection identifier="id-p1-view-6-c52" relationshipRef="id-p1-rel-207" xsi:type="Relationship" source="id-p1-view-6-n97" target="id-p1-view-6-n79"/>
+        <connection identifier="id-p1-view-6-c53" relationshipRef="id-p1-rel-208" xsi:type="Relationship" source="id-p1-view-6-n79" target="id-p1-view-6-n59"/>
+        <connection identifier="id-p1-view-6-c54" relationshipRef="id-p1-rel-209" xsi:type="Relationship" source="id-p1-view-6-n99" target="id-p1-view-6-n81"/>
+        <connection identifier="id-p1-view-6-c55" relationshipRef="id-p1-rel-210" xsi:type="Relationship" source="id-p1-view-6-n81" target="id-p1-view-6-n61"/>
+        <connection identifier="id-p1-view-6-c56" relationshipRef="id-p1-rel-211" xsi:type="Relationship" source="id-p1-view-6-n101" target="id-p1-view-6-n83"/>
+        <connection identifier="id-p1-view-6-c57" relationshipRef="id-p1-rel-212" xsi:type="Relationship" source="id-p1-view-6-n83" target="id-p1-view-6-n63"/>
+        <connection identifier="id-p1-view-6-c58" relationshipRef="id-p1-rel-213" xsi:type="Relationship" source="id-p1-view-6-n103" target="id-p1-view-6-n85"/>
+        <connection identifier="id-p1-view-6-c59" relationshipRef="id-p1-rel-214" xsi:type="Relationship" source="id-p1-view-6-n85" target="id-p1-view-6-n65"/>
+        <connection identifier="id-p1-view-6-c60" relationshipRef="id-p1-rel-215" xsi:type="Relationship" source="id-p1-view-6-n105" target="id-p1-view-6-n87"/>
+        <connection identifier="id-p1-view-6-c61" relationshipRef="id-p1-rel-216" xsi:type="Relationship" source="id-p1-view-6-n87" target="id-p1-view-6-n67"/>
+        <connection identifier="id-p1-view-6-c62" relationshipRef="id-p1-rel-217" xsi:type="Relationship" source="id-p1-view-6-n107" target="id-p1-view-6-n89"/>
+        <connection identifier="id-p1-view-6-c63" relationshipRef="id-p1-rel-218" xsi:type="Relationship" source="id-p1-view-6-n89" target="id-p1-view-6-n69"/>
+        <connection identifier="id-p1-view-6-c64" relationshipRef="id-p1-rel-219" xsi:type="Relationship" source="id-p1-view-6-n109" target="id-p1-view-6-n91"/>
+        <connection identifier="id-p1-view-6-c65" relationshipRef="id-p1-rel-220" xsi:type="Relationship" source="id-p1-view-6-n91" target="id-p1-view-6-n71"/>
+        <connection identifier="id-p1-view-6-c66" relationshipRef="id-p1-rel-233" xsi:type="Relationship" source="id-p1-view-6-n117" target="id-p1-view-6-n115"/>
+        <connection identifier="id-p1-view-6-c67" relationshipRef="id-p1-rel-254" xsi:type="Relationship" source="id-p1-view-6-n113" target="id-p1-view-6-n63"/>
+        <connection identifier="id-p1-view-6-c68" relationshipRef="id-p1-rel-255" xsi:type="Relationship" source="id-p1-view-6-n113" target="id-p1-view-6-n65"/>
+        <connection identifier="id-p1-view-6-c69" relationshipRef="id-p1-rel-257" xsi:type="Relationship" source="id-p1-view-6-n25" target="id-p1-view-6-n2"/>
+        <connection identifier="id-p1-view-6-c70" relationshipRef="id-p1-rel-258" xsi:type="Relationship" source="id-p1-view-6-n27" target="id-p1-view-6-n4"/>
+        <connection identifier="id-p1-view-6-c71" relationshipRef="id-p1-rel-259" xsi:type="Relationship" source="id-p1-view-6-n29" target="id-p1-view-6-n4"/>
+        <connection identifier="id-p1-view-6-c72" relationshipRef="id-p1-rel-260" xsi:type="Relationship" source="id-p1-view-6-n31" target="id-p1-view-6-n4"/>
+        <connection identifier="id-p1-view-6-c73" relationshipRef="id-p1-rel-261" xsi:type="Relationship" source="id-p1-view-6-n33" target="id-p1-view-6-n6"/>
+        <connection identifier="id-p1-view-6-c74" relationshipRef="id-p1-rel-262" xsi:type="Relationship" source="id-p1-view-6-n35" target="id-p1-view-6-n6"/>
+        <connection identifier="id-p1-view-6-c75" relationshipRef="id-p1-rel-263" xsi:type="Relationship" source="id-p1-view-6-n57" target="id-p1-view-6-n8"/>
+        <connection identifier="id-p1-view-6-c76" relationshipRef="id-p1-rel-264" xsi:type="Relationship" source="id-p1-view-6-n71" target="id-p1-view-6-n8"/>
+        <connection identifier="id-p1-view-6-c77" relationshipRef="id-p1-rel-265" xsi:type="Relationship" source="id-p1-view-6-n117" target="id-p1-view-6-n10"/>
+        <connection identifier="id-p1-view-6-c78" relationshipRef="id-p1-rel-266" xsi:type="Relationship" source="id-p1-view-6-n93" target="id-p1-view-6-n10"/>
+        <connection identifier="id-p1-view-6-c79" relationshipRef="id-p1-rel-267" xsi:type="Relationship" source="id-p1-view-6-n113" target="id-p1-view-6-n10"/>
+        <connection identifier="id-p1-view-6-c80" relationshipRef="id-p1-rel-268" xsi:type="Relationship" source="id-p1-view-6-n57" target="id-p1-view-6-n12"/>
       </view>
       <!-- ===== Vistas de P2 (Susana) ===== -->
       <!-- Vista 1: Motivación y Estrategia -->

@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_P6" targetNamespace="https://srm.example.edu.gt/bpmn" exporter="Camunda Modeler" exporterVersion="5.54.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
+  <bpmn:message id="Msg_FacturaFEL" name="FacturaFELRecibida" />
+  <bpmn:error id="Error_FEL_Invalida" name="FacturaFELInvalidaODuplicada" errorCode="ERR_FEL_01" />
+  <bpmn:collaboration id="Collaboration">
+    <bpmn:participant id="Pool_Proveedor" name="Proveedor" />
+    <bpmn:participant id="Pool_SRM" name="Organización / SRM" processRef="Process_P6_Recepcion_Facturas" />
+    <bpmn:messageFlow id="MF_CargarFEL" name="Factura FEL (XML/PDF)" sourceRef="Pool_Proveedor" targetRef="Inicio" />
+    <bpmn:messageFlow id="MF_RechazoFEL" name="Notificación de rechazo FEL" sourceRef="Task_NotificarRechazo" targetRef="Pool_Proveedor" />
+    <bpmn:messageFlow id="MF_FacturaAprobada" name="Confirmación factura conciliada" sourceRef="Task_AutorizarPago" targetRef="Pool_Proveedor" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_P6_Recepcion_Facturas" name="P6 - Recepción de Facturas FEL" isExecutable="true">
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="Lane_4" name="Bodega" />
+      <bpmn:lane id="Lane_3" name="Aprobador" />
+      <bpmn:lane id="Lane_2" name="Sistema">
+        <bpmn:flowNodeRef>Inicio</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ValidarFEL</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_FELValida</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_NotificarRechazo</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Rechazo</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Conciliacion3Vias</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Conciliada</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AutorizarPago</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Fin</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1" name="Comprador">
+        <bpmn:flowNodeRef>SubProcess_Diferencias</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Inicio" name="Factura FEL cargada">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_FEL" messageRef="Msg_FacturaFEL" />
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Task_ValidarFEL" name="Validar esquema FEL y duplicados">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="validar-fel-duplicados" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_FELValida" name="¿FEL válida y única?" default="Flow_4">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Task_NotificarRechazo" name="Notificar rechazo de factura">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="notificar-rechazo-fel" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_3b</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="End_Rechazo" name="Factura rechazada">
+      <bpmn:incoming>Flow_3b</bpmn:incoming>
+      <bpmn:errorEventDefinition id="ErrDef_FEL" errorRef="Error_FEL_Invalida" />
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Task_Conciliacion3Vias" name="Conciliación a tres vías (OC-Bodega-FEL)">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="conciliacion-tres-vias" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_Conciliada" name="¿Conciliación cuadrada?" default="Flow_8">
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:subProcess id="SubProcess_Diferencias" name="Tratamiento de diferencias de facturación">
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+      <bpmn:startEvent id="SubStart_P6" name="Diferencia en 3 vías">
+        <bpmn:outgoing>SubP6_1</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:userTask id="SubTask_AnalizarDif" name="Analizar variación de precio o cantidad">
+        <bpmn:extensionElements>
+          <zeebe:userTask />
+        </bpmn:extensionElements>
+        <bpmn:incoming>SubP6_1</bpmn:incoming>
+        <bpmn:outgoing>SubP6_2</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:exclusiveGateway id="SubGw_Resolucion" name="¿Requiere Nota de Crédito?" default="SubP6_3">
+        <bpmn:incoming>SubP6_2</bpmn:incoming>
+        <bpmn:outgoing>SubP6_3</bpmn:outgoing>
+        <bpmn:outgoing>SubP6_4</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:userTask id="SubTask_SolicitarNC" name="Registrar Nota de Crédito FEL">
+        <bpmn:extensionElements>
+          <zeebe:userTask />
+        </bpmn:extensionElements>
+        <bpmn:incoming>SubP6_3</bpmn:incoming>
+        <bpmn:outgoing>SubP6_5</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:userTask id="SubTask_AprobarTol" name="Autorizar tolerancia de monto">
+        <bpmn:extensionElements>
+          <zeebe:userTask />
+        </bpmn:extensionElements>
+        <bpmn:incoming>SubP6_4</bpmn:incoming>
+        <bpmn:outgoing>SubP6_6</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:endEvent id="SubEnd_P6" name="Diferencia resuelta">
+        <bpmn:incoming>SubP6_5</bpmn:incoming>
+        <bpmn:incoming>SubP6_6</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="SubP6_1" sourceRef="SubStart_P6" targetRef="SubTask_AnalizarDif" />
+      <bpmn:sequenceFlow id="SubP6_2" sourceRef="SubTask_AnalizarDif" targetRef="SubGw_Resolucion" />
+      <bpmn:sequenceFlow id="SubP6_3" name="Sí" sourceRef="SubGw_Resolucion" targetRef="SubTask_SolicitarNC" />
+      <bpmn:sequenceFlow id="SubP6_4" name="No (Dentro de tolerancia)" sourceRef="SubGw_Resolucion" targetRef="SubTask_AprobarTol">
+        <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=dentroTolerancia = true</bpmn:conditionExpression>
+      </bpmn:sequenceFlow>
+      <bpmn:sequenceFlow id="SubP6_5" sourceRef="SubTask_SolicitarNC" targetRef="SubEnd_P6" />
+      <bpmn:sequenceFlow id="SubP6_6" sourceRef="SubTask_AprobarTol" targetRef="SubEnd_P6" />
+    </bpmn:subProcess>
+    <bpmn:serviceTask id="Task_AutorizarPago" name="Autorizar factura para pago">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="autorizar-pago-factura" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_9</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Fin" name="Factura conciliada">
+      <bpmn:incoming>Flow_9</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Inicio" targetRef="Task_ValidarFEL" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_ValidarFEL" targetRef="Gateway_FELValida" />
+    <bpmn:sequenceFlow id="Flow_3" name="No (Inválida / Duplicada)" sourceRef="Gateway_FELValida" targetRef="Task_NotificarRechazo">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=felValida = false</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_4" name="Sí" sourceRef="Gateway_FELValida" targetRef="Task_Conciliacion3Vias" />
+    <bpmn:sequenceFlow id="Flow_3b" sourceRef="Task_NotificarRechazo" targetRef="End_Rechazo" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="SubProcess_Diferencias" targetRef="Task_Conciliacion3Vias" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Task_Conciliacion3Vias" targetRef="Gateway_Conciliada" />
+    <bpmn:sequenceFlow id="Flow_6" name="No (Con diferencias)" sourceRef="Gateway_Conciliada" targetRef="SubProcess_Diferencias">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=conciliada = false</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_8" name="Sí" sourceRef="Gateway_Conciliada" targetRef="Task_AutorizarPago" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Task_AutorizarPago" targetRef="Fin" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram" name="P6 - Recepción de Facturas FEL">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collaboration">
+      <bpmndi:BPMNShape id="Pool_Proveedor_di" bpmnElement="Pool_Proveedor" isHorizontal="true">
+        <dc:Bounds x="155" y="82" width="1480" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pool_SRM_di" bpmnElement="Pool_SRM" isHorizontal="true">
+        <dc:Bounds x="155" y="200" width="1480" height="660" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_4_di" bpmnElement="Lane_4" isHorizontal="true">
+        <dc:Bounds x="185" y="750" width="1450" height="110" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_3_di" bpmnElement="Lane_3" isHorizontal="true">
+        <dc:Bounds x="185" y="640" width="1450" height="110" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true">
+        <dc:Bounds x="185" y="430" width="1450" height="210" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true">
+        <dc:Bounds x="185" y="200" width="1450" height="230" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Inicio_di" bpmnElement="Inicio">
+        <dc:Bounds x="242" y="462" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="230" y="498" width="61" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ValidarFEL_di" bpmnElement="Task_ValidarFEL">
+        <dc:Bounds x="330" y="440" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_FELValida_di" bpmnElement="Gateway_FELValida" isMarkerVisible="true">
+        <dc:Bounds x="505" y="455" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="466" y="491" width="68" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_NotificarRechazo_di" bpmnElement="Task_NotificarRechazo">
+        <dc:Bounds x="600" y="550" width="120" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Rechazo_di" bpmnElement="End_Rechazo">
+        <dc:Bounds x="772" y="567" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="764" y="603" width="52" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Conciliacion3Vias_di" bpmnElement="Task_Conciliacion3Vias">
+        <dc:Bounds x="840" y="440" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Conciliada_di" bpmnElement="Gateway_Conciliada" isMarkerVisible="true">
+        <dc:Bounds x="1025" y="455" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1017" y="505" width="67" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubProcess_Diferencias_di" bpmnElement="SubProcess_Diferencias" isExpanded="true">
+        <dc:Bounds x="840" y="218" width="460" height="192" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubStart_P6_di" bpmnElement="SubStart_P6">
+        <dc:Bounds x="858" y="296" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="839" y="332" width="74" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubTask_AnalizarDif_di" bpmnElement="SubTask_AnalizarDif">
+        <dc:Bounds x="915" y="279" width="105" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubGw_Resolucion_di" bpmnElement="SubGw_Resolucion" isMarkerVisible="true">
+        <dc:Bounds x="1045" y="289" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1021" y="332" width="78" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubTask_SolicitarNC_di" bpmnElement="SubTask_SolicitarNC">
+        <dc:Bounds x="1120" y="232" width="105" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubTask_AprobarTol_di" bpmnElement="SubTask_AprobarTol">
+        <dc:Bounds x="1120" y="332" width="105" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubEnd_P6_di" bpmnElement="SubEnd_P6">
+        <dc:Bounds x="1248" y="296" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1241" y="332" width="50" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SubP6_1_di" bpmnElement="SubP6_1">
+        <di:waypoint x="894" y="314" />
+        <di:waypoint x="915" y="314" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SubP6_2_di" bpmnElement="SubP6_2">
+        <di:waypoint x="1020" y="314" />
+        <di:waypoint x="1045" y="314" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SubP6_3_di" bpmnElement="SubP6_3">
+        <di:waypoint x="1070" y="289" />
+        <di:waypoint x="1070" y="262" />
+        <di:waypoint x="1120" y="262" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1080" y="266" width="11" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SubP6_4_di" bpmnElement="SubP6_4">
+        <di:waypoint x="1070" y="339" />
+        <di:waypoint x="1070" y="362" />
+        <di:waypoint x="1120" y="362" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1035" y="366" width="70" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SubP6_5_di" bpmnElement="SubP6_5">
+        <di:waypoint x="1225" y="262" />
+        <di:waypoint x="1266" y="262" />
+        <di:waypoint x="1266" y="296" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SubP6_6_di" bpmnElement="SubP6_6">
+        <di:waypoint x="1225" y="362" />
+        <di:waypoint x="1266" y="362" />
+        <di:waypoint x="1266" y="332" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Task_AutorizarPago_di" bpmnElement="Task_AutorizarPago">
+        <dc:Bounds x="1340" y="440" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Fin_di" bpmnElement="Fin">
+        <dc:Bounds x="1532" y="462" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1505" y="498" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="278" y="480" />
+        <di:waypoint x="330" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="450" y="480" />
+        <di:waypoint x="505" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="530" y="505" />
+        <di:waypoint x="530" y="585" />
+        <di:waypoint x="600" y="585" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="527" y="556" width="65" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3b_di" bpmnElement="Flow_3b">
+        <di:waypoint x="720" y="585" />
+        <di:waypoint x="772" y="585" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
+        <di:waypoint x="555" y="480" />
+        <di:waypoint x="840" y="480" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="692" y="455" width="11" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5">
+        <di:waypoint x="970" y="480" />
+        <di:waypoint x="1025" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6">
+        <di:waypoint x="1050" y="455" />
+        <di:waypoint x="1050" y="410" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1037" y="423" width="57" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7">
+        <di:waypoint x="905" y="410" />
+        <di:waypoint x="905" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8">
+        <di:waypoint x="1075" y="480" />
+        <di:waypoint x="1340" y="480" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1202" y="455" width="11" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9">
+        <di:waypoint x="1460" y="480" />
+        <di:waypoint x="1532" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_CargarFEL_di" bpmnElement="MF_CargarFEL">
+        <di:waypoint x="260" y="162" />
+        <di:waypoint x="260" y="462" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="245" y="302" width="61" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_RechazoFEL_di" bpmnElement="MF_RechazoFEL">
+        <di:waypoint x="660" y="550" />
+        <di:waypoint x="660" y="162" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="639" y="346" width="73" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_FacturaAprobada_di" bpmnElement="MF_FacturaAprobada">
+        <di:waypoint x="1400" y="440" />
+        <di:waypoint x="1400" y="162" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1372" y="291" width="86" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
