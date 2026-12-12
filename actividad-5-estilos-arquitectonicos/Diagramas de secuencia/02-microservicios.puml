@@ -1,0 +1,110 @@
+@startuml 02-microservicios-secuencia
+
+hide footbox
+autonumber
+
+skinparam ArrowColor #1B4F72
+skinparam defaultFontColor #1C2833
+skinparam sequence {
+  ArrowColor #1B4F72
+  LifeLineBorderColor #1B4F72
+  LifeLineBackgroundColor #F8FBFD
+  ParticipantBorderColor #1B4F72
+  ParticipantBackgroundColor #E8F1FA
+  ParticipantFontColor #1C2833
+  ActorBorderColor #1B4F72
+  ActorBackgroundColor #E8F1FA
+  GroupBorderColor #1B4F72
+  GroupBackgroundColor #FFFFFF
+  BoxBorderColor #7F8C8D
+  BoxBackgroundColor #F8F9F9
+}
+skinparam database {
+  BackgroundColor #FEF9E7
+  BorderColor #B7950B
+}
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+title Plataforma SRM · Estilo de microservicios\nSecuencia: nueva versión de cotización antes del cierre
+
+actor "Proveedor" as Prov
+participant "Interfaz web\n(React + Vite)" as UI #F4F6F7
+participant "Proxy inverso\n(Nginx)" as Proxy #EAFAF1
+participant "API Gateway\n(NestJS)" as GW
+
+box "Microservicios independientes (cada uno con sus datos)"
+  participant "Autenticación\ny acceso" as Auth
+  participant "Portal de\nproveedores" as Portal
+  participant "Gestión de\neventos" as Eventos
+  database "Esquema de eventos\ny ofertas" as EvDB
+  participant "Gestión de\ndocumentos" as Docs
+  database "Amazon S3:\ndocumentos" as S3
+  participant "Reportería e\ninformación" as Rep
+end box
+
+participant "RabbitMQ" as Bus #EAFAF1
+participant "SIEM" as SIEM #F4F6F7
+
+Prov -> UI : registrar nueva versión\n(precios y archivos)
+UI -> Proxy : HTTPS
+Proxy -> GW : solicitud de nueva versión
+activate GW
+
+GW -> Auth : IAutenticación: validar sesión y permisos
+activate Auth
+Auth -> Auth : validar sesión (ElastiCache) y rol
+Auth --> GW : proveedor autenticado y autorizado
+deactivate Auth
+
+alt sesión inválida o sin permiso
+  Auth ->> SIEM : bitácora de autenticación\n(acceso denegado)
+  GW --> Proxy : rechazo: no autorizado
+else autenticado y autorizado
+  GW -> Portal : IPortal: consultar estado del proveedor
+  Portal --> GW : proveedor aprobado
+  GW -> Eventos : IEventos: validar evento y habilitación
+  activate Eventos
+  Eventos -> EvDB : consultar estado, invitación y cierre
+  EvDB --> Eventos : evento y habilitación
+  Eventos -> Eventos : hora oficial del servidor (t1)
+  Eventos --> GW : resultado de la validación
+  deactivate Eventos
+
+  alt proveedor no habilitado, evento no abierto o t1 ≥ cierre
+    GW --> Proxy : rechazo: no se registra
+  else habilitado, abierto y t1 < cierre
+    GW -> Docs : IDocumentos: almacenar archivos
+    activate Docs
+    Docs -> S3 : guardar archivos
+    S3 --> Docs : almacenados
+    Docs --> GW : referencias y hash
+    deactivate Docs
+
+    GW -> Eventos : IEventos: registrarVersión(referencias, precios)
+    Eventos -> Eventos : hora oficial del servidor (t2)
+    Eventos -> EvDB : iniciar transacción local
+    Eventos -> EvDB : verificar t2 < cierre e insertar\nversión n+1 (conserva las anteriores)
+
+    alt t2 < cierre
+      EvDB --> Eventos : versión n+1 confirmada
+      Eventos --> GW : acuse de recibo\n(versión, sello de tiempo, hash)
+      GW --> Proxy : acuse de recibo
+      Eventos ->> Bus : IPublicación: versión registrada\n(metadatos, sin contenido de la oferta)
+      Bus ->> Rep : ISuscripción: entregar evento
+      Rep -> Rep : actualizar modelo de lectura\n(solo metadatos)
+    else t2 ≥ cierre
+      EvDB --> Eventos : versión no insertada\n(deshacer transacción)
+      Eventos --> GW : rechazada: evento cerrado
+      GW -> Docs : IDocumentos: descartar archivos\n(compensación)
+      GW --> Proxy : rechazo: evento cerrado
+    end
+  end
+  Eventos ->> SIEM : bitácora de auditoría\n(usuario, hora, resultado; sin contenido de la oferta)
+end
+
+deactivate GW
+Proxy --> UI : respuesta
+UI --> Prov : acuse de recibo o rechazo
+
+@enduml
