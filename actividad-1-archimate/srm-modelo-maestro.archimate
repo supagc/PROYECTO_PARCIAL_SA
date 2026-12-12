@@ -1,0 +1,1660 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<archimate:model xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:archimate="http://www.archimatetool.com/archimate" name="SRM La Organización, S.A. — Modelo maestro (Actividad 1)" id="id-model-srm-maestro" version="5.0.0">
+  <folder name="Strategy" id="id-d8357ca594ad427a9f15b9b2631152d9" type="strategy">
+    <element xsi:type="archimate:CourseOfAction" name="Adoptar Plataforma SRM integrada al ecosistema e-commerce y ERP" id="id-coa-srm"/>
+    <element xsi:type="archimate:CourseOfAction" name="Habilitar analítica autoservicio e integración continua con BI/DWH" id="id-coa-bi"/>
+    <element xsi:type="archimate:Capability" name="Gestión de Proveedores y Categorías (RF-02, RF-03)" id="id-cap-prov"/>
+    <element xsi:type="archimate:Capability" name="Abastecimiento Competitivo: Eventos y Subastas (RF-04, RF-05)" id="id-cap-abast"/>
+    <element xsi:type="archimate:Capability" name="Control de Bodegas, Documentos y Conciliación (RF-06, RF-07)" id="id-cap-bod"/>
+    <element xsi:type="archimate:Capability" name="Seguridad, Auditoría y Reportería Autoservicio (RF-01, RF-08)" id="id-cap-bi"/>
+    <element xsi:type="archimate:Resource" name="Presupuesto TCO a 5 años para adquisición e implantación SRM" id="id-res-pres"/>
+    <element xsi:type="archimate:Resource" name="Equipo multidisciplinario (Compras, TI, Seguridad, Bodega, Datos)" id="id-res-eq"/>
+    <element xsi:type="archimate:Resource" name="Infraestructura Cloud HA multi-zona e integraciones API" id="id-res-cloud"/>
+  </folder>
+  <folder name="Business" id="id-425b3dcdccfe4c73af7f812b4416de21" type="business">
+    <element xsi:type="archimate:BusinessActor" name="La Organización, S.A." id="id-b-org">
+      <documentation>E-commerce tipo marketplace con catálogo, logística y bodegas.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessActor" name="Empresa proveedora" id="id-b-emp">
+      <documentation>Persona jurídica externa identificada por NIT o Registro Internacional.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessRole" name="Proveedor" id="id-r-prov"/>
+    <element xsi:type="archimate:BusinessRole" name="Aprobador" id="id-r-apr"/>
+    <element xsi:type="archimate:BusinessRole" name="Comprador" id="id-r-comp"/>
+    <element xsi:type="archimate:BusinessRole" name="Bodega" id="id-r-bod"/>
+    <element xsi:type="archimate:BusinessRole" name="Área solicitante" id="id-r-sol"/>
+    <element xsi:type="archimate:BusinessRole" name="Administrador de la plataforma" id="id-r-adm"/>
+    <element xsi:type="archimate:BusinessRole" name="Auditoría y consulta" id="id-r-aud"/>
+    <element xsi:type="archimate:BusinessRole" name="Analista de datos" id="id-r-ana"/>
+    <element xsi:type="archimate:BusinessFunction" name="Abastecimiento y relación con proveedores" id="id-f-abast">
+      <documentation>Actividad de soporte de la cadena de valor (P1-P4).</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessFunction" name="Logística de entrada" id="id-f-log">
+      <documentation>Actividad primaria de la cadena de valor (P5).</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessFunction" name="Infraestructura de la empresa" id="id-f-infra">
+      <documentation>Actividad de soporte: cierre documental y conciliación (P6).</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" name="P1 Inscripción de proveedores" id="id-p1">
+      <documentation>RF-02.1 – RF-02.10. BPMN: P1-inscripcion-proveedores.bpmn</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" name="P2 Publicación de eventos" id="id-p2">
+      <documentation>RF-04.1 – RF-04.4, RF-04.14. Aprobación por monto (DMN aprobacion_por_monto_srm).</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" name="P3 Adjudicación de eventos" id="id-p3">
+      <documentation>RF-04.5 – RF-04.13. Cierre estricto por reloj NTP.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" name="P4 Emisión de órdenes de compra" id="id-p4">
+      <documentation>RF-04.15, RF-07.6. Reutiliza DMN de aprobación por monto.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" name="P5 Recepción de productos en bodega" id="id-p5">
+      <documentation>RF-06.4 – RF-06.6. Entregas parciales y ubicación por tamaño.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" name="P6 Recepción de facturas" id="id-p6">
+      <documentation>RF-07.3 – RF-07.5. Carga FEL, duplicados y conciliación a tres vías.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessEvent" name="Necesidad de abastecimiento registrada" id="id-ev-nec"/>
+    <element xsi:type="archimate:BusinessEvent" name="Cierre del evento (reloj NTP)" id="id-ev-cie">
+      <documentation>RNF-13: reloj único del servidor, UTC-6.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessEvent" name="Factura FEL recibida" id="id-ev-fac"/>
+    <element xsi:type="archimate:BusinessService" name="Homologación de proveedores" id="id-s-hom"/>
+    <element xsi:type="archimate:BusinessService" name="Abastecimiento competitivo (RFI/RFQ/RFP y subastas)" id="id-s-abc"/>
+    <element xsi:type="archimate:BusinessService" name="Formalización de compras" id="id-s-com"/>
+    <element xsi:type="archimate:BusinessService" name="Recepción y almacenamiento" id="id-s-rec"/>
+    <element xsi:type="archimate:BusinessService" name="Conciliación de facturas" id="id-s-con"/>
+    <element xsi:type="archimate:BusinessObject" name="Expediente de proveedor" id="id-o-exp"/>
+    <element xsi:type="archimate:BusinessObject" name="Solicitud de evento (RFI/RFQ/RFP)" id="id-o-evt"/>
+    <element xsi:type="archimate:BusinessObject" name="Oferta del proveedor" id="id-o-ofe"/>
+    <element xsi:type="archimate:BusinessObject" name="Acta de adjudicación" id="id-o-acta"/>
+    <element xsi:type="archimate:BusinessObject" name="Orden de compra" id="id-o-oc"/>
+    <element xsi:type="archimate:BusinessObject" name="Contrato" id="id-o-ctr"/>
+    <element xsi:type="archimate:BusinessObject" name="Documento de entrega a bodega" id="id-o-ent"/>
+    <element xsi:type="archimate:BusinessObject" name="Factura FEL" id="id-o-fac"/>
+  </folder>
+  <folder name="Application" id="id-e8a5b592748f46738c96b7cbcecba1cf" type="application">
+    <element xsi:type="archimate:ApplicationComponent" name="Plataforma SRM" id="id-a-srm">
+      <documentation>Gestión de Relaciones con Proveedores. Contabilización y pago quedan en el ERP (INT-04).</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" name="RF-01 Autenticación y acceso" id="id-m1"/>
+    <element xsi:type="archimate:ApplicationComponent" name="RF-02 Portal de proveedores" id="id-m2"/>
+    <element xsi:type="archimate:ApplicationComponent" name="RF-03 Gestión de categorías" id="id-m3"/>
+    <element xsi:type="archimate:ApplicationComponent" name="RF-04 Gestión de eventos" id="id-m4"/>
+    <element xsi:type="archimate:ApplicationComponent" name="RF-05 Gestión de subastas" id="id-m5"/>
+    <element xsi:type="archimate:ApplicationComponent" name="RF-06 Gestión de operaciones y bodegas" id="id-m6"/>
+    <element xsi:type="archimate:ApplicationComponent" name="RF-07 Gestión de documentos" id="id-m7"/>
+    <element xsi:type="archimate:ApplicationComponent" name="RF-08 Reportería e información" id="id-m8"/>
+    <element xsi:type="archimate:ApplicationInterface" name="Portal web SRM" id="id-i-portal">
+      <documentation>Web responsiva (RNF-19).</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationInterface" name="API REST SRM (OpenAPI, OAuth 2.0, webhooks)" id="id-i-api">
+      <documentation>RNF-18.</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationInterface" name="Canal de subastas en tiempo real (WebSocket)" id="id-i-ws">
+      <documentation>RF-05.</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationService" name="Servicio de autenticación y acceso" id="id-as1"/>
+    <element xsi:type="archimate:ApplicationService" name="Servicio de gestión de proveedores" id="id-as2"/>
+    <element xsi:type="archimate:ApplicationService" name="Servicio de categorías" id="id-as3"/>
+    <element xsi:type="archimate:ApplicationService" name="Servicio de eventos y adjudicación" id="id-as4"/>
+    <element xsi:type="archimate:ApplicationService" name="Servicio de subastas en tiempo real" id="id-as5"/>
+    <element xsi:type="archimate:ApplicationService" name="Servicio de recepción y existencias" id="id-as6"/>
+    <element xsi:type="archimate:ApplicationService" name="Servicio de documentos y conciliación" id="id-as7"/>
+    <element xsi:type="archimate:ApplicationService" name="Servicio de reportería" id="id-as8"/>
+    <element xsi:type="archimate:ApplicationComponent" name="Tienda en línea (Marketplace)" id="id-x-tienda"/>
+    <element xsi:type="archimate:ApplicationComponent" name="Pasarela de pagos" id="id-x-pagos"/>
+    <element xsi:type="archimate:ApplicationComponent" name="Sistema Financiero (ERP)" id="id-x-erp"/>
+    <element xsi:type="archimate:ApplicationComponent" name="WMS (Gestión de almacenes)" id="id-x-wms"/>
+    <element xsi:type="archimate:ApplicationComponent" name="Almacén de datos y BI" id="id-x-bi"/>
+    <element xsi:type="archimate:ApplicationComponent" name="SIEM de la organización" id="id-x-siem"/>
+    <element xsi:type="archimate:ApplicationComponent" name="Active Directory / Microsoft Entra ID" id="id-x-ad"/>
+    <element xsi:type="archimate:ApplicationComponent" name="Google (SSO de proveedores)" id="id-x-google"/>
+    <element xsi:type="archimate:ApplicationComponent" name="Correo y SMS" id="id-x-mail"/>
+    <element xsi:type="archimate:ApplicationComponent" name="SAT (NIT y DTE/FEL)" id="id-x-sat"/>
+    <element xsi:type="archimate:ApplicationComponent" name="Proveedor de firma electrónica" id="id-x-firma"/>
+    <element xsi:type="archimate:ApplicationComponent" name="BPM de la organización" id="id-x-bpm"/>
+    <element xsi:type="archimate:DataObject" name="Proveedor" id="id-d-prov"/>
+    <element xsi:type="archimate:DataObject" name="Familia / Subfamilia / Producto" id="id-d-cat"/>
+    <element xsi:type="archimate:DataObject" name="Evento" id="id-d-evt"/>
+    <element xsi:type="archimate:DataObject" name="Oferta" id="id-d-ofe"/>
+    <element xsi:type="archimate:DataObject" name="Subasta" id="id-d-sub"/>
+    <element xsi:type="archimate:DataObject" name="Orden de compra" id="id-d-oc"/>
+    <element xsi:type="archimate:DataObject" name="Contrato" id="id-d-ctr"/>
+    <element xsi:type="archimate:DataObject" name="Factura" id="id-d-fac"/>
+    <element xsi:type="archimate:DataObject" name="Entrega a bodega" id="id-d-ent"/>
+    <element xsi:type="archimate:DataObject" name="Ubicación" id="id-d-ubi"/>
+    <element xsi:type="archimate:DataObject" name="Existencias y kardex" id="id-d-exi"/>
+    <element xsi:type="archimate:DataObject" name="Bitácora de auditoría" id="id-d-bit"/>
+  </folder>
+  <folder name="Technology &amp; Physical" id="id-b6289ebb1e53445b9ff34d9188ffdfcc" type="technology">
+    <element xsi:type="archimate:Device" name="Equipo del usuario" id="id-t-dev"/>
+    <element xsi:type="archimate:SystemSoftware" name="Navegador web" id="id-t-nav"/>
+    <element xsi:type="archimate:CommunicationNetwork" name="Internet (HTTPS, TLS 1.2+)" id="id-t-net">
+      <documentation>RNF-02.</documentation>
+    </element>
+    <element xsi:type="archimate:Node" name="Application Load Balancer" id="id-t-alb"/>
+    <element xsi:type="archimate:Node" name="Clúster Kubernetes (EKS)" id="id-t-eks"/>
+    <element xsi:type="archimate:Node" name="Namespace srm-frontend" id="id-t-nsf"/>
+    <element xsi:type="archimate:Node" name="Namespace srm-backend" id="id-t-nsb"/>
+    <element xsi:type="archimate:SystemSoftware" name="Ingress Controller (Nginx)" id="id-t-ing"/>
+    <element xsi:type="archimate:SystemSoftware" name="Pod: React Frontend (Nginx)" id="id-t-fe"/>
+    <element xsi:type="archimate:SystemSoftware" name="Pod: API Gateway (NestJS)" id="id-t-gw"/>
+    <element xsi:type="archimate:SystemSoftware" name="Pod: Auth Service (JWT)" id="id-t-auth"/>
+    <element xsi:type="archimate:SystemSoftware" name="Pod: Svc Proveedores (NestJS)" id="id-t-sprov"/>
+    <element xsi:type="archimate:SystemSoftware" name="Pod: Svc Catálogo (NestJS)" id="id-t-scat"/>
+    <element xsi:type="archimate:SystemSoftware" name="Pod: Svc Eventos (NestJS)" id="id-t-sevt"/>
+    <element xsi:type="archimate:SystemSoftware" name="Pod: Svc Subastas (NestJS + WS)" id="id-t-ssub"/>
+    <element xsi:type="archimate:SystemSoftware" name="Pod: Svc Inventario (NestJS)" id="id-t-sinv"/>
+    <element xsi:type="archimate:SystemSoftware" name="Pod: Svc Documentos (NestJS)" id="id-t-sdoc"/>
+    <element xsi:type="archimate:SystemSoftware" name="Pod: Svc Reportería (NestJS)" id="id-t-srep"/>
+    <element xsi:type="archimate:Node" name="RDS PostgreSQL (Multi-AZ)" id="id-t-rds"/>
+    <element xsi:type="archimate:Node" name="RDS PostgreSQL (réplica de lectura)" id="id-t-rdsr">
+      <documentation>RF-08.4/RF-08.5: Svc Reportería solo lee de aquí (trazabilidad 4+1).</documentation>
+    </element>
+    <element xsi:type="archimate:Node" name="ElastiCache Redis (Pub/Sub subastas)" id="id-t-redis"/>
+    <element xsi:type="archimate:Node" name="Amazon S3 (Documentos PDF)" id="id-t-s3"/>
+    <element xsi:type="archimate:TechnologyService" name="Balanceo de carga y terminación TLS" id="id-ts-lb"/>
+    <element xsi:type="archimate:TechnologyService" name="Orquestación de contenedores con autoescalado" id="id-ts-k8s">
+      <documentation>Picos de carga al cierre de eventos (RNF-12).</documentation>
+    </element>
+    <element xsi:type="archimate:TechnologyService" name="BD relacional Multi-AZ con respaldos (RPO &lt;= 1 h)" id="id-ts-db">
+      <documentation>RNF-09, RNF-10.</documentation>
+    </element>
+    <element xsi:type="archimate:TechnologyService" name="Caché y pub/sub en tiempo real" id="id-ts-cache"/>
+    <element xsi:type="archimate:TechnologyService" name="Almacenamiento de objetos cifrado (AES-256)" id="id-ts-obj">
+      <documentation>RNF-02.</documentation>
+    </element>
+    <element xsi:type="archimate:TechnologyService" name="Sincronización de tiempo NTP (UTC-6)" id="id-ts-ntp">
+      <documentation>RNF-13.</documentation>
+    </element>
+    <element xsi:type="archimate:TechnologyService" name="Réplica de lectura para analítica" id="id-ts-rr">
+      <documentation>RF-08.5: consultas de BI sin cargar la BD transaccional.</documentation>
+    </element>
+    <element xsi:type="archimate:Artifact" name="srm-frontend (imagen)" id="id-art-fe"/>
+    <element xsi:type="archimate:Artifact" name="srm-api-gateway (imagen)" id="id-art-gw"/>
+    <element xsi:type="archimate:Artifact" name="srm-auth (imagen)" id="id-art-auth"/>
+    <element xsi:type="archimate:Artifact" name="srm-proveedores (imagen)" id="id-art-prov"/>
+    <element xsi:type="archimate:Artifact" name="srm-catalogo (imagen)" id="id-art-cat"/>
+    <element xsi:type="archimate:Artifact" name="srm-eventos (imagen)" id="id-art-evt"/>
+    <element xsi:type="archimate:Artifact" name="srm-subastas (imagen)" id="id-art-sub"/>
+    <element xsi:type="archimate:Artifact" name="srm-inventario (imagen)" id="id-art-inv"/>
+    <element xsi:type="archimate:Artifact" name="srm-documentos (imagen)" id="id-art-doc"/>
+    <element xsi:type="archimate:Artifact" name="srm-reporteria (imagen)" id="id-art-rep"/>
+    <element xsi:type="archimate:Artifact" name="Esquema srm_db (PostgreSQL)" id="id-art-db"/>
+    <element xsi:type="archimate:Artifact" name="Bucket srm-documentos" id="id-art-s3"/>
+  </folder>
+  <folder name="Motivation" id="id-4440895b22be4490b7b06908d89352ec" type="motivation">
+    <element xsi:type="archimate:Stakeholder" name="Dirección General" id="id-sh-dir"/>
+    <element xsi:type="archimate:Stakeholder" name="Gerencia de Compras y Abastecimiento" id="id-sh-comp"/>
+    <element xsi:type="archimate:Stakeholder" name="Gerencia de Operaciones y Bodegas" id="id-sh-bod"/>
+    <element xsi:type="archimate:Stakeholder" name="Riesgos, Cumplimiento y Auditoría" id="id-sh-cum"/>
+    <element xsi:type="archimate:Driver" name="Eficiencia y reducción de costos de abastecimiento" id="id-drv-ef"/>
+    <element xsi:type="archimate:Driver" name="Continuidad de surtido en el marketplace" id="id-drv-dis"/>
+    <element xsi:type="archimate:Driver" name="Cumplimiento normativo (JM-104-2021 y FEL) y transparencia" id="id-drv-cum"/>
+    <element xsi:type="archimate:Assessment" name="Gestión manual en hojas de cálculo genera duplicados, lentitud y baja trazabilidad" id="id-as-man"/>
+    <element xsi:type="archimate:Goal" name="OE-1: Reducir tiempo de ciclo de abastecimiento en 35 % en 12 meses" id="id-goal-1"/>
+    <element xsi:type="archimate:Goal" name="OE-2: Lograr 100 % de proveedores activos con expediente vigente y aprobado" id="id-goal-2"/>
+    <element xsi:type="archimate:Goal" name="OE-3: Aumentar disponibilidad de inventario en bodegas a >= 98 %" id="id-goal-3"/>
+    <element xsi:type="archimate:Goal" name="OE-4: Alcanzar 100 % de facturas con conciliación a tres vías sin duplicados" id="id-goal-4"/>
+    <element xsi:type="archimate:Goal" name="OE-5: Garantizar >= 8 % de ahorro en compras mediante eventos y subastas" id="id-goal-5"/>
+    <element xsi:type="archimate:Outcome" name="Ciclo compra-entrega &lt;= 10 días hábiles y 100 % trazable" id="id-out-1"/>
+    <element xsi:type="archimate:Outcome" name="Cero proveedores no homologados o con documentos vencidos participando" id="id-out-2"/>
+    <element xsi:type="archimate:Outcome" name="Quiebres de stock reducidos a &lt; 2 % mediante semáforo y reorden" id="id-out-3"/>
+    <element xsi:type="archimate:Outcome" name="Cero facturas FEL duplicadas y 100 % de auditoría exportada a SIEM" id="id-out-4"/>
+    <element xsi:type="archimate:Requirement" name="RNF-08/09/13: Disponibilidad 99,9 % en cierres, RTO&lt;=4h, RPO&lt;=1h, reloj NTP" id="id-req-ha"/>
+    <element xsi:type="archimate:Requirement" name="RNF-01/02/06: Seguridad bancaria, TLS 1.2+, AES-256, bitácora 5 años a SIEM" id="id-req-sec"/>
+  </folder>
+  <folder name="Implementation &amp; Migration" id="id-bc971bf526244cc58b5374fc01449832" type="implementation_migration">
+    <element xsi:type="archimate:Plateau" name="Plateau 0 (Actual / Baseline): Hojas de cálculo y gestor documental interno" id="id-pl-0"/>
+    <element xsi:type="archimate:Plateau" name="Plateau 1 (Transición 1 — Mes 2): Base SRM, Acceso SSO/MFA, Proveedores y Categorías" id="id-pl-1"/>
+    <element xsi:type="archimate:Plateau" name="Plateau 2 (Transición 2 — Mes 4): Eventos, Subastas, Bodegas, Documentos e Integraciones" id="id-pl-2"/>
+    <element xsi:type="archimate:Plateau" name="Plateau 3 (Objetivo — Mes 6): Operación SRM Completa, BI/Reportería y Estabilización" id="id-pl-3"/>
+    <element xsi:type="archimate:Gap" name="Gap 1: Sin expediente único, sin SSO/MFA, datos duplicados en hojas de cálculo" id="id-gap-1"/>
+    <element xsi:type="archimate:Gap" name="Gap 2: Sin eventos con cierre NTP, sin subastas ni conciliación 3 vías con ERP" id="id-gap-2"/>
+    <element xsi:type="archimate:Gap" name="Gap 3: Sin reportería autoservicio BI, pruebas de carga ni adopción total" id="id-gap-3"/>
+    <element xsi:type="archimate:WorkPackage" name="WP-1: Descubrimiento, arquitectura, seguridad y ambientes (4 sem | RI-01..03)" id="id-wp-1"/>
+    <element xsi:type="archimate:WorkPackage" name="WP-2: Implantación SRM Core: RF-01, RF-02, RF-03 y migración de datos (6 sem | RI-04, RI-05)" id="id-wp-2"/>
+    <element xsi:type="archimate:WorkPackage" name="WP-3: Implantación Eventos, Subastas, Bodegas y Documentos: RF-04..07 (6 sem)" id="id-wp-3"/>
+    <element xsi:type="archimate:WorkPackage" name="WP-4: Integraciones API: AD, Google, ERP, SIEM, BI, SAT y Firma (4 sem | INT-01..09)" id="id-wp-4"/>
+    <element xsi:type="archimate:WorkPackage" name="WP-5: Reportería BI (RF-08), UAT, pruebas de carga y pentest (4 sem | RI-06)" id="id-wp-5"/>
+    <element xsi:type="archimate:WorkPackage" name="WP-6: Capacitación por rol, onboarding proveedores, salida y estabilización (4 sem | RI-07..11)" id="id-wp-6"/>
+    <element xsi:type="archimate:Deliverable" name="D1: Plan de proyecto, arquitectura aprobada y ambientes Dev/QA/Prod" id="id-del-1"/>
+    <element xsi:type="archimate:Deliverable" name="D2: Portal SRM activo + base depurada de proveedores, catálogo y existencias" id="id-del-2"/>
+    <element xsi:type="archimate:Deliverable" name="D3: Módulos RF-04..07 operativos + 9 integraciones API certificadas" id="id-del-3"/>
+    <element xsi:type="archimate:Deliverable" name="D4: Acta UAT, informe pentest/carga, tableros BI y soporte 7x24 activo" id="id-del-4"/>
+  </folder>
+  <folder name="Other" id="id-53af8da760634210b88a463788b6f606" type="other">
+    <element xsi:type="archimate:Location" name="AWS Cloud / VPC (multi-AZ)" id="id-t-loc">
+      <documentation>País de alojamiento declarado (RNF-14).</documentation>
+    </element>
+  </folder>
+  <folder name="Relations" id="id-dd95f882666c41fcb8c6410eeb0bc361" type="relations">
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-1" source="id-b-emp" target="id-r-prov"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-2" source="id-b-org" target="id-r-apr"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-3" source="id-b-org" target="id-r-comp"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-4" source="id-b-org" target="id-r-bod"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-5" source="id-b-org" target="id-r-sol"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-6" source="id-b-org" target="id-r-adm"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-7" source="id-b-org" target="id-r-aud"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-8" source="id-b-org" target="id-r-ana"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-9" source="id-f-abast" target="id-p1"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-10" source="id-f-abast" target="id-p2"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-11" source="id-f-abast" target="id-p3"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-12" source="id-f-abast" target="id-p4"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-13" source="id-f-log" target="id-p5"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-14" source="id-f-infra" target="id-p6"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-15" source="id-r-prov" target="id-p1"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-16" source="id-r-prov" target="id-p2"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-17" source="id-r-prov" target="id-p3"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-18" source="id-r-prov" target="id-p6"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-19" source="id-r-apr" target="id-p1"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-20" source="id-r-apr" target="id-p2"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-21" source="id-r-apr" target="id-p3"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-22" source="id-r-apr" target="id-p4"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-23" source="id-r-comp" target="id-p1"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-24" source="id-r-comp" target="id-p2"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-25" source="id-r-comp" target="id-p3"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-26" source="id-r-comp" target="id-p4"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-27" source="id-r-bod" target="id-p5"/>
+    <element xsi:type="archimate:AssociationRelationship" name="origina" id="id-p1-rel-28" source="id-r-sol" target="id-ev-nec"/>
+    <element xsi:type="archimate:FlowRelationship" name="proveedores aprobados" id="id-p1-rel-29" source="id-p1" target="id-p2"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-p1-rel-30" source="id-ev-nec" target="id-p2"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-p1-rel-31" source="id-p2" target="id-p3"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-p1-rel-32" source="id-ev-cie" target="id-p3"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-p1-rel-33" source="id-p3" target="id-p4"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-p1-rel-34" source="id-p4" target="id-p5"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-p1-rel-35" source="id-ev-fac" target="id-p6"/>
+    <element xsi:type="archimate:FlowRelationship" name="entregas registradas" id="id-p1-rel-36" source="id-p5" target="id-p6"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-37" source="id-p1" target="id-s-hom"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-38" source="id-p2" target="id-s-abc"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-39" source="id-p3" target="id-s-abc"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-40" source="id-p4" target="id-s-com"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-41" source="id-p5" target="id-s-rec"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-42" source="id-p6" target="id-s-con"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-43" source="id-s-abc" target="id-r-sol"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-44" source="id-s-com" target="id-r-sol"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-45" source="id-p1" target="id-o-exp"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-46" source="id-p2" target="id-o-evt"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-47" source="id-p3" target="id-o-evt" accessType="1"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-48" source="id-p3" target="id-o-ofe" accessType="1"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-49" source="id-p3" target="id-o-acta"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-50" source="id-p4" target="id-o-acta" accessType="1"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-51" source="id-p4" target="id-o-oc"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-52" source="id-p4" target="id-o-ctr"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-53" source="id-p5" target="id-o-oc" accessType="1"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-54" source="id-p5" target="id-o-ent"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-55" source="id-p6" target="id-o-fac" accessType="3"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-56" source="id-p6" target="id-o-oc" accessType="1"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-57" source="id-p6" target="id-o-ent" accessType="1"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-58" source="id-a-srm" target="id-m1"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-59" source="id-a-srm" target="id-m2"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-60" source="id-a-srm" target="id-m3"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-61" source="id-a-srm" target="id-m4"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-62" source="id-a-srm" target="id-m5"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-63" source="id-a-srm" target="id-m6"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-64" source="id-a-srm" target="id-m7"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-65" source="id-a-srm" target="id-m8"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-66" source="id-a-srm" target="id-i-portal"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-67" source="id-a-srm" target="id-i-api"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-68" source="id-a-srm" target="id-i-ws"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-69" source="id-m1" target="id-as1"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-70" source="id-m2" target="id-as2"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-71" source="id-m3" target="id-as3"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-72" source="id-m4" target="id-as4"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-73" source="id-m5" target="id-as5"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-74" source="id-m6" target="id-as6"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-75" source="id-m7" target="id-as7"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-76" source="id-m8" target="id-as8"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-77" source="id-as1" target="id-p1"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-78" source="id-as2" target="id-p1"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-79" source="id-as3" target="id-p1"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-80" source="id-as3" target="id-p2"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-81" source="id-as4" target="id-p2"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-82" source="id-as4" target="id-p3"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-83" source="id-as4" target="id-p4"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-84" source="id-as5" target="id-p3"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-85" source="id-as6" target="id-p5"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-86" source="id-as7" target="id-p4"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-87" source="id-as7" target="id-p5"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-88" source="id-as7" target="id-p6"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-89" source="id-as8" target="id-r-ana"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-90" source="id-as8" target="id-r-aud"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-91" source="id-i-portal" target="id-r-prov"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-92" source="id-i-portal" target="id-r-apr"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-93" source="id-i-portal" target="id-r-comp"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-94" source="id-i-portal" target="id-r-bod"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-95" source="id-i-portal" target="id-r-sol"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-96" source="id-i-portal" target="id-r-adm"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-97" source="id-i-portal" target="id-r-aud"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-98" source="id-i-api" target="id-r-ana"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-99" source="id-i-ws" target="id-r-prov"/>
+    <element xsi:type="archimate:ServingRelationship" name="INT-01 SSO usuarios internos" id="id-p1-rel-100" source="id-x-ad" target="id-m1"/>
+    <element xsi:type="archimate:ServingRelationship" name="INT-02 SSO proveedores" id="id-p1-rel-101" source="id-x-google" target="id-m1"/>
+    <element xsi:type="archimate:ServingRelationship" name="INT-03 notificaciones y MFA" id="id-p1-rel-102" source="id-x-mail" target="id-a-srm"/>
+    <element xsi:type="archimate:FlowRelationship" name="INT-04 proveedores aprobados" id="id-p1-rel-103" source="id-m2" target="id-x-erp"/>
+    <element xsi:type="archimate:FlowRelationship" name="INT-04 OC, recepciones y facturas conciliadas" id="id-p1-rel-104" source="id-m7" target="id-x-erp"/>
+    <element xsi:type="archimate:FlowRelationship" name="INT-04 estado de pago" id="id-p1-rel-105" source="id-x-erp" target="id-m7"/>
+    <element xsi:type="archimate:ServingRelationship" name="INT-05 aprobación por monto" id="id-p1-rel-106" source="id-x-bpm" target="id-m4"/>
+    <element xsi:type="archimate:FlowRelationship" name="INT-06 carga incremental" id="id-p1-rel-107" source="id-m8" target="id-x-bi"/>
+    <element xsi:type="archimate:FlowRelationship" name="INT-07 bitácoras" id="id-p1-rel-108" source="id-a-srm" target="id-x-siem"/>
+    <element xsi:type="archimate:ServingRelationship" name="INT-08 validación NIT" id="id-p1-rel-109" source="id-x-sat" target="id-m2"/>
+    <element xsi:type="archimate:ServingRelationship" name="INT-08 autenticidad FEL" id="id-p1-rel-110" source="id-x-sat" target="id-m7"/>
+    <element xsi:type="archimate:ServingRelationship" name="INT-09 firma de OC y contratos" id="id-p1-rel-111" source="id-x-firma" target="id-m7"/>
+    <element xsi:type="archimate:FlowRelationship" name="disponibilidad de existencias" id="id-p1-rel-112" source="id-m6" target="id-x-tienda"/>
+    <element xsi:type="archimate:FlowRelationship" name="entregas y ubicaciones" id="id-p1-rel-113" source="id-m6" target="id-x-wms"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-114" source="id-x-pagos" target="id-x-tienda"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-115" source="id-d-prov" target="id-o-exp"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-116" source="id-d-evt" target="id-o-evt"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-117" source="id-d-evt" target="id-o-acta"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-118" source="id-d-ofe" target="id-o-ofe"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-119" source="id-d-oc" target="id-o-oc"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-120" source="id-d-ctr" target="id-o-ctr"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-121" source="id-d-ent" target="id-o-ent"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-122" source="id-d-fac" target="id-o-fac"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-123" source="id-m1" target="id-d-bit"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-124" source="id-m2" target="id-d-prov"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-125" source="id-m3" target="id-d-cat"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-126" source="id-m4" target="id-d-evt"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-127" source="id-m4" target="id-d-ofe"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-128" source="id-m5" target="id-d-sub"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-129" source="id-m5" target="id-d-ofe"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-130" source="id-m6" target="id-d-ent"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-131" source="id-m6" target="id-d-ubi"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-132" source="id-m6" target="id-d-exi"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-133" source="id-m7" target="id-d-oc"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-134" source="id-m7" target="id-d-ctr"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-135" source="id-m7" target="id-d-fac"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-136" source="id-m8" target="id-d-evt" accessType="1"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-137" source="id-m8" target="id-d-oc" accessType="1"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-138" source="id-m8" target="id-d-fac" accessType="1"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-p1-rel-139" source="id-m8" target="id-d-exi" accessType="1"/>
+    <element xsi:type="archimate:AggregationRelationship" id="id-p1-rel-140" source="id-d-evt" target="id-d-ofe"/>
+    <element xsi:type="archimate:AggregationRelationship" id="id-p1-rel-141" source="id-d-sub" target="id-d-ofe"/>
+    <element xsi:type="archimate:AssociationRelationship" name="N:M" id="id-p1-rel-142" source="id-d-prov" target="id-d-cat"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-p1-rel-143" source="id-d-prov" target="id-d-ofe"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-p1-rel-144" source="id-d-ctr" target="id-d-oc"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-p1-rel-145" source="id-d-oc" target="id-d-ent"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-p1-rel-146" source="id-d-oc" target="id-d-fac"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-p1-rel-147" source="id-d-ent" target="id-d-ubi"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-p1-rel-148" source="id-d-ubi" target="id-d-exi"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-p1-rel-149" source="id-d-cat" target="id-d-exi"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-150" source="id-t-dev" target="id-t-nav"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-p1-rel-151" source="id-t-net" target="id-t-dev"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-p1-rel-152" source="id-t-net" target="id-t-alb"/>
+    <element xsi:type="archimate:AggregationRelationship" id="id-p1-rel-153" source="id-t-loc" target="id-t-alb"/>
+    <element xsi:type="archimate:AggregationRelationship" id="id-p1-rel-154" source="id-t-loc" target="id-t-eks"/>
+    <element xsi:type="archimate:AggregationRelationship" id="id-p1-rel-155" source="id-t-loc" target="id-t-rds"/>
+    <element xsi:type="archimate:AggregationRelationship" id="id-p1-rel-156" source="id-t-loc" target="id-t-rdsr"/>
+    <element xsi:type="archimate:AggregationRelationship" id="id-p1-rel-157" source="id-t-loc" target="id-t-redis"/>
+    <element xsi:type="archimate:AggregationRelationship" id="id-p1-rel-158" source="id-t-loc" target="id-t-s3"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-159" source="id-t-eks" target="id-t-nsf"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-160" source="id-t-eks" target="id-t-nsb"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-161" source="id-t-nsf" target="id-t-ing"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-162" source="id-t-nsf" target="id-t-fe"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-163" source="id-t-nsb" target="id-t-gw"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-164" source="id-t-nsb" target="id-t-auth"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-165" source="id-t-nsb" target="id-t-sprov"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-166" source="id-t-nsb" target="id-t-scat"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-167" source="id-t-nsb" target="id-t-sevt"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-168" source="id-t-nsb" target="id-t-ssub"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-169" source="id-t-nsb" target="id-t-sinv"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-170" source="id-t-nsb" target="id-t-sdoc"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-171" source="id-t-nsb" target="id-t-srep"/>
+    <element xsi:type="archimate:FlowRelationship" name="TCP:80" id="id-p1-rel-172" source="id-t-alb" target="id-t-ing"/>
+    <element xsi:type="archimate:FlowRelationship" name="HTTP" id="id-p1-rel-173" source="id-t-ing" target="id-t-fe"/>
+    <element xsi:type="archimate:FlowRelationship" name="API REST" id="id-p1-rel-174" source="id-t-fe" target="id-t-gw"/>
+    <element xsi:type="archimate:FlowRelationship" name="gRPC/REST" id="id-p1-rel-175" source="id-t-gw" target="id-t-auth"/>
+    <element xsi:type="archimate:FlowRelationship" name="gRPC/REST" id="id-p1-rel-176" source="id-t-gw" target="id-t-sprov"/>
+    <element xsi:type="archimate:FlowRelationship" name="gRPC/REST" id="id-p1-rel-177" source="id-t-gw" target="id-t-scat"/>
+    <element xsi:type="archimate:FlowRelationship" name="gRPC/REST" id="id-p1-rel-178" source="id-t-gw" target="id-t-sevt"/>
+    <element xsi:type="archimate:FlowRelationship" name="gRPC/REST" id="id-p1-rel-179" source="id-t-gw" target="id-t-sinv"/>
+    <element xsi:type="archimate:FlowRelationship" name="gRPC/REST" id="id-p1-rel-180" source="id-t-gw" target="id-t-sdoc"/>
+    <element xsi:type="archimate:FlowRelationship" name="gRPC/REST" id="id-p1-rel-181" source="id-t-gw" target="id-t-srep"/>
+    <element xsi:type="archimate:FlowRelationship" name="WebSocket" id="id-p1-rel-182" source="id-t-gw" target="id-t-ssub"/>
+    <element xsi:type="archimate:FlowRelationship" name="TCP:5432" id="id-p1-rel-183" source="id-t-auth" target="id-t-rds"/>
+    <element xsi:type="archimate:FlowRelationship" name="TCP:5432" id="id-p1-rel-184" source="id-t-sprov" target="id-t-rds"/>
+    <element xsi:type="archimate:FlowRelationship" name="TCP:5432" id="id-p1-rel-185" source="id-t-scat" target="id-t-rds"/>
+    <element xsi:type="archimate:FlowRelationship" name="TCP:5432" id="id-p1-rel-186" source="id-t-sevt" target="id-t-rds"/>
+    <element xsi:type="archimate:FlowRelationship" name="TCP:5432" id="id-p1-rel-187" source="id-t-sinv" target="id-t-rds"/>
+    <element xsi:type="archimate:FlowRelationship" name="TCP:5432" id="id-p1-rel-188" source="id-t-sdoc" target="id-t-rds"/>
+    <element xsi:type="archimate:FlowRelationship" name="TCP:5432 (solo lectura)" id="id-p1-rel-189" source="id-t-srep" target="id-t-rdsr"/>
+    <element xsi:type="archimate:FlowRelationship" name="replicación asíncrona" id="id-p1-rel-190" source="id-t-rds" target="id-t-rdsr"/>
+    <element xsi:type="archimate:FlowRelationship" name="TCP:6379" id="id-p1-rel-191" source="id-t-ssub" target="id-t-redis"/>
+    <element xsi:type="archimate:FlowRelationship" name="HTTPS:443" id="id-p1-rel-192" source="id-t-sprov" target="id-t-s3"/>
+    <element xsi:type="archimate:FlowRelationship" name="HTTPS:443" id="id-p1-rel-193" source="id-t-sdoc" target="id-t-s3"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-194" source="id-t-alb" target="id-ts-lb"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-195" source="id-t-eks" target="id-ts-k8s"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-196" source="id-t-rds" target="id-ts-db"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-197" source="id-t-redis" target="id-ts-cache"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-198" source="id-t-s3" target="id-ts-obj"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-199" source="id-t-eks" target="id-ts-ntp"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-200" source="id-t-rdsr" target="id-ts-rr"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-201" source="id-t-fe" target="id-art-fe"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-202" source="id-art-fe" target="id-a-srm"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-203" source="id-t-gw" target="id-art-gw"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-204" source="id-art-gw" target="id-a-srm"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-205" source="id-t-auth" target="id-art-auth"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-206" source="id-art-auth" target="id-m1"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-207" source="id-t-sprov" target="id-art-prov"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-208" source="id-art-prov" target="id-m2"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-209" source="id-t-scat" target="id-art-cat"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-210" source="id-art-cat" target="id-m3"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-211" source="id-t-sevt" target="id-art-evt"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-212" source="id-art-evt" target="id-m4"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-213" source="id-t-ssub" target="id-art-sub"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-214" source="id-art-sub" target="id-m5"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-215" source="id-t-sinv" target="id-art-inv"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-216" source="id-art-inv" target="id-m6"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-217" source="id-t-sdoc" target="id-art-doc"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-218" source="id-art-doc" target="id-m7"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-219" source="id-t-srep" target="id-art-rep"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-220" source="id-art-rep" target="id-m8"/>
+    <element xsi:type="archimate:AggregationRelationship" id="id-p1-rel-221" source="id-t-loc" target="id-art-fe"/>
+    <element xsi:type="archimate:AggregationRelationship" id="id-p1-rel-222" source="id-t-loc" target="id-art-gw"/>
+    <element xsi:type="archimate:AggregationRelationship" id="id-p1-rel-223" source="id-t-loc" target="id-art-auth"/>
+    <element xsi:type="archimate:AggregationRelationship" id="id-p1-rel-224" source="id-t-loc" target="id-art-prov"/>
+    <element xsi:type="archimate:AggregationRelationship" id="id-p1-rel-225" source="id-t-loc" target="id-art-cat"/>
+    <element xsi:type="archimate:AggregationRelationship" id="id-p1-rel-226" source="id-t-loc" target="id-art-evt"/>
+    <element xsi:type="archimate:AggregationRelationship" id="id-p1-rel-227" source="id-t-loc" target="id-art-sub"/>
+    <element xsi:type="archimate:AggregationRelationship" id="id-p1-rel-228" source="id-t-loc" target="id-art-inv"/>
+    <element xsi:type="archimate:AggregationRelationship" id="id-p1-rel-229" source="id-t-loc" target="id-art-doc"/>
+    <element xsi:type="archimate:AggregationRelationship" id="id-p1-rel-230" source="id-t-loc" target="id-art-rep"/>
+    <element xsi:type="archimate:AggregationRelationship" id="id-p1-rel-231" source="id-t-loc" target="id-art-db"/>
+    <element xsi:type="archimate:AggregationRelationship" id="id-p1-rel-232" source="id-t-loc" target="id-art-s3"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-233" source="id-t-rds" target="id-art-db"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-p1-rel-234" source="id-t-s3" target="id-art-s3"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-235" source="id-art-db" target="id-d-prov"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-236" source="id-art-db" target="id-d-cat"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-237" source="id-art-db" target="id-d-evt"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-238" source="id-art-db" target="id-d-ofe"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-239" source="id-art-db" target="id-d-sub"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-240" source="id-art-db" target="id-d-oc"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-241" source="id-art-db" target="id-d-ctr"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-242" source="id-art-db" target="id-d-fac"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-243" source="id-art-db" target="id-d-ent"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-244" source="id-art-db" target="id-d-ubi"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-245" source="id-art-db" target="id-d-exi"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-246" source="id-art-db" target="id-d-bit"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-247" source="id-art-s3" target="id-d-fac"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-248" source="id-art-s3" target="id-d-ctr"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-249" source="id-ts-lb" target="id-a-srm"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-250" source="id-ts-k8s" target="id-a-srm"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-251" source="id-ts-db" target="id-a-srm"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-252" source="id-ts-cache" target="id-m5"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-253" source="id-ts-obj" target="id-m7"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-254" source="id-ts-ntp" target="id-m4"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-255" source="id-ts-ntp" target="id-m5"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-p1-rel-256" source="id-ts-rr" target="id-m8"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-257" source="id-p1" target="id-cap-prov"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-258" source="id-p2" target="id-cap-abast"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-259" source="id-p3" target="id-cap-abast"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-260" source="id-p4" target="id-cap-abast"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-261" source="id-p5" target="id-cap-bod"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-262" source="id-p6" target="id-cap-bod"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-263" source="id-m1" target="id-cap-bi"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-264" source="id-m8" target="id-cap-bi"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-265" source="id-t-rds" target="id-req-ha"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-266" source="id-t-eks" target="id-req-ha"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-267" source="id-ts-ntp" target="id-req-ha"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-268" source="id-m1" target="id-req-sec"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-269" source="id-ts-obj" target="id-req-sec"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-p1-rel-270" source="id-a-srm" target="id-coa-srm"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-p1-rel-271" source="id-res-cloud" target="id-t-loc"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-p1-rel-272" source="id-pl-3" target="id-a-srm"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-rel-1" source="id-sh-dir" target="id-drv-ef"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-rel-2" source="id-sh-comp" target="id-drv-ef"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-rel-3" source="id-sh-bod" target="id-drv-dis"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-rel-4" source="id-sh-cum" target="id-drv-cum"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-rel-5" source="id-as-man" target="id-drv-ef"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-rel-6" source="id-as-man" target="id-drv-cum"/>
+    <element xsi:type="archimate:InfluenceRelationship" id="id-rel-7" source="id-goal-1" target="id-drv-ef"/>
+    <element xsi:type="archimate:InfluenceRelationship" id="id-rel-8" source="id-goal-5" target="id-drv-ef"/>
+    <element xsi:type="archimate:InfluenceRelationship" id="id-rel-9" source="id-goal-3" target="id-drv-dis"/>
+    <element xsi:type="archimate:InfluenceRelationship" id="id-rel-10" source="id-goal-2" target="id-drv-cum"/>
+    <element xsi:type="archimate:InfluenceRelationship" id="id-rel-11" source="id-goal-4" target="id-drv-cum"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-rel-12" source="id-out-1" target="id-goal-1"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-rel-13" source="id-out-1" target="id-goal-5"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-rel-14" source="id-out-2" target="id-goal-2"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-rel-15" source="id-out-3" target="id-goal-3"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-rel-16" source="id-out-4" target="id-goal-4"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-rel-17" source="id-req-ha" target="id-goal-1"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-rel-18" source="id-req-sec" target="id-goal-4"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-rel-19" source="id-coa-srm" target="id-out-1"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-rel-20" source="id-coa-srm" target="id-out-2"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-rel-21" source="id-coa-srm" target="id-out-3"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-rel-22" source="id-coa-bi" target="id-out-4"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-rel-23" source="id-cap-prov" target="id-coa-srm"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-rel-24" source="id-cap-abast" target="id-coa-srm"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-rel-25" source="id-cap-bod" target="id-coa-srm"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-rel-26" source="id-cap-bi" target="id-coa-bi"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-rel-27" source="id-res-pres" target="id-cap-prov"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-rel-28" source="id-res-eq" target="id-cap-abast"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-rel-29" source="id-res-eq" target="id-cap-bod"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-rel-30" source="id-res-cloud" target="id-cap-bi"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-rel-31" source="id-pl-0" target="id-pl-1"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-rel-32" source="id-pl-1" target="id-pl-2"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-rel-33" source="id-pl-2" target="id-pl-3"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-rel-34" source="id-pl-0" target="id-gap-1"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-rel-35" source="id-gap-1" target="id-pl-1"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-rel-36" source="id-pl-1" target="id-gap-2"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-rel-37" source="id-gap-2" target="id-pl-2"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-rel-38" source="id-pl-2" target="id-gap-3"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-rel-39" source="id-gap-3" target="id-pl-3"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-rel-40" source="id-wp-1" target="id-wp-2"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-rel-41" source="id-wp-2" target="id-wp-3"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-rel-42" source="id-wp-2" target="id-wp-4"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-rel-43" source="id-wp-3" target="id-wp-5"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-rel-44" source="id-wp-4" target="id-wp-5"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-rel-45" source="id-wp-5" target="id-wp-6"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-rel-46" source="id-wp-1" target="id-del-1"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-rel-47" source="id-wp-2" target="id-del-2"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-rel-48" source="id-wp-3" target="id-del-3"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-rel-49" source="id-wp-4" target="id-del-3"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-rel-50" source="id-wp-5" target="id-del-4"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-rel-51" source="id-wp-6" target="id-del-4"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-rel-52" source="id-wp-2" target="id-pl-1"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-rel-53" source="id-wp-3" target="id-pl-2"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-rel-54" source="id-wp-4" target="id-pl-2"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-rel-55" source="id-wp-6" target="id-pl-3"/>
+  </folder>
+  <folder name="Views" id="id-ac4264b3539a4221b76b7a99c17d7c6b" type="diagrams">
+    <element xsi:type="archimate:ArchimateDiagramModel" name="02 - Vista de Capa de Negocio" id="id-p1-view-2">
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n0" archimateElement="id-b-emp">
+        <bounds x="560" y="20" width="200" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c0" source="id-p1-view-2-n0" target="id-p1-view-2-n4" archimateRelationship="id-p1-rel-1"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n2" archimateElement="id-b-org">
+        <bounds x="775" y="20" width="200" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c1" source="id-p1-view-2-n2" target="id-p1-view-2-n6" archimateRelationship="id-p1-rel-2"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c2" source="id-p1-view-2-n2" target="id-p1-view-2-n8" archimateRelationship="id-p1-rel-3"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c3" source="id-p1-view-2-n2" target="id-p1-view-2-n10" archimateRelationship="id-p1-rel-4"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c4" source="id-p1-view-2-n2" target="id-p1-view-2-n12" archimateRelationship="id-p1-rel-5"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c5" source="id-p1-view-2-n2" target="id-p1-view-2-n14" archimateRelationship="id-p1-rel-6"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c6" source="id-p1-view-2-n2" target="id-p1-view-2-n16" archimateRelationship="id-p1-rel-7"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c7" source="id-p1-view-2-n2" target="id-p1-view-2-n18" archimateRelationship="id-p1-rel-8"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n4" targetConnections="id-p1-view-2-c0" archimateElement="id-r-prov">
+        <bounds x="20" y="110" width="160" height="50"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c8" source="id-p1-view-2-n4" target="id-p1-view-2-n21" archimateRelationship="id-p1-rel-15"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c9" source="id-p1-view-2-n4" target="id-p1-view-2-n23" archimateRelationship="id-p1-rel-16"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c10" source="id-p1-view-2-n4" target="id-p1-view-2-n25" archimateRelationship="id-p1-rel-17"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c11" source="id-p1-view-2-n4" target="id-p1-view-2-n35" archimateRelationship="id-p1-rel-18"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n6" targetConnections="id-p1-view-2-c1" archimateElement="id-r-apr">
+        <bounds x="192" y="110" width="160" height="50"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c12" source="id-p1-view-2-n6" target="id-p1-view-2-n21" archimateRelationship="id-p1-rel-19"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c13" source="id-p1-view-2-n6" target="id-p1-view-2-n23" archimateRelationship="id-p1-rel-20"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c14" source="id-p1-view-2-n6" target="id-p1-view-2-n25" archimateRelationship="id-p1-rel-21"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c15" source="id-p1-view-2-n6" target="id-p1-view-2-n27" archimateRelationship="id-p1-rel-22"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n8" targetConnections="id-p1-view-2-c2" archimateElement="id-r-comp">
+        <bounds x="364" y="110" width="160" height="50"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c16" source="id-p1-view-2-n8" target="id-p1-view-2-n21" archimateRelationship="id-p1-rel-23"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c17" source="id-p1-view-2-n8" target="id-p1-view-2-n23" archimateRelationship="id-p1-rel-24"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c18" source="id-p1-view-2-n8" target="id-p1-view-2-n25" archimateRelationship="id-p1-rel-25"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c19" source="id-p1-view-2-n8" target="id-p1-view-2-n27" archimateRelationship="id-p1-rel-26"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n10" targetConnections="id-p1-view-2-c3" archimateElement="id-r-bod">
+        <bounds x="536" y="110" width="160" height="50"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c20" source="id-p1-view-2-n10" target="id-p1-view-2-n31" archimateRelationship="id-p1-rel-27"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n12" targetConnections="id-p1-view-2-c4 id-p1-view-2-c36 id-p1-view-2-c37" archimateElement="id-r-sol">
+        <bounds x="708" y="110" width="160" height="50"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c21" source="id-p1-view-2-n12" target="id-p1-view-2-n38" archimateRelationship="id-p1-rel-28"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n14" targetConnections="id-p1-view-2-c5" archimateElement="id-r-adm">
+        <bounds x="880" y="110" width="160" height="50"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n16" targetConnections="id-p1-view-2-c6" archimateElement="id-r-aud">
+        <bounds x="1052" y="110" width="160" height="50"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n18" targetConnections="id-p1-view-2-c7" archimateElement="id-r-ana">
+        <bounds x="1224" y="110" width="160" height="50"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n20" archimateElement="id-f-abast">
+        <bounds x="20" y="210" width="780" height="120"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-14b67030ff3c4113a86b00ca988b579b" source="id-p1-view-2-n20" target="id-p1-view-2-n21" archimateRelationship="id-p1-rel-9"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-627c4644e6384acf91d1a6e4f9161b9b" source="id-p1-view-2-n20" target="id-p1-view-2-n23" archimateRelationship="id-p1-rel-10"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-4259492a6acb43e39775a2e49d2f5343" source="id-p1-view-2-n20" target="id-p1-view-2-n25" archimateRelationship="id-p1-rel-11"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-a3afa033e9b54a46942d2951edd2690a" source="id-p1-view-2-n20" target="id-p1-view-2-n27" archimateRelationship="id-p1-rel-12"/>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n21" targetConnections="id-p1-view-2-c8 id-p1-view-2-c12 id-p1-view-2-c16 id-14b67030ff3c4113a86b00ca988b579b" archimateElement="id-p1">
+          <bounds x="15" y="40" width="175" height="60"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c22" source="id-p1-view-2-n21" target="id-p1-view-2-n23" archimateRelationship="id-p1-rel-29"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c30" source="id-p1-view-2-n21" target="id-p1-view-2-n44" archimateRelationship="id-p1-rel-37"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c38" source="id-p1-view-2-n21" target="id-p1-view-2-n54" archimateRelationship="id-p1-rel-45"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n23" targetConnections="id-p1-view-2-c9 id-p1-view-2-c13 id-p1-view-2-c17 id-p1-view-2-c22 id-p1-view-2-c23 id-627c4644e6384acf91d1a6e4f9161b9b" archimateElement="id-p2">
+          <bounds x="205" y="40" width="175" height="60"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c24" source="id-p1-view-2-n23" target="id-p1-view-2-n25" archimateRelationship="id-p1-rel-31"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c31" source="id-p1-view-2-n23" target="id-p1-view-2-n46" archimateRelationship="id-p1-rel-38"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c39" source="id-p1-view-2-n23" target="id-p1-view-2-n56" archimateRelationship="id-p1-rel-46"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n25" targetConnections="id-p1-view-2-c10 id-p1-view-2-c14 id-p1-view-2-c18 id-p1-view-2-c24 id-p1-view-2-c25 id-4259492a6acb43e39775a2e49d2f5343" archimateElement="id-p3">
+          <bounds x="395" y="40" width="175" height="60"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c26" source="id-p1-view-2-n25" target="id-p1-view-2-n27" archimateRelationship="id-p1-rel-33"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c32" source="id-p1-view-2-n25" target="id-p1-view-2-n46" archimateRelationship="id-p1-rel-39"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c40" source="id-p1-view-2-n25" target="id-p1-view-2-n56" archimateRelationship="id-p1-rel-47"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c41" source="id-p1-view-2-n25" target="id-p1-view-2-n58" archimateRelationship="id-p1-rel-48"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c42" source="id-p1-view-2-n25" target="id-p1-view-2-n60" archimateRelationship="id-p1-rel-49"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n27" targetConnections="id-p1-view-2-c15 id-p1-view-2-c19 id-p1-view-2-c26 id-a3afa033e9b54a46942d2951edd2690a" archimateElement="id-p4">
+          <bounds x="585" y="40" width="175" height="60"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c27" source="id-p1-view-2-n27" target="id-p1-view-2-n31" archimateRelationship="id-p1-rel-34"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c33" source="id-p1-view-2-n27" target="id-p1-view-2-n48" archimateRelationship="id-p1-rel-40"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c43" source="id-p1-view-2-n27" target="id-p1-view-2-n60" archimateRelationship="id-p1-rel-50"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c44" source="id-p1-view-2-n27" target="id-p1-view-2-n62" archimateRelationship="id-p1-rel-51"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c45" source="id-p1-view-2-n27" target="id-p1-view-2-n64" archimateRelationship="id-p1-rel-52"/>
+        </child>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n30" archimateElement="id-f-log">
+        <bounds x="820" y="210" width="220" height="120"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-2db0340cd19b4fa7b8132bb8240ed70a" source="id-p1-view-2-n30" target="id-p1-view-2-n31" archimateRelationship="id-p1-rel-13"/>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n31" targetConnections="id-p1-view-2-c20 id-p1-view-2-c27 id-2db0340cd19b4fa7b8132bb8240ed70a" archimateElement="id-p5">
+          <bounds x="20" y="40" width="180" height="60"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c29" source="id-p1-view-2-n31" target="id-p1-view-2-n35" archimateRelationship="id-p1-rel-36"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c34" source="id-p1-view-2-n31" target="id-p1-view-2-n50" archimateRelationship="id-p1-rel-41"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c46" source="id-p1-view-2-n31" target="id-p1-view-2-n62" archimateRelationship="id-p1-rel-53"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c47" source="id-p1-view-2-n31" target="id-p1-view-2-n66" archimateRelationship="id-p1-rel-54"/>
+        </child>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n34" archimateElement="id-f-infra">
+        <bounds x="1060" y="210" width="220" height="120"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-4e56e5a96263486fae03d45825c24f85" source="id-p1-view-2-n34" target="id-p1-view-2-n35" archimateRelationship="id-p1-rel-14"/>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n35" targetConnections="id-p1-view-2-c11 id-p1-view-2-c28 id-p1-view-2-c29 id-4e56e5a96263486fae03d45825c24f85" archimateElement="id-p6">
+          <bounds x="20" y="40" width="180" height="60"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c35" source="id-p1-view-2-n35" target="id-p1-view-2-n52" archimateRelationship="id-p1-rel-42"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c48" source="id-p1-view-2-n35" target="id-p1-view-2-n68" archimateRelationship="id-p1-rel-55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c49" source="id-p1-view-2-n35" target="id-p1-view-2-n62" archimateRelationship="id-p1-rel-56"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c50" source="id-p1-view-2-n35" target="id-p1-view-2-n66" archimateRelationship="id-p1-rel-57"/>
+        </child>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n38" targetConnections="id-p1-view-2-c21" archimateElement="id-ev-nec">
+        <bounds x="1300" y="210" width="180" height="50"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c23" source="id-p1-view-2-n38" target="id-p1-view-2-n23" archimateRelationship="id-p1-rel-30"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n40" archimateElement="id-ev-cie">
+        <bounds x="1300" y="280" width="180" height="50"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c25" source="id-p1-view-2-n40" target="id-p1-view-2-n25" archimateRelationship="id-p1-rel-32"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n42" archimateElement="id-ev-fac">
+        <bounds x="1300" y="350" width="180" height="50"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c28" source="id-p1-view-2-n42" target="id-p1-view-2-n35" archimateRelationship="id-p1-rel-35"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n44" targetConnections="id-p1-view-2-c30" archimateElement="id-s-hom">
+        <bounds x="20" y="380" width="220" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n46" targetConnections="id-p1-view-2-c31 id-p1-view-2-c32" archimateElement="id-s-abc">
+        <bounds x="265" y="380" width="220" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c36" source="id-p1-view-2-n46" target="id-p1-view-2-n12" archimateRelationship="id-p1-rel-43"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n48" targetConnections="id-p1-view-2-c33" archimateElement="id-s-com">
+        <bounds x="510" y="380" width="220" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-2-c37" source="id-p1-view-2-n48" target="id-p1-view-2-n12" archimateRelationship="id-p1-rel-44"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n50" targetConnections="id-p1-view-2-c34" archimateElement="id-s-rec">
+        <bounds x="755" y="380" width="220" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n52" targetConnections="id-p1-view-2-c35" archimateElement="id-s-con">
+        <bounds x="1000" y="380" width="220" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n54" targetConnections="id-p1-view-2-c38" archimateElement="id-o-exp">
+        <bounds x="20" y="480" width="150" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n56" targetConnections="id-p1-view-2-c39 id-p1-view-2-c40" archimateElement="id-o-evt">
+        <bounds x="182" y="480" width="150" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n58" targetConnections="id-p1-view-2-c41" archimateElement="id-o-ofe">
+        <bounds x="344" y="480" width="150" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n60" targetConnections="id-p1-view-2-c42 id-p1-view-2-c43" archimateElement="id-o-acta">
+        <bounds x="506" y="480" width="150" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n62" targetConnections="id-p1-view-2-c44 id-p1-view-2-c46 id-p1-view-2-c49" archimateElement="id-o-oc">
+        <bounds x="668" y="480" width="150" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n64" targetConnections="id-p1-view-2-c45" archimateElement="id-o-ctr">
+        <bounds x="830" y="480" width="150" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n66" targetConnections="id-p1-view-2-c47 id-p1-view-2-c50" archimateElement="id-o-ent">
+        <bounds x="992" y="480" width="150" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-2-n68" targetConnections="id-p1-view-2-c48" archimateElement="id-o-fac">
+        <bounds x="1154" y="480" width="150" height="55"/>
+      </child>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" name="03 - Vista de Capa de Aplicación" id="id-p1-view-3">
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n0" targetConnections="id-p1-view-3-c0" archimateElement="id-i-portal">
+        <bounds x="330" y="20" width="230" height="50"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n2" targetConnections="id-p1-view-3-c1" archimateElement="id-i-api">
+        <bounds x="590" y="20" width="230" height="50"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n4" targetConnections="id-p1-view-3-c2" archimateElement="id-i-ws">
+        <bounds x="850" y="20" width="230" height="50"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n6" targetConnections="id-p1-view-3-c13" archimateElement="id-a-srm">
+        <bounds x="230" y="110" width="900" height="230"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-3-c0" source="id-p1-view-3-n6" target="id-p1-view-3-n0" archimateRelationship="id-p1-rel-66"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-3-c1" source="id-p1-view-3-n6" target="id-p1-view-3-n2" archimateRelationship="id-p1-rel-67"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-3-c2" source="id-p1-view-3-n6" target="id-p1-view-3-n4" archimateRelationship="id-p1-rel-68"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-3-c19" source="id-p1-view-3-n6" target="id-p1-view-3-n56" archimateRelationship="id-p1-rel-108"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-bd8ae6040a0b4dee9367d08c8f0975c5" source="id-p1-view-3-n6" target="id-p1-view-3-n7" archimateRelationship="id-p1-rel-58"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-7eb50bd9a18541aa8c9289821cc36c29" source="id-p1-view-3-n6" target="id-p1-view-3-n9" archimateRelationship="id-p1-rel-59"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-6a6ccb4ea09845c2b039182a7c0e8967" source="id-p1-view-3-n6" target="id-p1-view-3-n11" archimateRelationship="id-p1-rel-60"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-9ecfcbad74bc4eb4b66e578e1dd7bc6a" source="id-p1-view-3-n6" target="id-p1-view-3-n13" archimateRelationship="id-p1-rel-61"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-31b930b850664c9abe9d6c73209cdfb2" source="id-p1-view-3-n6" target="id-p1-view-3-n15" archimateRelationship="id-p1-rel-62"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-f52f5f53eea24cf4a991614689b3a43e" source="id-p1-view-3-n6" target="id-p1-view-3-n17" archimateRelationship="id-p1-rel-63"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-d88d63fc2d0c44e49ade7913a8636b16" source="id-p1-view-3-n6" target="id-p1-view-3-n19" archimateRelationship="id-p1-rel-64"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-87a6c5f22d104814be4c2e349f7c8a05" source="id-p1-view-3-n6" target="id-p1-view-3-n21" archimateRelationship="id-p1-rel-65"/>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n7" targetConnections="id-p1-view-3-c11 id-p1-view-3-c12 id-bd8ae6040a0b4dee9367d08c8f0975c5" archimateElement="id-m1">
+          <bounds x="20" y="40" width="205" height="70"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-3-c3" source="id-p1-view-3-n7" target="id-p1-view-3-n24" archimateRelationship="id-p1-rel-69"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n9" targetConnections="id-p1-view-3-c20 id-7eb50bd9a18541aa8c9289821cc36c29" archimateElement="id-m2">
+          <bounds x="240" y="40" width="205" height="70"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-3-c4" source="id-p1-view-3-n9" target="id-p1-view-3-n26" archimateRelationship="id-p1-rel-70"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-3-c14" source="id-p1-view-3-n9" target="id-p1-view-3-n50" archimateRelationship="id-p1-rel-103"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n11" targetConnections="id-6a6ccb4ea09845c2b039182a7c0e8967" archimateElement="id-m3">
+          <bounds x="460" y="40" width="205" height="70"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-3-c5" source="id-p1-view-3-n11" target="id-p1-view-3-n28" archimateRelationship="id-p1-rel-71"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n13" targetConnections="id-p1-view-3-c17 id-9ecfcbad74bc4eb4b66e578e1dd7bc6a" archimateElement="id-m4">
+          <bounds x="680" y="40" width="205" height="70"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-3-c6" source="id-p1-view-3-n13" target="id-p1-view-3-n30" archimateRelationship="id-p1-rel-72"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n15" targetConnections="id-31b930b850664c9abe9d6c73209cdfb2" archimateElement="id-m5">
+          <bounds x="20" y="135" width="205" height="70"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-3-c7" source="id-p1-view-3-n15" target="id-p1-view-3-n32" archimateRelationship="id-p1-rel-73"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n17" targetConnections="id-f52f5f53eea24cf4a991614689b3a43e" archimateElement="id-m6">
+          <bounds x="240" y="135" width="205" height="70"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-3-c8" source="id-p1-view-3-n17" target="id-p1-view-3-n34" archimateRelationship="id-p1-rel-74"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-3-c23" source="id-p1-view-3-n17" target="id-p1-view-3-n60" archimateRelationship="id-p1-rel-112"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-3-c24" source="id-p1-view-3-n17" target="id-p1-view-3-n58" archimateRelationship="id-p1-rel-113"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n19" targetConnections="id-p1-view-3-c16 id-p1-view-3-c21 id-p1-view-3-c22 id-d88d63fc2d0c44e49ade7913a8636b16" archimateElement="id-m7">
+          <bounds x="460" y="135" width="205" height="70"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-3-c9" source="id-p1-view-3-n19" target="id-p1-view-3-n36" archimateRelationship="id-p1-rel-75"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-3-c15" source="id-p1-view-3-n19" target="id-p1-view-3-n50" archimateRelationship="id-p1-rel-104"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n21" targetConnections="id-87a6c5f22d104814be4c2e349f7c8a05" archimateElement="id-m8">
+          <bounds x="680" y="135" width="205" height="70"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-3-c10" source="id-p1-view-3-n21" target="id-p1-view-3-n38" archimateRelationship="id-p1-rel-76"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-3-c18" source="id-p1-view-3-n21" target="id-p1-view-3-n54" archimateRelationship="id-p1-rel-107"/>
+        </child>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n24" targetConnections="id-p1-view-3-c3" archimateElement="id-as1">
+        <bounds x="20" y="380" width="155" height="60"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n26" targetConnections="id-p1-view-3-c4" archimateElement="id-as2">
+        <bounds x="187" y="380" width="155" height="60"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n28" targetConnections="id-p1-view-3-c5" archimateElement="id-as3">
+        <bounds x="354" y="380" width="155" height="60"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n30" targetConnections="id-p1-view-3-c6" archimateElement="id-as4">
+        <bounds x="521" y="380" width="155" height="60"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n32" targetConnections="id-p1-view-3-c7" archimateElement="id-as5">
+        <bounds x="688" y="380" width="155" height="60"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n34" targetConnections="id-p1-view-3-c8" archimateElement="id-as6">
+        <bounds x="855" y="380" width="155" height="60"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n36" targetConnections="id-p1-view-3-c9" archimateElement="id-as7">
+        <bounds x="1022" y="380" width="155" height="60"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n38" targetConnections="id-p1-view-3-c10" archimateElement="id-as8">
+        <bounds x="1189" y="380" width="155" height="60"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n40" archimateElement="id-x-ad">
+        <bounds x="20" y="20" width="190" height="50"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-3-c11" source="id-p1-view-3-n40" target="id-p1-view-3-n7" archimateRelationship="id-p1-rel-100"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n42" archimateElement="id-x-google">
+        <bounds x="20" y="85" width="190" height="50"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-3-c12" source="id-p1-view-3-n42" target="id-p1-view-3-n7" archimateRelationship="id-p1-rel-101"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n44" archimateElement="id-x-mail">
+        <bounds x="20" y="150" width="190" height="50"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-3-c13" source="id-p1-view-3-n44" target="id-p1-view-3-n6" archimateRelationship="id-p1-rel-102"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n46" archimateElement="id-x-sat">
+        <bounds x="20" y="215" width="190" height="50"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-3-c20" source="id-p1-view-3-n46" target="id-p1-view-3-n9" archimateRelationship="id-p1-rel-109"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-3-c21" source="id-p1-view-3-n46" target="id-p1-view-3-n19" archimateRelationship="id-p1-rel-110"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n48" archimateElement="id-x-firma">
+        <bounds x="20" y="280" width="190" height="50"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-3-c22" source="id-p1-view-3-n48" target="id-p1-view-3-n19" archimateRelationship="id-p1-rel-111"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n50" targetConnections="id-p1-view-3-c14 id-p1-view-3-c15" archimateElement="id-x-erp">
+        <bounds x="1150" y="20" width="200" height="50"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-3-c16" source="id-p1-view-3-n50" target="id-p1-view-3-n19" archimateRelationship="id-p1-rel-105"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n52" archimateElement="id-x-bpm">
+        <bounds x="1150" y="85" width="200" height="50"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-3-c17" source="id-p1-view-3-n52" target="id-p1-view-3-n13" archimateRelationship="id-p1-rel-106"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n54" targetConnections="id-p1-view-3-c18" archimateElement="id-x-bi">
+        <bounds x="1150" y="150" width="200" height="50"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n56" targetConnections="id-p1-view-3-c19" archimateElement="id-x-siem">
+        <bounds x="1150" y="215" width="200" height="50"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n58" targetConnections="id-p1-view-3-c24" archimateElement="id-x-wms">
+        <bounds x="1150" y="280" width="200" height="50"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n60" targetConnections="id-p1-view-3-c23 id-p1-view-3-c25" archimateElement="id-x-tienda">
+        <bounds x="1150" y="470" width="200" height="50"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-3-n62" archimateElement="id-x-pagos">
+        <bounds x="1150" y="540" width="200" height="50"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-3-c25" source="id-p1-view-3-n62" target="id-p1-view-3-n60" archimateRelationship="id-p1-rel-114"/>
+      </child>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" name="04 - Vista de Capa de Datos" id="id-p1-view-4">
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-4-n0" targetConnections="id-p1-view-4-c0" archimateElement="id-o-exp">
+        <bounds x="20" y="20" width="160" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-4-n2" targetConnections="id-p1-view-4-c1" archimateElement="id-o-evt">
+        <bounds x="195" y="20" width="160" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-4-n4" targetConnections="id-p1-view-4-c2" archimateElement="id-o-acta">
+        <bounds x="370" y="20" width="160" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-4-n6" targetConnections="id-p1-view-4-c3" archimateElement="id-o-ofe">
+        <bounds x="545" y="20" width="160" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-4-n8" targetConnections="id-p1-view-4-c4" archimateElement="id-o-oc">
+        <bounds x="720" y="20" width="160" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-4-n10" targetConnections="id-p1-view-4-c5" archimateElement="id-o-ctr">
+        <bounds x="895" y="20" width="160" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-4-n12" targetConnections="id-p1-view-4-c6" archimateElement="id-o-ent">
+        <bounds x="1070" y="20" width="160" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-4-n14" targetConnections="id-p1-view-4-c7" archimateElement="id-o-fac">
+        <bounds x="1245" y="20" width="160" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-4-n16" targetConnections="id-p1-view-4-c9" archimateElement="id-d-prov">
+        <bounds x="20" y="160" width="190" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c0" source="id-p1-view-4-n16" target="id-p1-view-4-n0" archimateRelationship="id-p1-rel-115"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c27" source="id-p1-view-4-n16" target="id-p1-view-4-n18" archimateRelationship="id-p1-rel-142"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c28" source="id-p1-view-4-n16" target="id-p1-view-4-n24" archimateRelationship="id-p1-rel-143"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-4-n18" targetConnections="id-p1-view-4-c10 id-p1-view-4-c27" archimateElement="id-d-cat">
+        <bounds x="235" y="160" width="190" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c34" source="id-p1-view-4-n18" target="id-p1-view-4-n36" archimateRelationship="id-p1-rel-149"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-4-n20" targetConnections="id-p1-view-4-c11 id-p1-view-4-c21" archimateElement="id-d-evt">
+        <bounds x="450" y="160" width="190" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c1" source="id-p1-view-4-n20" target="id-p1-view-4-n2" archimateRelationship="id-p1-rel-116"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c2" source="id-p1-view-4-n20" target="id-p1-view-4-n4" archimateRelationship="id-p1-rel-117"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c25" source="id-p1-view-4-n20" target="id-p1-view-4-n24" archimateRelationship="id-p1-rel-140"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-4-n22" targetConnections="id-p1-view-4-c13" archimateElement="id-d-sub">
+        <bounds x="665" y="160" width="190" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c26" source="id-p1-view-4-n22" target="id-p1-view-4-n24" archimateRelationship="id-p1-rel-141"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-4-n24" targetConnections="id-p1-view-4-c12 id-p1-view-4-c14 id-p1-view-4-c25 id-p1-view-4-c26 id-p1-view-4-c28" archimateElement="id-d-ofe">
+        <bounds x="880" y="160" width="190" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c3" source="id-p1-view-4-n24" target="id-p1-view-4-n6" archimateRelationship="id-p1-rel-118"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-4-n26" targetConnections="id-p1-view-4-c18 id-p1-view-4-c22 id-p1-view-4-c29" archimateElement="id-d-oc">
+        <bounds x="1095" y="160" width="190" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c4" source="id-p1-view-4-n26" target="id-p1-view-4-n8" archimateRelationship="id-p1-rel-119"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c30" source="id-p1-view-4-n26" target="id-p1-view-4-n32" archimateRelationship="id-p1-rel-145"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c31" source="id-p1-view-4-n26" target="id-p1-view-4-n30" archimateRelationship="id-p1-rel-146"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-4-n28" targetConnections="id-p1-view-4-c19" archimateElement="id-d-ctr">
+        <bounds x="20" y="260" width="190" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c5" source="id-p1-view-4-n28" target="id-p1-view-4-n10" archimateRelationship="id-p1-rel-120"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c29" source="id-p1-view-4-n28" target="id-p1-view-4-n26" archimateRelationship="id-p1-rel-144"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-4-n30" targetConnections="id-p1-view-4-c20 id-p1-view-4-c23 id-p1-view-4-c31" archimateElement="id-d-fac">
+        <bounds x="235" y="260" width="190" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c7" source="id-p1-view-4-n30" target="id-p1-view-4-n14" archimateRelationship="id-p1-rel-122"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-4-n32" targetConnections="id-p1-view-4-c15 id-p1-view-4-c30" archimateElement="id-d-ent">
+        <bounds x="450" y="260" width="190" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c6" source="id-p1-view-4-n32" target="id-p1-view-4-n12" archimateRelationship="id-p1-rel-121"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c32" source="id-p1-view-4-n32" target="id-p1-view-4-n34" archimateRelationship="id-p1-rel-147"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-4-n34" targetConnections="id-p1-view-4-c16 id-p1-view-4-c32" archimateElement="id-d-ubi">
+        <bounds x="665" y="260" width="190" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c33" source="id-p1-view-4-n34" target="id-p1-view-4-n36" archimateRelationship="id-p1-rel-148"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-4-n36" targetConnections="id-p1-view-4-c17 id-p1-view-4-c24 id-p1-view-4-c33 id-p1-view-4-c34" archimateElement="id-d-exi">
+        <bounds x="880" y="260" width="190" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-4-n38" targetConnections="id-p1-view-4-c8" archimateElement="id-d-bit">
+        <bounds x="1095" y="260" width="190" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-4-n40" archimateElement="id-m1">
+        <bounds x="20" y="400" width="160" height="60"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c8" source="id-p1-view-4-n40" target="id-p1-view-4-n38" archimateRelationship="id-p1-rel-123"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-4-n42" archimateElement="id-m2">
+        <bounds x="195" y="400" width="160" height="60"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c9" source="id-p1-view-4-n42" target="id-p1-view-4-n16" archimateRelationship="id-p1-rel-124"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-4-n44" archimateElement="id-m3">
+        <bounds x="370" y="400" width="160" height="60"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c10" source="id-p1-view-4-n44" target="id-p1-view-4-n18" archimateRelationship="id-p1-rel-125"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-4-n46" archimateElement="id-m4">
+        <bounds x="545" y="400" width="160" height="60"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c11" source="id-p1-view-4-n46" target="id-p1-view-4-n20" archimateRelationship="id-p1-rel-126"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c12" source="id-p1-view-4-n46" target="id-p1-view-4-n24" archimateRelationship="id-p1-rel-127"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-4-n48" archimateElement="id-m5">
+        <bounds x="720" y="400" width="160" height="60"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c13" source="id-p1-view-4-n48" target="id-p1-view-4-n22" archimateRelationship="id-p1-rel-128"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c14" source="id-p1-view-4-n48" target="id-p1-view-4-n24" archimateRelationship="id-p1-rel-129"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-4-n50" archimateElement="id-m6">
+        <bounds x="895" y="400" width="160" height="60"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c15" source="id-p1-view-4-n50" target="id-p1-view-4-n32" archimateRelationship="id-p1-rel-130"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c16" source="id-p1-view-4-n50" target="id-p1-view-4-n34" archimateRelationship="id-p1-rel-131"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c17" source="id-p1-view-4-n50" target="id-p1-view-4-n36" archimateRelationship="id-p1-rel-132"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-4-n52" archimateElement="id-m7">
+        <bounds x="1070" y="400" width="160" height="60"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c18" source="id-p1-view-4-n52" target="id-p1-view-4-n26" archimateRelationship="id-p1-rel-133"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c19" source="id-p1-view-4-n52" target="id-p1-view-4-n28" archimateRelationship="id-p1-rel-134"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c20" source="id-p1-view-4-n52" target="id-p1-view-4-n30" archimateRelationship="id-p1-rel-135"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-4-n54" archimateElement="id-m8">
+        <bounds x="1245" y="400" width="160" height="60"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c21" source="id-p1-view-4-n54" target="id-p1-view-4-n20" archimateRelationship="id-p1-rel-136"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c22" source="id-p1-view-4-n54" target="id-p1-view-4-n26" archimateRelationship="id-p1-rel-137"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c23" source="id-p1-view-4-n54" target="id-p1-view-4-n30" archimateRelationship="id-p1-rel-138"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-4-c24" source="id-p1-view-4-n54" target="id-p1-view-4-n36" archimateRelationship="id-p1-rel-139"/>
+      </child>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" name="05 - Vista de Capa de Tecnología" id="id-p1-view-5">
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n0" targetConnections="id-p1-view-5-c0" archimateElement="id-t-dev">
+        <bounds x="560" y="20" width="230" height="90"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-e61f2b9a5d314d549a95fa00a5b7094f" source="id-p1-view-5-n0" target="id-p1-view-5-n1" archimateRelationship="id-p1-rel-150"/>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n1" targetConnections="id-e61f2b9a5d314d549a95fa00a5b7094f" archimateElement="id-t-nav">
+          <bounds x="30" y="30" width="170" height="45"/>
+        </child>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n4" archimateElement="id-t-net">
+        <bounds x="560" y="140" width="230" height="50"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c0" source="id-p1-view-5-n4" target="id-p1-view-5-n0" archimateRelationship="id-p1-rel-151"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c1" source="id-p1-view-5-n4" target="id-p1-view-5-n7" archimateRelationship="id-p1-rel-152"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n6" archimateElement="id-t-loc">
+        <bounds x="20" y="220" width="1800" height="780"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-84521a5e37dc47bf8d2746e453448006" source="id-p1-view-5-n6" target="id-p1-view-5-n7" archimateRelationship="id-p1-rel-153"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-d0a5c2c00d384f63be5d8e7f4d1b8223" source="id-p1-view-5-n6" target="id-p1-view-5-n9" archimateRelationship="id-p1-rel-154"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-9cc1f669f3fe4c2ab8b166f2d6ea58ed" source="id-p1-view-5-n6" target="id-p1-view-5-n37" archimateRelationship="id-p1-rel-223"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-8799a797ee024796a5ce897dfb2a3c2a" source="id-p1-view-5-n6" target="id-p1-view-5-n39" archimateRelationship="id-p1-rel-224"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-d4f5015be3e14c6da10341890c44100d" source="id-p1-view-5-n6" target="id-p1-view-5-n41" archimateRelationship="id-p1-rel-225"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-1b9c40af98a64638a7c6a13e23b77e41" source="id-p1-view-5-n6" target="id-p1-view-5-n43" archimateRelationship="id-p1-rel-226"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-e8e3d9a5ac804543a7eff185ef2e1dce" source="id-p1-view-5-n6" target="id-p1-view-5-n45" archimateRelationship="id-p1-rel-227"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-27fd89613c2d453199fca85fc8d013a3" source="id-p1-view-5-n6" target="id-p1-view-5-n47" archimateRelationship="id-p1-rel-228"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-44774c2ef0704f3293dda3e0fe41a244" source="id-p1-view-5-n6" target="id-p1-view-5-n49" archimateRelationship="id-p1-rel-229"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-67f2ee23eab14250a7a131907cecc481" source="id-p1-view-5-n6" target="id-p1-view-5-n51" archimateRelationship="id-p1-rel-230"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-5bbf6a41947e48fd960b2d1c43d1c487" source="id-p1-view-5-n6" target="id-p1-view-5-n53" archimateRelationship="id-p1-rel-222"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-7267120aeed84cd1bff7c529dc7f2e1f" source="id-p1-view-5-n6" target="id-p1-view-5-n55" archimateRelationship="id-p1-rel-221"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-debfaacc83f8445eb8a871c5cc1acae5" source="id-p1-view-5-n6" target="id-p1-view-5-n57" archimateRelationship="id-p1-rel-158"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-fc1d22b84dce44fab29519bafbfaf1fb" source="id-p1-view-5-n6" target="id-p1-view-5-n59" archimateRelationship="id-p1-rel-232"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-6192c8216d224d5d9880ab99a65a0ab4" source="id-p1-view-5-n6" target="id-p1-view-5-n61" archimateRelationship="id-p1-rel-157"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-4489aed66b5b4bb4bd8f689fb5dbf4d1" source="id-p1-view-5-n6" target="id-p1-view-5-n63" archimateRelationship="id-p1-rel-231"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-ff5cb04265f84862ba97e0dacc0e29c3" source="id-p1-view-5-n6" target="id-p1-view-5-n65" archimateRelationship="id-p1-rel-155"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-61f1065f961f4a20a88b550c4344a6f4" source="id-p1-view-5-n6" target="id-p1-view-5-n67" archimateRelationship="id-p1-rel-156"/>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n7" targetConnections="id-p1-view-5-c1 id-84521a5e37dc47bf8d2746e453448006" archimateElement="id-t-alb">
+          <bounds x="570" y="30" width="170" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c2" source="id-p1-view-5-n7" target="id-p1-view-5-n11" archimateRelationship="id-p1-rel-172"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c24" source="id-p1-view-5-n7" target="id-p1-view-5-n70" archimateRelationship="id-p1-rel-194"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n9" targetConnections="id-d0a5c2c00d384f63be5d8e7f4d1b8223" archimateElement="id-t-eks">
+          <bounds x="40" y="120" width="1440" height="420"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c25" source="id-p1-view-5-n9" target="id-p1-view-5-n72" archimateRelationship="id-p1-rel-195"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c29" source="id-p1-view-5-n9" target="id-p1-view-5-n80" archimateRelationship="id-p1-rel-199"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-d1a570bdd38149c7a85bbca21edaabed" source="id-p1-view-5-n9" target="id-p1-view-5-n10" archimateRelationship="id-p1-rel-159"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-9552a2e0bca349b988ee59ccad5c68bd" source="id-p1-view-5-n9" target="id-p1-view-5-n16" archimateRelationship="id-p1-rel-160"/>
+          <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n10" targetConnections="id-d1a570bdd38149c7a85bbca21edaabed" archimateElement="id-t-nsf">
+            <bounds x="380" y="40" width="470" height="120"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-a71a503a27d042bbaab40812d105c3cb" source="id-p1-view-5-n10" target="id-p1-view-5-n11" archimateRelationship="id-p1-rel-161"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-706ffe8be4fe4def8c232e9a235f5479" source="id-p1-view-5-n10" target="id-p1-view-5-n13" archimateRelationship="id-p1-rel-162"/>
+            <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n11" targetConnections="id-p1-view-5-c2 id-a71a503a27d042bbaab40812d105c3cb" archimateElement="id-t-ing">
+              <bounds x="30" y="40" width="180" height="60"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c3" source="id-p1-view-5-n11" target="id-p1-view-5-n13" archimateRelationship="id-p1-rel-173"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n13" targetConnections="id-p1-view-5-c3 id-706ffe8be4fe4def8c232e9a235f5479" archimateElement="id-t-fe">
+              <bounds x="260" y="40" width="180" height="60"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c4" source="id-p1-view-5-n13" target="id-p1-view-5-n17" archimateRelationship="id-p1-rel-174"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c31" source="id-p1-view-5-n13" target="id-p1-view-5-n55" archimateRelationship="id-p1-rel-201"/>
+            </child>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n16" targetConnections="id-9552a2e0bca349b988ee59ccad5c68bd" archimateElement="id-t-nsb">
+            <bounds x="40" y="180" width="1380" height="220"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-005ceb80f12e4174b1855ac3f0821a5b" source="id-p1-view-5-n16" target="id-p1-view-5-n17" archimateRelationship="id-p1-rel-163"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-31906ef8e0c34a0fa1d4f9cb88316e9e" source="id-p1-view-5-n16" target="id-p1-view-5-n19" archimateRelationship="id-p1-rel-164"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-a901d41bd19249b683cf624851ce84d5" source="id-p1-view-5-n16" target="id-p1-view-5-n21" archimateRelationship="id-p1-rel-165"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-c9fc488141b845d0a348799000525186" source="id-p1-view-5-n16" target="id-p1-view-5-n23" archimateRelationship="id-p1-rel-166"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-3efbe6c7f6274e56a47985c433620cab" source="id-p1-view-5-n16" target="id-p1-view-5-n25" archimateRelationship="id-p1-rel-167"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-2ba6277b408e46088c9d09c5339946e5" source="id-p1-view-5-n16" target="id-p1-view-5-n27" archimateRelationship="id-p1-rel-168"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-808f689c4d804069ae74c5190fad4da8" source="id-p1-view-5-n16" target="id-p1-view-5-n29" archimateRelationship="id-p1-rel-169"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-b366a2cef29a4994a034e9d3a1fbbb4b" source="id-p1-view-5-n16" target="id-p1-view-5-n31" archimateRelationship="id-p1-rel-170"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-c2bebf69d440407e8c81a3d5547f92c6" source="id-p1-view-5-n16" target="id-p1-view-5-n33" archimateRelationship="id-p1-rel-171"/>
+            <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n17" targetConnections="id-p1-view-5-c4 id-005ceb80f12e4174b1855ac3f0821a5b" archimateElement="id-t-gw">
+              <bounds x="500" y="25" width="180" height="60"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c5" source="id-p1-view-5-n17" target="id-p1-view-5-n19" archimateRelationship="id-p1-rel-175"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c6" source="id-p1-view-5-n17" target="id-p1-view-5-n21" archimateRelationship="id-p1-rel-176"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c7" source="id-p1-view-5-n17" target="id-p1-view-5-n23" archimateRelationship="id-p1-rel-177"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c8" source="id-p1-view-5-n17" target="id-p1-view-5-n25" archimateRelationship="id-p1-rel-178"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c9" source="id-p1-view-5-n17" target="id-p1-view-5-n29" archimateRelationship="id-p1-rel-179"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c10" source="id-p1-view-5-n17" target="id-p1-view-5-n31" archimateRelationship="id-p1-rel-180"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c11" source="id-p1-view-5-n17" target="id-p1-view-5-n33" archimateRelationship="id-p1-rel-181"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c12" source="id-p1-view-5-n17" target="id-p1-view-5-n27" archimateRelationship="id-p1-rel-182"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c32" source="id-p1-view-5-n17" target="id-p1-view-5-n53" archimateRelationship="id-p1-rel-203"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n19" targetConnections="id-p1-view-5-c5 id-31906ef8e0c34a0fa1d4f9cb88316e9e" archimateElement="id-t-auth">
+              <bounds x="30" y="120" width="150" height="65"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c13" source="id-p1-view-5-n19" target="id-p1-view-5-n65" archimateRelationship="id-p1-rel-183"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c33" source="id-p1-view-5-n19" target="id-p1-view-5-n37" archimateRelationship="id-p1-rel-205"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n21" targetConnections="id-p1-view-5-c6 id-a901d41bd19249b683cf624851ce84d5" archimateElement="id-t-sprov">
+              <bounds x="195" y="120" width="150" height="65"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c14" source="id-p1-view-5-n21" target="id-p1-view-5-n65" archimateRelationship="id-p1-rel-184"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c22" source="id-p1-view-5-n21" target="id-p1-view-5-n57" archimateRelationship="id-p1-rel-192"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c34" source="id-p1-view-5-n21" target="id-p1-view-5-n39" archimateRelationship="id-p1-rel-207"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n23" targetConnections="id-p1-view-5-c7 id-c9fc488141b845d0a348799000525186" archimateElement="id-t-scat">
+              <bounds x="360" y="120" width="150" height="65"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c15" source="id-p1-view-5-n23" target="id-p1-view-5-n65" archimateRelationship="id-p1-rel-185"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c35" source="id-p1-view-5-n23" target="id-p1-view-5-n41" archimateRelationship="id-p1-rel-209"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n25" targetConnections="id-p1-view-5-c8 id-3efbe6c7f6274e56a47985c433620cab" archimateElement="id-t-sevt">
+              <bounds x="525" y="120" width="150" height="65"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c16" source="id-p1-view-5-n25" target="id-p1-view-5-n65" archimateRelationship="id-p1-rel-186"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c36" source="id-p1-view-5-n25" target="id-p1-view-5-n43" archimateRelationship="id-p1-rel-211"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n27" targetConnections="id-p1-view-5-c12 id-2ba6277b408e46088c9d09c5339946e5" archimateElement="id-t-ssub">
+              <bounds x="690" y="120" width="150" height="65"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c21" source="id-p1-view-5-n27" target="id-p1-view-5-n61" archimateRelationship="id-p1-rel-191"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c37" source="id-p1-view-5-n27" target="id-p1-view-5-n45" archimateRelationship="id-p1-rel-213"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n29" targetConnections="id-p1-view-5-c9 id-808f689c4d804069ae74c5190fad4da8" archimateElement="id-t-sinv">
+              <bounds x="855" y="120" width="150" height="65"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c17" source="id-p1-view-5-n29" target="id-p1-view-5-n65" archimateRelationship="id-p1-rel-187"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c38" source="id-p1-view-5-n29" target="id-p1-view-5-n47" archimateRelationship="id-p1-rel-215"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n31" targetConnections="id-p1-view-5-c10 id-b366a2cef29a4994a034e9d3a1fbbb4b" archimateElement="id-t-sdoc">
+              <bounds x="1020" y="120" width="150" height="65"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c18" source="id-p1-view-5-n31" target="id-p1-view-5-n65" archimateRelationship="id-p1-rel-188"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c23" source="id-p1-view-5-n31" target="id-p1-view-5-n57" archimateRelationship="id-p1-rel-193"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c39" source="id-p1-view-5-n31" target="id-p1-view-5-n49" archimateRelationship="id-p1-rel-217"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n33" targetConnections="id-p1-view-5-c11 id-c2bebf69d440407e8c81a3d5547f92c6" archimateElement="id-t-srep">
+              <bounds x="1185" y="120" width="150" height="65"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c19" source="id-p1-view-5-n33" target="id-p1-view-5-n67" archimateRelationship="id-p1-rel-189"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c40" source="id-p1-view-5-n33" target="id-p1-view-5-n51" archimateRelationship="id-p1-rel-219"/>
+            </child>
+          </child>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n37" targetConnections="id-p1-view-5-c33 id-9cc1f669f3fe4c2ab8b166f2d6ea58ed" archimateElement="id-art-auth">
+          <bounds x="110" y="570" width="150" height="50"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n39" targetConnections="id-p1-view-5-c34 id-8799a797ee024796a5ce897dfb2a3c2a" archimateElement="id-art-prov">
+          <bounds x="275" y="570" width="150" height="50"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n41" targetConnections="id-p1-view-5-c35 id-d4f5015be3e14c6da10341890c44100d" archimateElement="id-art-cat">
+          <bounds x="440" y="570" width="150" height="50"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n43" targetConnections="id-p1-view-5-c36 id-1b9c40af98a64638a7c6a13e23b77e41" archimateElement="id-art-evt">
+          <bounds x="605" y="570" width="150" height="50"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n45" targetConnections="id-p1-view-5-c37 id-e8e3d9a5ac804543a7eff185ef2e1dce" archimateElement="id-art-sub">
+          <bounds x="770" y="570" width="150" height="50"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n47" targetConnections="id-p1-view-5-c38 id-27fd89613c2d453199fca85fc8d013a3" archimateElement="id-art-inv">
+          <bounds x="935" y="570" width="150" height="50"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n49" targetConnections="id-p1-view-5-c39 id-44774c2ef0704f3293dda3e0fe41a244" archimateElement="id-art-doc">
+          <bounds x="1100" y="570" width="150" height="50"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n51" targetConnections="id-p1-view-5-c40 id-67f2ee23eab14250a7a131907cecc481" archimateElement="id-art-rep">
+          <bounds x="1265" y="570" width="150" height="50"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n53" targetConnections="id-p1-view-5-c32 id-5bbf6a41947e48fd960b2d1c43d1c487" archimateElement="id-art-gw">
+          <bounds x="1440" y="570" width="150" height="50"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n55" targetConnections="id-p1-view-5-c31 id-7267120aeed84cd1bff7c529dc7f2e1f" archimateElement="id-art-fe">
+          <bounds x="1605" y="570" width="150" height="50"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n57" targetConnections="id-p1-view-5-c22 id-p1-view-5-c23 id-debfaacc83f8445eb8a871c5cc1acae5" archimateElement="id-t-s3">
+          <bounds x="110" y="660" width="200" height="60"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c28" source="id-p1-view-5-n57" target="id-p1-view-5-n78" archimateRelationship="id-p1-rel-198"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c42" source="id-p1-view-5-n57" target="id-p1-view-5-n59" archimateRelationship="id-p1-rel-234"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n59" targetConnections="id-p1-view-5-c42 id-fc1d22b84dce44fab29519bafbfaf1fb" archimateElement="id-art-s3">
+          <bounds x="360" y="660" width="200" height="60"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n61" targetConnections="id-p1-view-5-c21 id-6192c8216d224d5d9880ab99a65a0ab4" archimateElement="id-t-redis">
+          <bounds x="610" y="660" width="200" height="60"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c27" source="id-p1-view-5-n61" target="id-p1-view-5-n76" archimateRelationship="id-p1-rel-197"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n63" targetConnections="id-p1-view-5-c41 id-4489aed66b5b4bb4bd8f689fb5dbf4d1" archimateElement="id-art-db">
+          <bounds x="860" y="660" width="200" height="60"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n65" targetConnections="id-p1-view-5-c13 id-p1-view-5-c14 id-p1-view-5-c15 id-p1-view-5-c16 id-p1-view-5-c17 id-p1-view-5-c18 id-ff5cb04265f84862ba97e0dacc0e29c3" archimateElement="id-t-rds">
+          <bounds x="1110" y="660" width="200" height="60"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c20" source="id-p1-view-5-n65" target="id-p1-view-5-n67" archimateRelationship="id-p1-rel-190"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c26" source="id-p1-view-5-n65" target="id-p1-view-5-n74" archimateRelationship="id-p1-rel-196"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c41" source="id-p1-view-5-n65" target="id-p1-view-5-n63" archimateRelationship="id-p1-rel-233"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n67" targetConnections="id-p1-view-5-c19 id-p1-view-5-c20 id-61f1065f961f4a20a88b550c4344a6f4" archimateElement="id-t-rdsr">
+          <bounds x="1360" y="660" width="200" height="60"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-5-c30" source="id-p1-view-5-n67" target="id-p1-view-5-n82" archimateRelationship="id-p1-rel-200"/>
+        </child>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n70" targetConnections="id-p1-view-5-c24" archimateElement="id-ts-lb">
+        <bounds x="20" y="1030" width="230" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n72" targetConnections="id-p1-view-5-c25" archimateElement="id-ts-k8s">
+        <bounds x="270" y="1030" width="230" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n74" targetConnections="id-p1-view-5-c26" archimateElement="id-ts-db">
+        <bounds x="520" y="1030" width="230" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n76" targetConnections="id-p1-view-5-c27" archimateElement="id-ts-cache">
+        <bounds x="770" y="1030" width="230" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n78" targetConnections="id-p1-view-5-c28" archimateElement="id-ts-obj">
+        <bounds x="1020" y="1030" width="230" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n80" targetConnections="id-p1-view-5-c29" archimateElement="id-ts-ntp">
+        <bounds x="1270" y="1030" width="230" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-p1-view-5-n82" targetConnections="id-p1-view-5-c30" archimateElement="id-ts-rr">
+        <bounds x="1520" y="1030" width="230" height="55"/>
+      </child>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" name="06 - Vista de Capas Integradas" id="id-p1-view-6">
+      <child xsi:type="archimate:Group" id="id-p1-view-6-n0" name="Motivación y estrategia (P2)" textAlignment="1">
+        <bounds x="20" y="20" width="1700" height="110"/>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n2" targetConnections="id-p1-view-6-c69" archimateElement="id-cap-prov">
+          <bounds x="20" y="30" width="260" height="60"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n4" targetConnections="id-p1-view-6-c70 id-p1-view-6-c71 id-p1-view-6-c72" archimateElement="id-cap-abast">
+          <bounds x="300" y="30" width="260" height="60"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n6" targetConnections="id-p1-view-6-c73 id-p1-view-6-c74" archimateElement="id-cap-bod">
+          <bounds x="580" y="30" width="260" height="60"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n8" targetConnections="id-p1-view-6-c75 id-p1-view-6-c76" archimateElement="id-cap-bi">
+          <bounds x="860" y="30" width="260" height="60"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n10" targetConnections="id-p1-view-6-c77 id-p1-view-6-c78 id-p1-view-6-c79" archimateElement="id-req-ha">
+          <bounds x="1140" y="30" width="260" height="60"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n12" targetConnections="id-p1-view-6-c80" archimateElement="id-req-sec">
+          <bounds x="1420" y="30" width="260" height="60"/>
+        </child>
+      </child>
+      <child xsi:type="archimate:Group" id="id-p1-view-6-n15" name="Capa de negocio" textAlignment="1">
+        <bounds x="20" y="150" width="1700" height="200"/>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n17" archimateElement="id-r-prov">
+          <bounds x="280" y="30" width="180" height="45"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c0" source="id-p1-view-6-n17" target="id-p1-view-6-n25" archimateRelationship="id-p1-rel-15"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c1" source="id-p1-view-6-n17" target="id-p1-view-6-n27" archimateRelationship="id-p1-rel-16"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c2" source="id-p1-view-6-n17" target="id-p1-view-6-n29" archimateRelationship="id-p1-rel-17"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c3" source="id-p1-view-6-n17" target="id-p1-view-6-n35" archimateRelationship="id-p1-rel-18"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n19" archimateElement="id-r-apr">
+          <bounds x="490" y="30" width="180" height="45"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c4" source="id-p1-view-6-n19" target="id-p1-view-6-n25" archimateRelationship="id-p1-rel-19"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c5" source="id-p1-view-6-n19" target="id-p1-view-6-n27" archimateRelationship="id-p1-rel-20"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c6" source="id-p1-view-6-n19" target="id-p1-view-6-n29" archimateRelationship="id-p1-rel-21"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c7" source="id-p1-view-6-n19" target="id-p1-view-6-n31" archimateRelationship="id-p1-rel-22"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n21" archimateElement="id-r-comp">
+          <bounds x="700" y="30" width="180" height="45"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c8" source="id-p1-view-6-n21" target="id-p1-view-6-n25" archimateRelationship="id-p1-rel-23"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c9" source="id-p1-view-6-n21" target="id-p1-view-6-n27" archimateRelationship="id-p1-rel-24"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c10" source="id-p1-view-6-n21" target="id-p1-view-6-n29" archimateRelationship="id-p1-rel-25"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c11" source="id-p1-view-6-n21" target="id-p1-view-6-n31" archimateRelationship="id-p1-rel-26"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n23" archimateElement="id-r-bod">
+          <bounds x="910" y="30" width="180" height="45"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c12" source="id-p1-view-6-n23" target="id-p1-view-6-n33" archimateRelationship="id-p1-rel-27"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n25" targetConnections="id-p1-view-6-c0 id-p1-view-6-c4 id-p1-view-6-c8 id-p1-view-6-c26 id-p1-view-6-c27 id-p1-view-6-c28" archimateElement="id-p1">
+          <bounds x="20" y="110" width="260" height="60"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c13" source="id-p1-view-6-n25" target="id-p1-view-6-n27" archimateRelationship="id-p1-rel-29"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c69" source="id-p1-view-6-n25" target="id-p1-view-6-n2" archimateRelationship="id-p1-rel-257"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n27" targetConnections="id-p1-view-6-c1 id-p1-view-6-c5 id-p1-view-6-c9 id-p1-view-6-c13 id-p1-view-6-c29 id-p1-view-6-c30" archimateElement="id-p2">
+          <bounds x="300" y="110" width="260" height="60"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c14" source="id-p1-view-6-n27" target="id-p1-view-6-n29" archimateRelationship="id-p1-rel-31"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c70" source="id-p1-view-6-n27" target="id-p1-view-6-n4" archimateRelationship="id-p1-rel-258"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n29" targetConnections="id-p1-view-6-c2 id-p1-view-6-c6 id-p1-view-6-c10 id-p1-view-6-c14 id-p1-view-6-c31 id-p1-view-6-c33" archimateElement="id-p3">
+          <bounds x="580" y="110" width="260" height="60"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c15" source="id-p1-view-6-n29" target="id-p1-view-6-n31" archimateRelationship="id-p1-rel-33"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c71" source="id-p1-view-6-n29" target="id-p1-view-6-n4" archimateRelationship="id-p1-rel-259"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n31" targetConnections="id-p1-view-6-c7 id-p1-view-6-c11 id-p1-view-6-c15 id-p1-view-6-c32 id-p1-view-6-c35" archimateElement="id-p4">
+          <bounds x="860" y="110" width="260" height="60"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c16" source="id-p1-view-6-n31" target="id-p1-view-6-n33" archimateRelationship="id-p1-rel-34"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c72" source="id-p1-view-6-n31" target="id-p1-view-6-n4" archimateRelationship="id-p1-rel-260"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n33" targetConnections="id-p1-view-6-c12 id-p1-view-6-c16 id-p1-view-6-c34 id-p1-view-6-c36" archimateElement="id-p5">
+          <bounds x="1140" y="110" width="260" height="60"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c17" source="id-p1-view-6-n33" target="id-p1-view-6-n35" archimateRelationship="id-p1-rel-36"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c73" source="id-p1-view-6-n33" target="id-p1-view-6-n6" archimateRelationship="id-p1-rel-261"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n35" targetConnections="id-p1-view-6-c3 id-p1-view-6-c17 id-p1-view-6-c37" archimateElement="id-p6">
+          <bounds x="1420" y="110" width="260" height="60"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c74" source="id-p1-view-6-n35" target="id-p1-view-6-n6" archimateRelationship="id-p1-rel-262"/>
+        </child>
+      </child>
+      <child xsi:type="archimate:Group" id="id-p1-view-6-n38" name="Capa de aplicación" textAlignment="1">
+        <bounds x="20" y="370" width="1700" height="240"/>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n40" targetConnections="id-p1-view-6-c18" archimateElement="id-as1">
+          <bounds x="20" y="30" width="195" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c26" source="id-p1-view-6-n40" target="id-p1-view-6-n25" archimateRelationship="id-p1-rel-77"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n42" targetConnections="id-p1-view-6-c19" archimateElement="id-as2">
+          <bounds x="227" y="30" width="195" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c27" source="id-p1-view-6-n42" target="id-p1-view-6-n25" archimateRelationship="id-p1-rel-78"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n44" targetConnections="id-p1-view-6-c20" archimateElement="id-as3">
+          <bounds x="434" y="30" width="195" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c28" source="id-p1-view-6-n44" target="id-p1-view-6-n25" archimateRelationship="id-p1-rel-79"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c29" source="id-p1-view-6-n44" target="id-p1-view-6-n27" archimateRelationship="id-p1-rel-80"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n46" targetConnections="id-p1-view-6-c21" archimateElement="id-as4">
+          <bounds x="641" y="30" width="195" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c30" source="id-p1-view-6-n46" target="id-p1-view-6-n27" archimateRelationship="id-p1-rel-81"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c31" source="id-p1-view-6-n46" target="id-p1-view-6-n29" archimateRelationship="id-p1-rel-82"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c32" source="id-p1-view-6-n46" target="id-p1-view-6-n31" archimateRelationship="id-p1-rel-83"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n48" targetConnections="id-p1-view-6-c22" archimateElement="id-as5">
+          <bounds x="848" y="30" width="195" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c33" source="id-p1-view-6-n48" target="id-p1-view-6-n29" archimateRelationship="id-p1-rel-84"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n50" targetConnections="id-p1-view-6-c23" archimateElement="id-as6">
+          <bounds x="1055" y="30" width="195" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c34" source="id-p1-view-6-n50" target="id-p1-view-6-n33" archimateRelationship="id-p1-rel-85"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n52" targetConnections="id-p1-view-6-c24" archimateElement="id-as7">
+          <bounds x="1262" y="30" width="195" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c35" source="id-p1-view-6-n52" target="id-p1-view-6-n31" archimateRelationship="id-p1-rel-86"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c36" source="id-p1-view-6-n52" target="id-p1-view-6-n33" archimateRelationship="id-p1-rel-87"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c37" source="id-p1-view-6-n52" target="id-p1-view-6-n35" archimateRelationship="id-p1-rel-88"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n54" targetConnections="id-p1-view-6-c25" archimateElement="id-as8">
+          <bounds x="1469" y="30" width="195" height="55"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n56" archimateElement="id-a-srm">
+          <bounds x="10" y="100" width="1680" height="120"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-6ca5ef8a6f0a43ba8b7b3d75705d4a5b" source="id-p1-view-6-n56" target="id-p1-view-6-n57" archimateRelationship="id-p1-rel-58"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-0f2d93243b16491980537bc715381813" source="id-p1-view-6-n56" target="id-p1-view-6-n59" archimateRelationship="id-p1-rel-59"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-117e5020b8b94144af7b2bc836a03ca6" source="id-p1-view-6-n56" target="id-p1-view-6-n61" archimateRelationship="id-p1-rel-60"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-e8fae5ea2b0a410f92bb73e234f492da" source="id-p1-view-6-n56" target="id-p1-view-6-n63" archimateRelationship="id-p1-rel-61"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-78358fccba5744d4ab79cb7e5bfa8f04" source="id-p1-view-6-n56" target="id-p1-view-6-n65" archimateRelationship="id-p1-rel-62"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-d971174ca4c74a40adee0b3ba11ab935" source="id-p1-view-6-n56" target="id-p1-view-6-n67" archimateRelationship="id-p1-rel-63"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-b89ace3cff854ff693b69b3f1decd295" source="id-p1-view-6-n56" target="id-p1-view-6-n69" archimateRelationship="id-p1-rel-64"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-8f8a3ec700104876ab07a18b7abfdc24" source="id-p1-view-6-n56" target="id-p1-view-6-n71" archimateRelationship="id-p1-rel-65"/>
+          <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n57" targetConnections="id-p1-view-6-c51 id-6ca5ef8a6f0a43ba8b7b3d75705d4a5b" archimateElement="id-m1">
+            <bounds x="10" y="35" width="195" height="60"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c18" source="id-p1-view-6-n57" target="id-p1-view-6-n40" archimateRelationship="id-p1-rel-69"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c75" source="id-p1-view-6-n57" target="id-p1-view-6-n8" archimateRelationship="id-p1-rel-263"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c80" source="id-p1-view-6-n57" target="id-p1-view-6-n12" archimateRelationship="id-p1-rel-268"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n59" targetConnections="id-p1-view-6-c53 id-0f2d93243b16491980537bc715381813" archimateElement="id-m2">
+            <bounds x="217" y="35" width="195" height="60"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c19" source="id-p1-view-6-n59" target="id-p1-view-6-n42" archimateRelationship="id-p1-rel-70"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n61" targetConnections="id-p1-view-6-c55 id-117e5020b8b94144af7b2bc836a03ca6" archimateElement="id-m3">
+            <bounds x="424" y="35" width="195" height="60"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c20" source="id-p1-view-6-n61" target="id-p1-view-6-n44" archimateRelationship="id-p1-rel-71"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n63" targetConnections="id-p1-view-6-c57 id-p1-view-6-c67 id-e8fae5ea2b0a410f92bb73e234f492da" archimateElement="id-m4">
+            <bounds x="631" y="35" width="195" height="60"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c21" source="id-p1-view-6-n63" target="id-p1-view-6-n46" archimateRelationship="id-p1-rel-72"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n65" targetConnections="id-p1-view-6-c59 id-p1-view-6-c68 id-78358fccba5744d4ab79cb7e5bfa8f04" archimateElement="id-m5">
+            <bounds x="838" y="35" width="195" height="60"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c22" source="id-p1-view-6-n65" target="id-p1-view-6-n48" archimateRelationship="id-p1-rel-73"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n67" targetConnections="id-p1-view-6-c61 id-d971174ca4c74a40adee0b3ba11ab935" archimateElement="id-m6">
+            <bounds x="1045" y="35" width="195" height="60"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c23" source="id-p1-view-6-n67" target="id-p1-view-6-n50" archimateRelationship="id-p1-rel-74"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n69" targetConnections="id-p1-view-6-c63 id-b89ace3cff854ff693b69b3f1decd295" archimateElement="id-m7">
+            <bounds x="1252" y="35" width="195" height="60"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c24" source="id-p1-view-6-n69" target="id-p1-view-6-n52" archimateRelationship="id-p1-rel-75"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n71" targetConnections="id-p1-view-6-c65 id-8f8a3ec700104876ab07a18b7abfdc24" archimateElement="id-m8">
+            <bounds x="1459" y="35" width="195" height="60"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c25" source="id-p1-view-6-n71" target="id-p1-view-6-n54" archimateRelationship="id-p1-rel-76"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c76" source="id-p1-view-6-n71" target="id-p1-view-6-n8" archimateRelationship="id-p1-rel-264"/>
+          </child>
+        </child>
+      </child>
+      <child xsi:type="archimate:Group" id="id-p1-view-6-n75" name="Capa de tecnología" textAlignment="1">
+        <bounds x="20" y="630" width="1700" height="380"/>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n77" targetConnections="id-p1-view-6-c50" archimateElement="id-art-auth">
+          <bounds x="20" y="30" width="195" height="50"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c51" source="id-p1-view-6-n77" target="id-p1-view-6-n57" archimateRelationship="id-p1-rel-206"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n79" targetConnections="id-p1-view-6-c52" archimateElement="id-art-prov">
+          <bounds x="227" y="30" width="195" height="50"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c53" source="id-p1-view-6-n79" target="id-p1-view-6-n59" archimateRelationship="id-p1-rel-208"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n81" targetConnections="id-p1-view-6-c54" archimateElement="id-art-cat">
+          <bounds x="434" y="30" width="195" height="50"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c55" source="id-p1-view-6-n81" target="id-p1-view-6-n61" archimateRelationship="id-p1-rel-210"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n83" targetConnections="id-p1-view-6-c56" archimateElement="id-art-evt">
+          <bounds x="641" y="30" width="195" height="50"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c57" source="id-p1-view-6-n83" target="id-p1-view-6-n63" archimateRelationship="id-p1-rel-212"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n85" targetConnections="id-p1-view-6-c58" archimateElement="id-art-sub">
+          <bounds x="848" y="30" width="195" height="50"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c59" source="id-p1-view-6-n85" target="id-p1-view-6-n65" archimateRelationship="id-p1-rel-214"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n87" targetConnections="id-p1-view-6-c60" archimateElement="id-art-inv">
+          <bounds x="1055" y="30" width="195" height="50"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c61" source="id-p1-view-6-n87" target="id-p1-view-6-n67" archimateRelationship="id-p1-rel-216"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n89" targetConnections="id-p1-view-6-c62" archimateElement="id-art-doc">
+          <bounds x="1262" y="30" width="195" height="50"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c63" source="id-p1-view-6-n89" target="id-p1-view-6-n69" archimateRelationship="id-p1-rel-218"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n91" targetConnections="id-p1-view-6-c64" archimateElement="id-art-rep">
+          <bounds x="1469" y="30" width="195" height="50"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c65" source="id-p1-view-6-n91" target="id-p1-view-6-n71" archimateRelationship="id-p1-rel-220"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n93" archimateElement="id-t-eks">
+          <bounds x="10" y="110" width="1680" height="160"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c49" source="id-p1-view-6-n93" target="id-p1-view-6-n113" archimateRelationship="id-p1-rel-199"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c78" source="id-p1-view-6-n93" target="id-p1-view-6-n10" archimateRelationship="id-p1-rel-266"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-062c430fa6354d089d94db4dbad87979" source="id-p1-view-6-n93" target="id-p1-view-6-n94" archimateRelationship="id-p1-rel-160"/>
+          <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n94" targetConnections="id-062c430fa6354d089d94db4dbad87979" archimateElement="id-t-nsb">
+            <bounds x="10" y="25" width="1660" height="125"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-7e393c4d73a045578e1cc8379e053980" source="id-p1-view-6-n94" target="id-p1-view-6-n95" archimateRelationship="id-p1-rel-164"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-d06319584f56499dba5b9b885c5b47d8" source="id-p1-view-6-n94" target="id-p1-view-6-n97" archimateRelationship="id-p1-rel-165"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-b217fc367a924178933b8bdc676367d7" source="id-p1-view-6-n94" target="id-p1-view-6-n99" archimateRelationship="id-p1-rel-166"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-ae0ae03cd4fe40c9ad3dce7bb60c6092" source="id-p1-view-6-n94" target="id-p1-view-6-n101" archimateRelationship="id-p1-rel-167"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-6803210000344180bfac7b02c5b28b47" source="id-p1-view-6-n94" target="id-p1-view-6-n103" archimateRelationship="id-p1-rel-168"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-1444b19382da46f4b9dec8e0b28bc901" source="id-p1-view-6-n94" target="id-p1-view-6-n105" archimateRelationship="id-p1-rel-169"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-b33b975409ec4c388bd83dfdc04ec867" source="id-p1-view-6-n94" target="id-p1-view-6-n107" archimateRelationship="id-p1-rel-170"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-aa8ddfc52c5242f0be16ffdd9422e904" source="id-p1-view-6-n94" target="id-p1-view-6-n109" archimateRelationship="id-p1-rel-171"/>
+            <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n95" targetConnections="id-7e393c4d73a045578e1cc8379e053980" archimateElement="id-t-auth">
+              <bounds y="30" width="195" height="65"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c38" source="id-p1-view-6-n95" target="id-p1-view-6-n117" archimateRelationship="id-p1-rel-183"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c50" source="id-p1-view-6-n95" target="id-p1-view-6-n77" archimateRelationship="id-p1-rel-205"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n97" targetConnections="id-d06319584f56499dba5b9b885c5b47d8" archimateElement="id-t-sprov">
+              <bounds x="207" y="30" width="195" height="65"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c39" source="id-p1-view-6-n97" target="id-p1-view-6-n117" archimateRelationship="id-p1-rel-184"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c47" source="id-p1-view-6-n97" target="id-p1-view-6-n123" archimateRelationship="id-p1-rel-192"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c52" source="id-p1-view-6-n97" target="id-p1-view-6-n79" archimateRelationship="id-p1-rel-207"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n99" targetConnections="id-b217fc367a924178933b8bdc676367d7" archimateElement="id-t-scat">
+              <bounds x="414" y="30" width="195" height="65"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c40" source="id-p1-view-6-n99" target="id-p1-view-6-n117" archimateRelationship="id-p1-rel-185"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c54" source="id-p1-view-6-n99" target="id-p1-view-6-n81" archimateRelationship="id-p1-rel-209"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n101" targetConnections="id-ae0ae03cd4fe40c9ad3dce7bb60c6092" archimateElement="id-t-sevt">
+              <bounds x="621" y="30" width="195" height="65"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c41" source="id-p1-view-6-n101" target="id-p1-view-6-n117" archimateRelationship="id-p1-rel-186"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c56" source="id-p1-view-6-n101" target="id-p1-view-6-n83" archimateRelationship="id-p1-rel-211"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n103" targetConnections="id-6803210000344180bfac7b02c5b28b47" archimateElement="id-t-ssub">
+              <bounds x="828" y="30" width="195" height="65"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c46" source="id-p1-view-6-n103" target="id-p1-view-6-n119" archimateRelationship="id-p1-rel-191"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c58" source="id-p1-view-6-n103" target="id-p1-view-6-n85" archimateRelationship="id-p1-rel-213"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n105" targetConnections="id-1444b19382da46f4b9dec8e0b28bc901" archimateElement="id-t-sinv">
+              <bounds x="1035" y="30" width="195" height="65"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c42" source="id-p1-view-6-n105" target="id-p1-view-6-n117" archimateRelationship="id-p1-rel-187"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c60" source="id-p1-view-6-n105" target="id-p1-view-6-n87" archimateRelationship="id-p1-rel-215"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n107" targetConnections="id-b33b975409ec4c388bd83dfdc04ec867" archimateElement="id-t-sdoc">
+              <bounds x="1242" y="30" width="195" height="65"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c43" source="id-p1-view-6-n107" target="id-p1-view-6-n117" archimateRelationship="id-p1-rel-188"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c48" source="id-p1-view-6-n107" target="id-p1-view-6-n123" archimateRelationship="id-p1-rel-193"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c62" source="id-p1-view-6-n107" target="id-p1-view-6-n89" archimateRelationship="id-p1-rel-217"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n109" targetConnections="id-aa8ddfc52c5242f0be16ffdd9422e904" archimateElement="id-t-srep">
+              <bounds x="1449" y="30" width="195" height="65"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c44" source="id-p1-view-6-n109" target="id-p1-view-6-n121" archimateRelationship="id-p1-rel-189"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c64" source="id-p1-view-6-n109" target="id-p1-view-6-n91" archimateRelationship="id-p1-rel-219"/>
+            </child>
+          </child>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n113" targetConnections="id-p1-view-6-c49" archimateElement="id-ts-ntp">
+          <bounds x="20" y="300" width="195" height="60"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c67" source="id-p1-view-6-n113" target="id-p1-view-6-n63" archimateRelationship="id-p1-rel-254"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c68" source="id-p1-view-6-n113" target="id-p1-view-6-n65" archimateRelationship="id-p1-rel-255"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c79" source="id-p1-view-6-n113" target="id-p1-view-6-n10" archimateRelationship="id-p1-rel-267"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n115" targetConnections="id-p1-view-6-c66" archimateElement="id-art-db">
+          <bounds x="227" y="300" width="195" height="60"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n117" targetConnections="id-p1-view-6-c38 id-p1-view-6-c39 id-p1-view-6-c40 id-p1-view-6-c41 id-p1-view-6-c42 id-p1-view-6-c43" archimateElement="id-t-rds">
+          <bounds x="434" y="300" width="195" height="60"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c45" source="id-p1-view-6-n117" target="id-p1-view-6-n121" archimateRelationship="id-p1-rel-190"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c66" source="id-p1-view-6-n117" target="id-p1-view-6-n115" archimateRelationship="id-p1-rel-233"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-p1-view-6-c77" source="id-p1-view-6-n117" target="id-p1-view-6-n10" archimateRelationship="id-p1-rel-265"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n119" targetConnections="id-p1-view-6-c46" archimateElement="id-t-redis">
+          <bounds x="848" y="300" width="195" height="60"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n121" targetConnections="id-p1-view-6-c44 id-p1-view-6-c45" archimateElement="id-t-rdsr">
+          <bounds x="641" y="300" width="195" height="60"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-p1-view-6-n123" targetConnections="id-p1-view-6-c47 id-p1-view-6-c48" archimateElement="id-t-s3">
+          <bounds x="1262" y="300" width="195" height="60"/>
+        </child>
+      </child>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" name="01 - Vista de Motivación y Estrategia" id="id-view-mot">
+      <child xsi:type="archimate:DiagramObject" id="id-n-sh1" archimateElement="id-sh-dir">
+        <bounds x="30" y="20" width="200" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-1" source="id-n-sh1" target="id-n-drv1" archimateRelationship="id-rel-1"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-sh2" archimateElement="id-sh-comp">
+        <bounds x="260" y="20" width="230" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-2" source="id-n-sh2" target="id-n-drv1" archimateRelationship="id-rel-2"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-sh3" archimateElement="id-sh-bod">
+        <bounds x="520" y="20" width="230" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-3" source="id-n-sh3" target="id-n-drv2" archimateRelationship="id-rel-3"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-sh4" archimateElement="id-sh-cum">
+        <bounds x="780" y="20" width="230" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-4" source="id-n-sh4" target="id-n-drv3" archimateRelationship="id-rel-4"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-drv1" targetConnections="id-c-1 id-c-2 id-c-5 id-c-7 id-c-8" archimateElement="id-drv-ef">
+        <bounds x="110" y="105" width="250" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-drv2" targetConnections="id-c-3 id-c-9" archimateElement="id-drv-dis">
+        <bounds x="410" y="105" width="240" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-drv3" targetConnections="id-c-4 id-c-6 id-c-10 id-c-11" archimateElement="id-drv-cum">
+        <bounds x="700" y="105" width="280" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-as1" archimateElement="id-as-man">
+        <bounds x="1010" y="105" width="230" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-5" source="id-n-as1" target="id-n-drv1" archimateRelationship="id-rel-5"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-6" source="id-n-as1" target="id-n-drv3" archimateRelationship="id-rel-6"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-g1" targetConnections="id-c-12 id-c-17" archimateElement="id-goal-1">
+        <bounds x="20" y="195" width="220" height="65"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-7" source="id-n-g1" target="id-n-drv1" archimateRelationship="id-rel-7"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-g5" targetConnections="id-c-13" archimateElement="id-goal-5">
+        <bounds x="260" y="195" width="220" height="65"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-8" source="id-n-g5" target="id-n-drv1" archimateRelationship="id-rel-8"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-g3" targetConnections="id-c-15" archimateElement="id-goal-3">
+        <bounds x="500" y="195" width="220" height="65"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-9" source="id-n-g3" target="id-n-drv2" archimateRelationship="id-rel-9"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-g2" targetConnections="id-c-14" archimateElement="id-goal-2">
+        <bounds x="740" y="195" width="220" height="65"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-10" source="id-n-g2" target="id-n-drv3" archimateRelationship="id-rel-10"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-g4" targetConnections="id-c-16 id-c-18" archimateElement="id-goal-4">
+        <bounds x="980" y="195" width="220" height="65"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-11" source="id-n-g4" target="id-n-drv3" archimateRelationship="id-rel-11"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-o1" targetConnections="id-c-19" archimateElement="id-out-1">
+        <bounds x="100" y="295" width="230" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-12" source="id-n-o1" target="id-n-g1" archimateRelationship="id-rel-12"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-13" source="id-n-o1" target="id-n-g5" archimateRelationship="id-rel-13"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-o3" targetConnections="id-c-21" archimateElement="id-out-3">
+        <bounds x="370" y="295" width="230" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-15" source="id-n-o3" target="id-n-g3" archimateRelationship="id-rel-15"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-o2" targetConnections="id-c-20" archimateElement="id-out-2">
+        <bounds x="640" y="295" width="230" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-14" source="id-n-o2" target="id-n-g2" archimateRelationship="id-rel-14"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-o4" targetConnections="id-c-22" archimateElement="id-out-4">
+        <bounds x="910" y="295" width="230" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-16" source="id-n-o4" target="id-n-g4" archimateRelationship="id-rel-16"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-r1" archimateElement="id-req-ha">
+        <bounds x="20" y="375" width="260" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-17" source="id-n-r1" target="id-n-g1" archimateRelationship="id-rel-17"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-r2" archimateElement="id-req-sec">
+        <bounds x="940" y="375" width="260" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-18" source="id-n-r2" target="id-n-g4" archimateRelationship="id-rel-18"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-coa1" targetConnections="id-c-23 id-c-24 id-c-25" archimateElement="id-coa-srm">
+        <bounds x="320" y="375" width="280" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-19" source="id-n-coa1" target="id-n-o1" archimateRelationship="id-rel-19"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-20" source="id-n-coa1" target="id-n-o2" archimateRelationship="id-rel-20"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-21" source="id-n-coa1" target="id-n-o3" archimateRelationship="id-rel-21"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-coa2" targetConnections="id-c-26" archimateElement="id-coa-bi">
+        <bounds x="630" y="375" width="280" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-22" source="id-n-coa2" target="id-n-o4" archimateRelationship="id-rel-22"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-cap1" targetConnections="id-c-27" archimateElement="id-cap-prov">
+        <bounds x="60" y="465" width="250" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-23" source="id-n-cap1" target="id-n-coa1" archimateRelationship="id-rel-23"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-cap2" targetConnections="id-c-28" archimateElement="id-cap-abast">
+        <bounds x="340" y="465" width="260" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-24" source="id-n-cap2" target="id-n-coa1" archimateRelationship="id-rel-24"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-cap3" targetConnections="id-c-29" archimateElement="id-cap-bod">
+        <bounds x="630" y="465" width="260" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-25" source="id-n-cap3" target="id-n-coa1" archimateRelationship="id-rel-25"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-cap4" targetConnections="id-c-30" archimateElement="id-cap-bi">
+        <bounds x="920" y="465" width="260" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-26" source="id-n-cap4" target="id-n-coa2" archimateRelationship="id-rel-26"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-res1" archimateElement="id-res-pres">
+        <bounds x="120" y="555" width="280" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-27" source="id-n-res1" target="id-n-cap1" archimateRelationship="id-rel-27"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-res2" archimateElement="id-res-eq">
+        <bounds x="460" y="555" width="300" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-28" source="id-n-res2" target="id-n-cap2" archimateRelationship="id-rel-28"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-29" source="id-n-res2" target="id-n-cap3" archimateRelationship="id-rel-29"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-res3" archimateElement="id-res-cloud">
+        <bounds x="820" y="555" width="300" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-30" source="id-n-res3" target="id-n-cap4" archimateRelationship="id-rel-30"/>
+      </child>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" name="07 - Vista de Plan de Migración y Secuenciación" id="id-view-mig">
+      <child xsi:type="archimate:DiagramObject" id="id-n-pl0" archimateElement="id-pl-0">
+        <bounds x="30" y="30" width="240" height="75"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-cm-1" source="id-n-pl0" target="id-n-pl1" archimateRelationship="id-rel-31"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-cm-4" source="id-n-pl0" target="id-n-gap1" archimateRelationship="id-rel-34"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-pl1" targetConnections="id-cm-1 id-cm-5 id-cm-22" archimateElement="id-pl-1">
+        <bounds x="330" y="30" width="250" height="75"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-cm-2" source="id-n-pl1" target="id-n-pl2" archimateRelationship="id-rel-32"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-cm-6" source="id-n-pl1" target="id-n-gap2" archimateRelationship="id-rel-36"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-pl2" targetConnections="id-cm-2 id-cm-7 id-cm-23 id-cm-24" archimateElement="id-pl-2">
+        <bounds x="640" y="30" width="260" height="75"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-cm-3" source="id-n-pl2" target="id-n-pl3" archimateRelationship="id-rel-33"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-cm-8" source="id-n-pl2" target="id-n-gap3" archimateRelationship="id-rel-38"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-pl3" targetConnections="id-cm-3 id-cm-9 id-cm-25" archimateElement="id-pl-3">
+        <bounds x="960" y="30" width="250" height="75"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-gap1" targetConnections="id-cm-4" archimateElement="id-gap-1">
+        <bounds x="180" y="140" width="240" height="60"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-cm-5" source="id-n-gap1" target="id-n-pl1" archimateRelationship="id-rel-35"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-gap2" targetConnections="id-cm-6" archimateElement="id-gap-2">
+        <bounds x="490" y="140" width="250" height="60"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-cm-7" source="id-n-gap2" target="id-n-pl2" archimateRelationship="id-rel-37"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-gap3" targetConnections="id-cm-8" archimateElement="id-gap-3">
+        <bounds x="800" y="140" width="250" height="60"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-cm-9" source="id-n-gap3" target="id-n-pl3" archimateRelationship="id-rel-39"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-wp1" archimateElement="id-wp-1">
+        <bounds x="30" y="245" width="230" height="65"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-cm-10" source="id-n-wp1" target="id-n-wp2" archimateRelationship="id-rel-40"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-cm-16" source="id-n-wp1" target="id-n-del1" archimateRelationship="id-rel-46"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-wp2" targetConnections="id-cm-10" archimateElement="id-wp-2">
+        <bounds x="290" y="245" width="260" height="65"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-cm-11" source="id-n-wp2" target="id-n-wp3" archimateRelationship="id-rel-41"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-cm-12" source="id-n-wp2" target="id-n-wp4" archimateRelationship="id-rel-42"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-cm-17" source="id-n-wp2" target="id-n-del2" archimateRelationship="id-rel-47"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-cm-22" source="id-n-wp2" target="id-n-pl1" archimateRelationship="id-rel-52"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-wp3" targetConnections="id-cm-11" archimateElement="id-wp-3">
+        <bounds x="580" y="230" width="250" height="60"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-cm-13" source="id-n-wp3" target="id-n-wp5" archimateRelationship="id-rel-43"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-cm-18" source="id-n-wp3" target="id-n-del3" archimateRelationship="id-rel-48"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-cm-23" source="id-n-wp3" target="id-n-pl2" archimateRelationship="id-rel-53"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-wp4" targetConnections="id-cm-12" archimateElement="id-wp-4">
+        <bounds x="580" y="305" width="250" height="60"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-cm-14" source="id-n-wp4" target="id-n-wp5" archimateRelationship="id-rel-44"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-cm-19" source="id-n-wp4" target="id-n-del3" archimateRelationship="id-rel-49"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-cm-24" source="id-n-wp4" target="id-n-pl2" archimateRelationship="id-rel-54"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-wp5" targetConnections="id-cm-13 id-cm-14" archimateElement="id-wp-5">
+        <bounds x="860" y="245" width="230" height="65"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-cm-15" source="id-n-wp5" target="id-n-wp6" archimateRelationship="id-rel-45"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-cm-20" source="id-n-wp5" target="id-n-del4" archimateRelationship="id-rel-50"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-wp6" targetConnections="id-cm-15" archimateElement="id-wp-6">
+        <bounds x="1120" y="245" width="250" height="65"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-cm-21" source="id-n-wp6" target="id-n-del4" archimateRelationship="id-rel-51"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-cm-25" source="id-n-wp6" target="id-n-pl3" archimateRelationship="id-rel-55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-del1" targetConnections="id-cm-16" archimateElement="id-del-1">
+        <bounds x="30" y="405" width="240" height="60"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-del2" targetConnections="id-cm-17" archimateElement="id-del-2">
+        <bounds x="300" y="405" width="250" height="60"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-del3" targetConnections="id-cm-18 id-cm-19" archimateElement="id-del-3">
+        <bounds x="580" y="405" width="260" height="60"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-del4" targetConnections="id-cm-20 id-cm-21" archimateElement="id-del-4">
+        <bounds x="920" y="405" width="280" height="60"/>
+      </child>
+    </element>
+  </folder>
+  <purpose>Generado por generar_modelo_maestro.py. Une P1 (capas) y P2 (motivación y migración).</purpose>
+</archimate:model>

@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_P4" targetNamespace="https://srm.example.edu.gt/bpmn" exporter="Camunda Modeler" exporterVersion="5.54.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
+  <bpmn:collaboration id="Collaboration">
+    <bpmn:participant id="Pool_Proveedor" name="Proveedor" />
+    <bpmn:participant id="Pool_SRM" name="Organización / SRM" processRef="Process_P4_Emision_OC" />
+    <bpmn:messageFlow id="MessageFlow_EnviarOC" name="Orden de Compra firmada" sourceRef="Task_EnviarOC" targetRef="Pool_Proveedor" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_P4_Emision_OC" name="P4 - Emisión de Órdenes de Compra" isExecutable="true">
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="Lane_4" name="Bodega" />
+      <bpmn:lane id="Lane_3" name="Aprobador">
+        <bpmn:flowNodeRef>Task_AprobarOC</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Aprobada</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_FirmarOC</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_2" name="Sistema">
+        <bpmn:flowNodeRef>Inicio</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_GenerarOC</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_EvaluarDMN</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_RequiereAprob</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_EnviarOC</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Fin</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1" name="Comprador">
+        <bpmn:flowNodeRef>Task_AjustarOC</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Inicio" name="Adjudicación confirmada">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Task_GenerarOC" name="Generar borrador de OC">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="generar-borrador-oc" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:businessRuleTask id="Task_EvaluarDMN" name="Evaluar aprobación por monto">
+      <bpmn:extensionElements>
+        <zeebe:calledDecision decisionId="aprobacion_por_monto_srm" resultVariable="nivelAprobacion" />
+        <zeebe:ioMapping>
+          <zeebe:input source="=&#34;ORDEN_COMPRA&#34;" target="tipoDecision" />
+        </zeebe:ioMapping>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:incoming>Flow_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:businessRuleTask>
+    <bpmn:exclusiveGateway id="Gateway_RequiereAprob" name="¿Nivel de aprobación?" default="Flow_4">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_AprobarOC" name="Revisar y aprobar OC">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_Aprobada" name="¿OC aprobada?" default="Flow_7">
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_AjustarOC" name="Ajustar borrador de OC">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_9</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_FirmarOC" name="Firmar Orden de Compra">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_10</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_EnviarOC" name="Emitir y enviar OC al proveedor">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="enviar-oc-proveedor" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_11</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Fin" name="OC emitida">
+      <bpmn:incoming>Flow_11</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Inicio" targetRef="Task_GenerarOC" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_GenerarOC" targetRef="Task_EvaluarDMN" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Task_AjustarOC" targetRef="Task_EvaluarDMN" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Task_EvaluarDMN" targetRef="Gateway_RequiereAprob" />
+    <bpmn:sequenceFlow id="Flow_4" name="Nivel 2 / Nivel 3 / Revisión" sourceRef="Gateway_RequiereAprob" targetRef="Task_AprobarOC" />
+    <bpmn:sequenceFlow id="Flow_5" name="Nivel 1 (Automática)" sourceRef="Gateway_RequiereAprob" targetRef="Task_FirmarOC">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=nivelAprobacion = "NIVEL_1"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_AprobarOC" targetRef="Gateway_Aprobada" />
+    <bpmn:sequenceFlow id="Flow_7" name="Sí" sourceRef="Gateway_Aprobada" targetRef="Task_FirmarOC" />
+    <bpmn:sequenceFlow id="Flow_8" name="No (Observada)" sourceRef="Gateway_Aprobada" targetRef="Task_AjustarOC">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=aprobada = false</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Task_FirmarOC" targetRef="Task_EnviarOC" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Task_EnviarOC" targetRef="Fin" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram" name="P4 - Emisión de Órdenes de Compra">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collaboration">
+      <bpmndi:BPMNShape id="Pool_Proveedor_di" bpmnElement="Pool_Proveedor" isHorizontal="true">
+        <dc:Bounds x="155" y="82" width="1280" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pool_SRM_di" bpmnElement="Pool_SRM" isHorizontal="true">
+        <dc:Bounds x="155" y="200" width="1280" height="560" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_4_di" bpmnElement="Lane_4" isHorizontal="true">
+        <dc:Bounds x="185" y="620" width="1250" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_3_di" bpmnElement="Lane_3" isHorizontal="true">
+        <dc:Bounds x="185" y="480" width="1250" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true">
+        <dc:Bounds x="185" y="340" width="1250" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true">
+        <dc:Bounds x="185" y="200" width="1250" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Inicio_di" bpmnElement="Inicio">
+        <dc:Bounds x="242" y="392" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="229" y="428" width="63" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_GenerarOC_di" bpmnElement="Task_GenerarOC">
+        <dc:Bounds x="330" y="370" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_EvaluarDMN_di" bpmnElement="Task_EvaluarDMN">
+        <dc:Bounds x="500" y="370" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_RequiereAprob_di" bpmnElement="Gateway_RequiereAprob" isMarkerVisible="true">
+        <dc:Bounds x="675" y="385" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="670" y="435" width="61" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AprobarOC_di" bpmnElement="Task_AprobarOC">
+        <dc:Bounds x="640" y="510" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Aprobada_di" bpmnElement="Gateway_Aprobada" isMarkerVisible="true">
+        <dc:Bounds x="815" y="525" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="801" y="575" width="79" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AjustarOC_di" bpmnElement="Task_AjustarOC">
+        <dc:Bounds x="780" y="230" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_FirmarOC_di" bpmnElement="Task_FirmarOC">
+        <dc:Bounds x="930" y="510" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_EnviarOC_di" bpmnElement="Task_EnviarOC">
+        <dc:Bounds x="1100" y="370" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Fin_di" bpmnElement="Fin">
+        <dc:Bounds x="1292" y="392" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1282" y="428" width="56" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="278" y="410" />
+        <di:waypoint x="330" y="410" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="450" y="410" />
+        <di:waypoint x="500" y="410" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="620" y="410" />
+        <di:waypoint x="675" y="410" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
+        <di:waypoint x="700" y="435" />
+        <di:waypoint x="700" y="510" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="674" y="463" width="83" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5">
+        <di:waypoint x="725" y="410" />
+        <di:waypoint x="990" y="410" />
+        <di:waypoint x="990" y="510" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="866" y="385" width="63" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6">
+        <di:waypoint x="760" y="550" />
+        <di:waypoint x="815" y="550" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7">
+        <di:waypoint x="865" y="550" />
+        <di:waypoint x="930" y="550" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="892" y="525" width="11" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8">
+        <di:waypoint x="840" y="525" />
+        <di:waypoint x="840" y="310" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="800" y="435" width="79" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9">
+        <di:waypoint x="780" y="270" />
+        <di:waypoint x="560" y="270" />
+        <di:waypoint x="560" y="370" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10">
+        <di:waypoint x="1050" y="550" />
+        <di:waypoint x="1160" y="550" />
+        <di:waypoint x="1160" y="450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11">
+        <di:waypoint x="1220" y="410" />
+        <di:waypoint x="1292" y="410" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MessageFlow_EnviarOC_di" bpmnElement="MessageFlow_EnviarOC">
+        <di:waypoint x="1160" y="370" />
+        <di:waypoint x="1160" y="162" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1131" y="256" width="89" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

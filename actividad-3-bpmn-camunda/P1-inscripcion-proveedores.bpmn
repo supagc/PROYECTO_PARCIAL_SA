@@ -1,0 +1,642 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_Inscripcion" targetNamespace="https://srm.example.edu.gt/bpmn" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
+  <bpmn:error id="Error_AnalisisArchivos" name="Fallo del servicio de análisis" errorCode="FALLO_ANALISIS_ARCHIVOS"/>
+  <bpmn:message id="Message_Observacion" name="Observaciones del expediente"/>
+  <bpmn:message id="Message_5" name="Requisitos documentales"/>
+  <bpmn:message id="Message_4" name="Invitación"/>
+  <bpmn:message id="Message_3" name="Expediente o corrección"/>
+  <bpmn:message id="Message_2" name="Datos del proveedor"/>
+  <bpmn:message id="Message_1" name="Solicitud de autorregistro"/>
+  <bpmn:process id="Process_Inscripcion" name="Inscripción de proveedores" isExecutable="false">
+    <bpmn:documentation>Modelo descriptivo BPMN 2.0. La demostración de ejecución de la Actividad 3 se entrega con el proceso ejecutable y su evidencia por separado.</bpmn:documentation>
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="Lane_1" name="Comprador">
+        <bpmn:flowNodeRef>InicioInvitacion</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SolicitarInvitacion</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Invitar</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_2" name="Sistema">
+        <bpmn:flowNodeRef>Autorregistro</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>CrearRegistro</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Datos</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ValidarNIT</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>IdValido</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>CorreccionDatos</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>CatDocs</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SolicitarDocs</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Expediente</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Bifurcar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Requisitos</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Archivos</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Reunir</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ExpValido</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Versionar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PrepararRevision</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Observar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Reloj</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>RevisarVigencia</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ControlVigencia</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>FinVigencia</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>FalloArchivos</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EsperaReintento</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_3" name="Aprobador">
+        <bpmn:flowNodeRef>Revisar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Decision</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>MasNiveles</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Aprobar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Fin</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="InicioInvitacion" name="Alta por invitación">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="SolicitarInvitacion" name="Solicitar alta por invitación">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="Invitar" name="Crear ID y enviar invitación">
+      <bpmn:documentation>Sistema asigna ID interno inmutable y registra Invitado. El Comprador solicita el alta.</bpmn:documentation>
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:startEvent id="Autorregistro" name="Autorregistro">
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Def_Autorregistro" messageRef="Message_1"/>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="CrearRegistro" name="Crear ID interno único">
+      <bpmn:documentation>Crea llave primaria interna inmutable; el identificador fiscal no es la llave.</bpmn:documentation>
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:intermediateCatchEvent id="Datos" name="Datos recibidos">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:incoming>Flow_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Def_Datos" messageRef="Message_2"/>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:serviceTask id="ValidarNIT" name="Validar identificación fiscal">
+      <bpmn:documentation>Nacional: formato y dígito verificador de NIT. Extranjero: tipo, país emisor y número. El par país-identificador debe ser único; alertar si se repite.</bpmn:documentation>
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="IdValido" name="¿Identificación válida y única?">
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+      <bpmn:outgoing>Flow_9</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="CorreccionDatos" name="Alertar y pedir corrección">
+      <bpmn:incoming>Flow_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_10</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:serviceTask id="CatDocs" name="Resolver requisitos documentales">
+      <bpmn:documentation>Catálogo configurable por nacionalidad, tipo individual/jurídico y categoría. Registrar En registro y proteger cuentas bancarias mediante acceso restringido y enmascaramiento.</bpmn:documentation>
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_11</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sendTask id="SolicitarDocs" name="Solicitar documentos">
+      <bpmn:incoming>Flow_11</bpmn:incoming>
+      <bpmn:outgoing>Flow_12</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:intermediateCatchEvent id="Expediente" name="Expediente recibido">
+      <bpmn:incoming>Flow_12</bpmn:incoming>
+      <bpmn:incoming>Flow_29</bpmn:incoming>
+      <bpmn:outgoing>Flow_13</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Def_Expediente" messageRef="Message_3"/>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:parallelGateway id="Bifurcar">
+      <bpmn:incoming>Flow_13</bpmn:incoming>
+      <bpmn:outgoing>Flow_14</bpmn:outgoing>
+      <bpmn:outgoing>Flow_17</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:serviceTask id="Requisitos" name="Validar requisitos y vigencia">
+      <bpmn:documentation>Valida obligatoriedad, emisión y vencimiento de cada documento.</bpmn:documentation>
+      <bpmn:incoming>Flow_14</bpmn:incoming>
+      <bpmn:outgoing>Flow_15</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Archivos" name="Validar archivos y analizar malware">
+      <bpmn:documentation>Controles según tipo y tamaño configurados. Mantener fuera de revisión archivos inseguros.</bpmn:documentation>
+      <bpmn:incoming>Flow_17</bpmn:incoming>
+      <bpmn:incoming>Flow_ReintentarArchivos</bpmn:incoming>
+      <bpmn:outgoing>Flow_18</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:parallelGateway id="Reunir">
+      <bpmn:incoming>Flow_15</bpmn:incoming>
+      <bpmn:incoming>Flow_18</bpmn:incoming>
+      <bpmn:outgoing>Flow_16</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:exclusiveGateway id="ExpValido" name="¿Expediente válido?">
+      <bpmn:incoming>Flow_16</bpmn:incoming>
+      <bpmn:outgoing>Flow_19</bpmn:outgoing>
+      <bpmn:outgoing>Flow_20</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Versionar" name="Versionar y poner En revisión">
+      <bpmn:documentation>Bitácora de quién, cuándo, valor anterior y nuevo. Conservar versiones previas. Registrar estados por documento.</bpmn:documentation>
+      <bpmn:incoming>Flow_19</bpmn:incoming>
+      <bpmn:outgoing>Flow_21</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="PrepararRevision" name="Preparar niveles y separar funciones">
+      <bpmn:documentation>Asignar nivel activo según configuración. Impedir que el solicitante apruebe su alta. Inicializar el primer nivel en expedientes nuevos y avanzar al siguiente nivel pendiente cuando regresa la ruta «Sí». Aplicar la política del expediente a las correcciones.</bpmn:documentation>
+      <bpmn:incoming>Flow_21</bpmn:incoming>
+      <bpmn:incoming>Flow_26</bpmn:incoming>
+      <bpmn:outgoing>Flow_22</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Revisar" name="Revisar documentos del nivel">
+      <bpmn:documentation>Aceptar, observar o rechazar por documento. El rechazo exige comentario. Respetar segregación de funciones.</bpmn:documentation>
+      <bpmn:incoming>Flow_22</bpmn:incoming>
+      <bpmn:outgoing>Flow_23</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Decision" name="¿Qué resolvió el nivel?">
+      <bpmn:incoming>Flow_23</bpmn:incoming>
+      <bpmn:outgoing>Flow_24</bpmn:outgoing>
+      <bpmn:outgoing>Flow_25</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="MasNiveles" name="¿Queda otro nivel?">
+      <bpmn:incoming>Flow_24</bpmn:incoming>
+      <bpmn:outgoing>Flow_26</bpmn:outgoing>
+      <bpmn:outgoing>Flow_27</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Aprobar" name="Registrar Aprobado y notificar">
+      <bpmn:documentation>Publicar estado Aprobado y el ID interno para el filtro de elegibilidad de eventos y subastas.</bpmn:documentation>
+      <bpmn:incoming>Flow_27</bpmn:incoming>
+      <bpmn:outgoing>Flow_28</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Fin" name="Proveedor aprobado">
+      <bpmn:incoming>Flow_28</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sendTask id="Observar" name="Marcar Observado y notificar">
+      <bpmn:documentation>Incluir observaciones por documento y comentario de rechazo. Corregir y reenviar con el mismo ID.</bpmn:documentation>
+      <bpmn:incoming>Flow_20</bpmn:incoming>
+      <bpmn:incoming>Flow_25</bpmn:incoming>
+      <bpmn:outgoing>Flow_29</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:startEvent id="Reloj" name="Control periódico de vigencia">
+      <bpmn:outgoing>Flow_30</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="Def_Reloj">
+        <bpmn:timeCycle id="Time_Reloj">R/PT24H</bpmn:timeCycle>
+      </bpmn:timerEventDefinition>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="RevisarVigencia" name="Revisar documentos vigentes">
+      <bpmn:documentation>Evaluar proveedores existentes de forma independiente de la inscripción. Periodicidad diaria ilustrativa. El estado Bloqueado se gestiona por administración de proveedores fuera del alta.</bpmn:documentation>
+      <bpmn:incoming>Flow_30</bpmn:incoming>
+      <bpmn:outgoing>Flow_31</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="ControlVigencia" name="Alertar y aplicar suspensión">
+      <bpmn:documentation>Alertar al proveedor y la organización según anticipación configurable. Si vence un documento obligatorio, suspender automáticamente solo cuando la política está habilitada.</bpmn:documentation>
+      <bpmn:incoming>Flow_31</bpmn:incoming>
+      <bpmn:outgoing>Flow_32</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="FinVigencia" name="Control registrado">
+      <bpmn:incoming>Flow_32</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:boundaryEvent id="FalloArchivos" name="Fallo técnico" attachedToRef="Archivos">
+      <bpmn:documentation>Una indisponibilidad del analizador activa la espera y un reintento. El hallazgo de malware sigue la decisión del expediente.</bpmn:documentation>
+      <bpmn:outgoing>Flow_FalloArchivos</bpmn:outgoing>
+      <bpmn:errorEventDefinition id="ErrorEvent_AnalisisArchivos" errorRef="Error_AnalisisArchivos"/>
+    </bpmn:boundaryEvent>
+    <bpmn:intermediateCatchEvent id="EsperaReintento" name="Esperar reintento">
+      <bpmn:documentation>La espera de cinco minutos es un valor ilustrativo, ajustable a la política operativa.</bpmn:documentation>
+      <bpmn:incoming>Flow_FalloArchivos</bpmn:incoming>
+      <bpmn:outgoing>Flow_ReintentarArchivos</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="Timer_EsperaReintento">
+        <bpmn:timeDuration>PT5M</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="InicioInvitacion" targetRef="SolicitarInvitacion"/>
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="SolicitarInvitacion" targetRef="Invitar"/>
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Invitar" targetRef="Datos"/>
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Autorregistro" targetRef="CrearRegistro"/>
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="CrearRegistro" targetRef="Datos"/>
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Datos" targetRef="ValidarNIT"/>
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="ValidarNIT" targetRef="IdValido"/>
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="IdValido" targetRef="CatDocs" name="Sí"/>
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="IdValido" targetRef="CorreccionDatos" name="No"/>
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="CorreccionDatos" targetRef="Datos"/>
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="CatDocs" targetRef="SolicitarDocs"/>
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="SolicitarDocs" targetRef="Expediente"/>
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="Expediente" targetRef="Bifurcar"/>
+    <bpmn:sequenceFlow id="Flow_14" sourceRef="Bifurcar" targetRef="Requisitos"/>
+    <bpmn:sequenceFlow id="Flow_15" sourceRef="Requisitos" targetRef="Reunir"/>
+    <bpmn:sequenceFlow id="Flow_16" sourceRef="Reunir" targetRef="ExpValido"/>
+    <bpmn:sequenceFlow id="Flow_17" sourceRef="Bifurcar" targetRef="Archivos"/>
+    <bpmn:sequenceFlow id="Flow_18" sourceRef="Archivos" targetRef="Reunir"/>
+    <bpmn:sequenceFlow id="Flow_19" sourceRef="ExpValido" targetRef="Versionar" name="Sí"/>
+    <bpmn:sequenceFlow id="Flow_20" sourceRef="ExpValido" targetRef="Observar" name="No"/>
+    <bpmn:sequenceFlow id="Flow_21" sourceRef="Versionar" targetRef="PrepararRevision"/>
+    <bpmn:sequenceFlow id="Flow_22" sourceRef="PrepararRevision" targetRef="Revisar"/>
+    <bpmn:sequenceFlow id="Flow_23" sourceRef="Revisar" targetRef="Decision"/>
+    <bpmn:sequenceFlow id="Flow_24" sourceRef="Decision" targetRef="MasNiveles" name="Acepta"/>
+    <bpmn:sequenceFlow id="Flow_25" sourceRef="Decision" targetRef="Observar" name="Observa o rechaza"/>
+    <bpmn:sequenceFlow id="Flow_26" sourceRef="MasNiveles" targetRef="PrepararRevision" name="Sí"/>
+    <bpmn:sequenceFlow id="Flow_27" sourceRef="MasNiveles" targetRef="Aprobar" name="No"/>
+    <bpmn:sequenceFlow id="Flow_28" sourceRef="Aprobar" targetRef="Fin"/>
+    <bpmn:sequenceFlow id="Flow_29" sourceRef="Observar" targetRef="Expediente"/>
+    <bpmn:sequenceFlow id="Flow_30" sourceRef="Reloj" targetRef="RevisarVigencia"/>
+    <bpmn:sequenceFlow id="Flow_31" sourceRef="RevisarVigencia" targetRef="ControlVigencia"/>
+    <bpmn:sequenceFlow id="Flow_32" sourceRef="ControlVigencia" targetRef="FinVigencia"/>
+    <bpmn:sequenceFlow id="Flow_FalloArchivos" sourceRef="FalloArchivos" targetRef="EsperaReintento"/>
+    <bpmn:sequenceFlow id="Flow_ReintentarArchivos" sourceRef="EsperaReintento" targetRef="Archivos"/>
+    <bpmn:textAnnotation id="Note_1">
+      <bpmn:text>Proveedor conserva el mismo ID durante el reproceso.
+El historial incluye autor, fecha y estado de cada documento.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_1" sourceRef="Versionar" targetRef="Note_1" associationDirection="None"/>
+  </bpmn:process>
+  <bpmn:collaboration id="Collaboration">
+    <bpmn:participant id="Pool_SRM" name="Organización / SRM" processRef="Process_Inscripcion"/>
+    <bpmn:participant id="Pool_Proveedor" name="Proveedor"/>
+    <bpmn:messageFlow id="MessageFlow_1" name="Solicitud de autorregistro" sourceRef="Pool_Proveedor" targetRef="Autorregistro" messageRef="Message_1"/>
+    <bpmn:messageFlow id="MessageFlow_2" name="Invitación" sourceRef="Invitar" targetRef="Pool_Proveedor" messageRef="Message_4"/>
+    <bpmn:messageFlow id="MessageFlow_3" name="Datos del proveedor" sourceRef="Pool_Proveedor" targetRef="Datos" messageRef="Message_2"/>
+    <bpmn:messageFlow id="MessageFlow_4" name="Requisitos documentales" sourceRef="SolicitarDocs" targetRef="Pool_Proveedor" messageRef="Message_5"/>
+    <bpmn:messageFlow id="MessageFlow_5" name="Expediente o corrección" sourceRef="Pool_Proveedor" targetRef="Expediente" messageRef="Message_3"/>
+    <bpmn:messageFlow id="MessageFlow_Observacion" name="Observaciones del expediente" sourceRef="Observar" targetRef="Pool_Proveedor" messageRef="Message_Observacion"/>
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="Diagram" name="Inscripción de proveedores">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collaboration">
+      <bpmndi:BPMNShape id="Pool_Proveedor_di" bpmnElement="Pool_Proveedor" isHorizontal="true">
+        <dc:Bounds x="45" y="32" width="2480" height="72"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pool_SRM_di" bpmnElement="Pool_SRM" isHorizontal="true">
+        <dc:Bounds x="45" y="145" width="2480" height="742"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true">
+        <dc:Bounds x="75" y="145" width="2450" height="137"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true">
+        <dc:Bounds x="75" y="282" width="2450" height="425"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_3_di" bpmnElement="Lane_3" isHorizontal="true">
+        <dc:Bounds x="75" y="707" width="2450" height="180"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="InicioInvitacion_di" bpmnElement="InicioInvitacion">
+        <dc:Bounds x="127.0" y="189.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="77" y="230.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SolicitarInvitacion_di" bpmnElement="SolicitarInvitacion">
+        <dc:Bounds x="211.0" y="173.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Invitar_di" bpmnElement="Invitar">
+        <dc:Bounds x="411.0" y="173.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Autorregistro_di" bpmnElement="Autorregistro">
+        <dc:Bounds x="127.0" y="332.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="77" y="373.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CrearRegistro_di" bpmnElement="CrearRegistro">
+        <dc:Bounds x="211.0" y="316.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Datos_di" bpmnElement="Datos">
+        <dc:Bounds x="632.0" y="332.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="582" y="373.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ValidarNIT_di" bpmnElement="ValidarNIT">
+        <dc:Bounds x="736.0" y="316.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="IdValido_di" bpmnElement="IdValido">
+        <dc:Bounds x="925.0" y="325.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="882" y="380.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CorreccionDatos_di" bpmnElement="CorreccionDatos">
+        <dc:Bounds x="736.0" y="441.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CatDocs_di" bpmnElement="CatDocs">
+        <dc:Bounds x="1036.0" y="316.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SolicitarDocs_di" bpmnElement="SolicitarDocs">
+        <dc:Bounds x="1216.0" y="316.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Expediente_di" bpmnElement="Expediente">
+        <dc:Bounds x="1417.0" y="332.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1367" y="373.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Bifurcar_di" bpmnElement="Bifurcar">
+        <dc:Bounds x="1510.0" y="325.0" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Requisitos_di" bpmnElement="Requisitos">
+        <dc:Bounds x="1631.0" y="316.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Archivos_di" bpmnElement="Archivos">
+        <dc:Bounds x="1631.0" y="430.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Reunir_di" bpmnElement="Reunir">
+        <dc:Bounds x="1835.0" y="325.0" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ExpValido_di" bpmnElement="ExpValido">
+        <dc:Bounds x="1965.0" y="325.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1922" y="380.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Versionar_di" bpmnElement="Versionar">
+        <dc:Bounds x="2101.0" y="316.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PrepararRevision_di" bpmnElement="PrepararRevision">
+        <dc:Bounds x="2101.0" y="456.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Revisar_di" bpmnElement="Revisar">
+        <dc:Bounds x="2101.0" y="729.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Decision_di" bpmnElement="Decision">
+        <dc:Bounds x="1935.0" y="738.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1892" y="793.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="MasNiveles_di" bpmnElement="MasNiveles">
+        <dc:Bounds x="1720.0" y="738.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1677" y="793.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Aprobar_di" bpmnElement="Aprobar">
+        <dc:Bounds x="1456.0" y="729.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Fin_di" bpmnElement="Fin">
+        <dc:Bounds x="1357.0" y="745.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1307" y="786.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Observar_di" bpmnElement="Observar">
+        <dc:Bounds x="1141.0" y="456.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Reloj_di" bpmnElement="Reloj">
+        <dc:Bounds x="127.0" y="592.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="77" y="633.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="RevisarVigencia_di" bpmnElement="RevisarVigencia">
+        <dc:Bounds x="276.0" y="576.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ControlVigencia_di" bpmnElement="ControlVigencia">
+        <dc:Bounds x="496.0" y="576.0" width="148" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FinVigencia_di" bpmnElement="FinVigencia">
+        <dc:Bounds x="737.0" y="592.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="687" y="633.0" width="136" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="163.0" y="207.0"/>
+        <di:waypoint x="211.0" y="207.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="359.0" y="207.0"/>
+        <di:waypoint x="411.0" y="207.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="485.0" y="241.0"/>
+        <di:waypoint x="485" y="269"/>
+        <di:waypoint x="650" y="269"/>
+        <di:waypoint x="650.0" y="332.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
+        <di:waypoint x="163.0" y="350.0"/>
+        <di:waypoint x="211.0" y="350.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5">
+        <di:waypoint x="359.0" y="350.0"/>
+        <di:waypoint x="632.0" y="350.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6">
+        <di:waypoint x="668.0" y="350.0"/>
+        <di:waypoint x="736.0" y="350.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7">
+        <di:waypoint x="884.0" y="350.0"/>
+        <di:waypoint x="925.0" y="350.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8">
+        <di:waypoint x="975.0" y="350.0"/>
+        <di:waypoint x="1036.0" y="350.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="953.5" y="328.0" width="104" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9">
+        <di:waypoint x="950.0" y="375.0"/>
+        <di:waypoint x="950" y="429"/>
+        <di:waypoint x="810" y="429"/>
+        <di:waypoint x="810.0" y="441.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="909" y="406" width="34" height="18"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10">
+        <di:waypoint x="736.0" y="475.0"/>
+        <di:waypoint x="650" y="475"/>
+        <di:waypoint x="650.0" y="368.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11">
+        <di:waypoint x="1184.0" y="350.0"/>
+        <di:waypoint x="1216.0" y="350.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12_di" bpmnElement="Flow_12">
+        <di:waypoint x="1364.0" y="350.0"/>
+        <di:waypoint x="1417.0" y="350.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13_di" bpmnElement="Flow_13">
+        <di:waypoint x="1453.0" y="350.0"/>
+        <di:waypoint x="1510.0" y="350.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_14_di" bpmnElement="Flow_14">
+        <di:waypoint x="1560.0" y="350.0"/>
+        <di:waypoint x="1631.0" y="350.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_15_di" bpmnElement="Flow_15">
+        <di:waypoint x="1779.0" y="350.0"/>
+        <di:waypoint x="1835.0" y="350.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_16_di" bpmnElement="Flow_16">
+        <di:waypoint x="1885.0" y="350.0"/>
+        <di:waypoint x="1965.0" y="350.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_17_di" bpmnElement="Flow_17">
+        <di:waypoint x="1535.0" y="375.0"/>
+        <di:waypoint x="1535" y="464"/>
+        <di:waypoint x="1631.0" y="464.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_18_di" bpmnElement="Flow_18">
+        <di:waypoint x="1779.0" y="464.0"/>
+        <di:waypoint x="1860" y="464"/>
+        <di:waypoint x="1860.0" y="375.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_19_di" bpmnElement="Flow_19">
+        <di:waypoint x="2015.0" y="350.0"/>
+        <di:waypoint x="2101.0" y="350.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2006.0" y="328.0" width="104" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_20_di" bpmnElement="Flow_20">
+        <di:waypoint x="1990.0" y="375.0"/>
+        <di:waypoint x="1990" y="560"/>
+        <di:waypoint x="1070" y="560"/>
+        <di:waypoint x="1070" y="490"/>
+        <di:waypoint x="1141.0" y="490.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1945" y="535" width="32" height="18"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_21_di" bpmnElement="Flow_21">
+        <di:waypoint x="2175.0" y="384.0"/>
+        <di:waypoint x="2175.0" y="456.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_22_di" bpmnElement="Flow_22">
+        <di:waypoint x="2175.0" y="524.0"/>
+        <di:waypoint x="2175.0" y="729.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_23_di" bpmnElement="Flow_23">
+        <di:waypoint x="2101.0" y="763.0"/>
+        <di:waypoint x="1985.0" y="763.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_24_di" bpmnElement="Flow_24">
+        <di:waypoint x="1935.0" y="763.0"/>
+        <di:waypoint x="1770.0" y="763.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1800.5" y="741.0" width="104" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_25_di" bpmnElement="Flow_25">
+        <di:waypoint x="1960.0" y="738.0"/>
+        <di:waypoint x="1960" y="712"/>
+        <di:waypoint x="1085" y="712"/>
+        <di:waypoint x="1085" y="490"/>
+        <di:waypoint x="1141.0" y="490.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1420" y="691" width="133" height="19"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_26_di" bpmnElement="Flow_26">
+        <di:waypoint x="1745.0" y="738.0"/>
+        <di:waypoint x="1745" y="730"/>
+        <di:waypoint x="2370" y="730"/>
+        <di:waypoint x="2370" y="490"/>
+        <di:waypoint x="2249.0" y="490.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2259" y="708" width="35" height="19"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_27_di" bpmnElement="Flow_27">
+        <di:waypoint x="1720.0" y="763.0"/>
+        <di:waypoint x="1604.0" y="763.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1610.0" y="741.0" width="104" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_28_di" bpmnElement="Flow_28">
+        <di:waypoint x="1456.0" y="763.0"/>
+        <di:waypoint x="1393.0" y="763.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_29_di" bpmnElement="Flow_29">
+        <di:waypoint x="1289.0" y="490.0"/>
+        <di:waypoint x="1435" y="490"/>
+        <di:waypoint x="1435.0" y="368.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_30_di" bpmnElement="Flow_30">
+        <di:waypoint x="163.0" y="610.0"/>
+        <di:waypoint x="276.0" y="610.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_31_di" bpmnElement="Flow_31">
+        <di:waypoint x="424.0" y="610.0"/>
+        <di:waypoint x="496.0" y="610.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_32_di" bpmnElement="Flow_32">
+        <di:waypoint x="644.0" y="610.0"/>
+        <di:waypoint x="737.0" y="610.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MessageFlow_1_di" bpmnElement="MessageFlow_1">
+        <di:waypoint x="195" y="104"/>
+        <di:waypoint x="195" y="310"/>
+        <di:waypoint x="145" y="310"/>
+        <di:waypoint x="145.0" y="332.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="205" y="110" width="145" height="32"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MessageFlow_2_di" bpmnElement="MessageFlow_2">
+        <di:waypoint x="485.0" y="173.0"/>
+        <di:waypoint x="485" y="104"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="492" y="108" width="130" height="33"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MessageFlow_3_di" bpmnElement="MessageFlow_3">
+        <di:waypoint x="650" y="104"/>
+        <di:waypoint x="650.0" y="332.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="657" y="108" width="130" height="33"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MessageFlow_4_di" bpmnElement="MessageFlow_4">
+        <di:waypoint x="1290.0" y="316.0"/>
+        <di:waypoint x="1290" y="104"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1297" y="108" width="130" height="33"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MessageFlow_5_di" bpmnElement="MessageFlow_5">
+        <di:waypoint x="1435" y="104"/>
+        <di:waypoint x="1435.0" y="332.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1442" y="108" width="130" height="33"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Note_1_di" bpmnElement="Note_1">
+        <dc:Bounds x="2300" y="292" width="175" height="98"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Association_1_di" bpmnElement="Association_1">
+        <di:waypoint x="2249.0" y="350.0"/>
+        <di:waypoint x="2274.5" y="350.0"/>
+        <di:waypoint x="2274.5" y="341.0"/>
+        <di:waypoint x="2300" y="341.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MessageFlow_Observacion_di" bpmnElement="MessageFlow_Observacion">
+        <di:waypoint x="1215" y="456"/>
+        <di:waypoint x="1215" y="431"/>
+        <di:waypoint x="1200" y="431"/>
+        <di:waypoint x="1200" y="104"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1060" y="125" width="137" height="24"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="FalloArchivos_di" bpmnElement="FalloArchivos">
+        <dc:Bounds x="1687" y="480" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1732" y="503" width="126" height="22"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EsperaReintento_di" bpmnElement="EsperaReintento">
+        <dc:Bounds x="1537" y="518" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1492" y="568" width="126" height="22"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_FalloArchivos_di" bpmnElement="Flow_FalloArchivos">
+        <di:waypoint x="1705" y="516"/>
+        <di:waypoint x="1705" y="536"/>
+        <di:waypoint x="1573" y="536"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ReintentarArchivos_di" bpmnElement="Flow_ReintentarArchivos">
+        <di:waypoint x="1555" y="518"/>
+        <di:waypoint x="1555" y="510"/>
+        <di:waypoint x="1650" y="510"/>
+        <di:waypoint x="1650" y="498"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
