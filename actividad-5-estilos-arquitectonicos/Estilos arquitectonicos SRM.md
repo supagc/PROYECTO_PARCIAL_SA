@@ -259,11 +259,3 @@ El despliegue independiente facilita la evolución de los componentes, pero las 
 La alternativa presenta un mayor costo inicial y operativo, asociado a la administración de servicios, mensajería, monitoreo y recuperación distribuida. Para reducir el riesgo se propone una implantación por etapas, priorizando los servicios que intervienen en la cotización y manteniendo la cobertura final de los ocho módulos. El plan de salida debe incluir la exportación coordinada de los datos y documentos en formatos abiertos, la preservación de identificadores y relaciones, y el borrado certificado posterior (RNF-15). Los modelos de despliegue que se ofrezcan deberán evaluarse y cotizarse por separado (RNF-16).
 
 Si la evaluación económica y operativa determina que la complejidad de los microservicios no resulta sostenible, la arquitectura hexagonal con despliegue único constituye una alternativa razonable. Permite conservar la independencia de las reglas de negocio respecto a la infraestructura y facilita una separación posterior de componentes, aunque no proporciona por sí sola el escalado independiente de los módulos. La selección definitiva deberá sustentarse en la capacidad operativa, las pruebas de rendimiento y el cumplimiento de los requisitos del RFP.
-
-## Documentos de referencia
-
-- Enunciado del Proyecto Software Asistido por IA – Fase 1: Plataforma SRM, Actividad 5.
-- RFP – Plataforma de Gestión de Relaciones con Proveedores (SRM), especialmente RF-01, RF-04, RF-05, RF-08 y secciones 13 y 14.
-- Arquitectura 4+1 de la plataforma SRM, Actividad 4: vistas de desarrollo, procesos, física y escenarios.
-- Glosario común y planificación del proyecto.
-- Diagramas definitivos de componentes de la Actividad 5, archivo `Estilos arquitectonicos.drawio`.
