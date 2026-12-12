@@ -1,0 +1,104 @@
+@startuml 01-monolitica-secuencia
+
+hide footbox
+autonumber
+
+skinparam ArrowColor #1B4F72
+skinparam defaultFontColor #1C2833
+skinparam sequence {
+  ArrowColor #1B4F72
+  LifeLineBorderColor #1B4F72
+  LifeLineBackgroundColor #F8FBFD
+  ParticipantBorderColor #1B4F72
+  ParticipantBackgroundColor #E8F1FA
+  ParticipantFontColor #1C2833
+  ActorBorderColor #1B4F72
+  ActorBackgroundColor #E8F1FA
+  GroupBorderColor #1B4F72
+  GroupBackgroundColor #FFFFFF
+  BoxBorderColor #7F8C8D
+  BoxBackgroundColor #F8F9F9
+}
+skinparam database {
+  BackgroundColor #FEF9E7
+  BorderColor #B7950B
+}
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+title Plataforma SRM · Estilo monolítico\nSecuencia: nueva versión de cotización antes del cierre
+
+actor "Proveedor" as Prov
+participant "Interfaz web\n(React + Vite)" as UI #F4F6F7
+participant "Proxy inverso\n(Nginx)" as Proxy #EAFAF1
+
+box "Aplicación SRM (NestJS) · una sola unidad de despliegue"
+  participant "Gestión de\neventos" as Eventos
+  participant "Autenticación\ny acceso" as Auth
+  participant "Portal de\nproveedores" as Portal
+  participant "Gestión de\ndocumentos" as Docs
+  participant "Repositorios y\nacceso a documentos" as Repos
+end box
+
+participant "Sesiones\n(ElastiCache)" as Ses #EAFAF1
+database "PostgreSQL\nBD principal" as BD
+database "Amazon S3" as S3
+participant "SIEM" as SIEM #F4F6F7
+
+Prov -> UI : registrar nueva versión\n(precios y archivos)
+UI -> Proxy : HTTPS
+Proxy -> Eventos : registrarVersión(evento, precios, archivos)
+activate Eventos
+
+Eventos -> Auth : validar sesión y permisos
+activate Auth
+Auth -> Ses : consultar sesión
+Ses --> Auth : sesión vigente
+Auth --> Eventos : proveedor autenticado y autorizado
+deactivate Auth
+
+alt sesión inválida o sin permiso
+  Eventos --> Proxy : rechazo: no autorizado
+else autenticado y autorizado
+  Eventos -> Portal : consultar estado del proveedor
+  Portal --> Eventos : proveedor aprobado
+  Eventos -> Repos : leer evento y habilitación
+  Repos -> BD : consultar estado, invitación y cierre
+  BD --> Repos : evento y habilitación
+  Repos --> Eventos : evento abierto, proveedor habilitado
+  Eventos -> Eventos : hora oficial del servidor (t1)
+
+  alt proveedor no habilitado, evento no abierto o t1 ≥ cierre
+    Eventos --> Proxy : rechazo: no se registra
+  else habilitado, abierto y t1 < cierre
+    Eventos -> Docs : almacenar archivos de la cotización
+    Docs -> Repos : guardar archivos
+    Repos -> S3 : guardar archivos
+    S3 --> Repos : almacenados
+    Repos --> Docs : referencias y hash
+    Docs --> Eventos : referencias y hash
+
+    Eventos -> Eventos : hora oficial del servidor (t2)
+    Eventos -> Repos : registrarVersión(t2)
+    Repos -> BD : iniciar transacción
+    Repos -> BD : verificar t2 < cierre e insertar\nversión n+1 (conserva las anteriores)
+
+    alt t2 < cierre
+      BD --> Repos : versión n+1 confirmada
+      Repos --> Eventos : versión registrada
+      Eventos --> Proxy : acuse de recibo\n(versión, sello de tiempo, hash)
+    else t2 ≥ cierre
+      BD --> Repos : versión no insertada\n(deshacer transacción)
+      Repos --> Eventos : rechazada: evento cerrado
+      Eventos -> Docs : descartar archivos
+      Eventos --> Proxy : rechazo: evento cerrado
+    end
+  end
+end
+
+Eventos ->> SIEM : bitácora de auditoría\n(usuario, hora, resultado; sin contenido de la oferta)
+deactivate Eventos
+Proxy --> UI : respuesta
+UI --> Prov : acuse de recibo o rechazo
+
+@enduml
