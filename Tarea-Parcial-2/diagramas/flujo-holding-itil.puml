@@ -1,0 +1,67 @@
+@startuml
+!pragma layout smetana
+!include ../../Tarea-Parcial-1/common.puml
+
+title Flujo de Gestión de Servicios ITIL — Holding Group (Escalamientos entre Empresas y Terceros)
+
+skinparam swimlane {
+  BorderColor #1B4F72
+  BorderThickness 2
+  TitleBackgroundColor #D4E6F1
+  TitleFontColor #154360
+  TitleFontStyle bold
+}
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #1B4F72
+  FontColor #1C2833
+  DiamondBackgroundColor #FEF9E7
+  DiamondBorderColor #B7950B
+}
+
+|#F4F6F7|Proveedores Comerciales\n(Externo)|
+start
+:Reporta incidente o duda\nen Portal SRM (ej. cierre\nde licitación / acceso);
+
+|#EBF5FB|Empresa de Negocio, S.A.\n(Consumidor / Dueño Funcional)|
+:Registra solicitud, incidente\no necesidad de cambio (RFC)\n(Compras, Bodega, Finanzas);
+
+|#D4E6F1|Empresa Tecnológica, S.A.\n(Mesa de Servicio N1)|
+:Registra ticket en «Casos ITIL»\n(CAS-xxx), clasifica y prioriza\n(RNF-08 / RNF-11);
+:Consulta «Vista impacto CMS»\ny «Conocimiento SKMS» (KB-xxx);
+
+if (¿Resuelve en N1?) then (Sí)
+  :Aplica procedimiento o\nsolución temporal (KB-xxx);
+else (No — Escalamiento interno)
+  |#D6EAF8|Empresa Tecnológica, S.A.\n(N2/N3 Operaciones y Prácticas ITIL)|
+  if (¿Tipo de caso?) then (Incidente / Problema)
+    :Diagnostica CI afectado y\ndependencias en CMDB;
+    if (¿Requiere tercero?) then (Sí)
+      |#FEF9E7|Terceros / Sistemas Externos\n(Escalamiento Externo)|
+      :Escala según componente:\n• AWS / Nube (EKS, RDS, S3)\n• ERP Financiero (INT-04)\n• SAT NIT/FEL (INT-08)\n• Google / Entra ID (INT-01/02)\n• SIEM (INT-07) / Proveedor SRM;
+      :Atiende y entrega solución\no diagnóstico al N2/N3;
+      |#D6EAF8|Empresa Tecnológica, S.A.\n(N2/N3 Operaciones y Prácticas ITIL)|
+    else (No)
+    endif
+    :Restaura servicio (RTO ≤ [4 h])\n[Si es crítico: abre Problema CAS-xxx\npara causa raíz (RCA)];
+  else (Cambio / RFC)
+    :Evalúa impacto y plan de reversión;\nAprobación CAB (ventanas RNF-20\nfuera de eventos y subastas);
+    :Ejecuta cambio (ej. INT-04 ERP)\ny actualiza versión de CI en CMDB;
+    :Gestor de Configuración verifica\nCI y corre hoja «Validación»;
+  endif
+  :Actualiza artículo o lección\naprendida en «Conocimiento SKMS»;
+endif
+
+|#EBF5FB|Empresa de Negocio, S.A.\n(Consumidor / Dueño Funcional)|
+:Valida restauración o\nresultado del servicio;
+
+|#D4E6F1|Empresa Tecnológica, S.A.\n(Mesa de Servicio N1)|
+:Cierra ticket (CAS-xxx),\nregistra métricas SLA y\nexporta auditoría a SIEM;
+stop
+
+legend bottom
+  **Roles clave:** Empresa de Negocio, S.A. = Dueño funcional (consumidor) | Empresa Tecnológica, S.A. = Proveedor de TI y dueño técnico de los CI.
+  **Tiempos objetivo críticos (propuestos RFP):** Respuesta ≤ [30 min] · Resolución ≤ [4 h] · Disponibilidad ≥ [99,9 %] en cierres (RNF-08/09, RI-11).
+endlegend
+
+@enduml
