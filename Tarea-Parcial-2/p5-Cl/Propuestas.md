@@ -12,6 +12,8 @@
 | **7** | **Seguridad e identidad** | `Servicio Auth (JWT/SSO)`, `Certificado TLS`, `SIEM de la organización (INT-07)`, `MFA / TOTP` | Excelente para auditar cumplimiento normativo (**JM-104-2021**, `RNF-01` a `RNF-06`) y controles de acceso (`RBAC`). | Genera traslapes con *Componente de aplicación* (`Auth Service`) e *Interfaz* (`SIEM`, `Entra ID`). |
 | **8** | **Cliente / Punto de acceso** | `Navegador Web`, `Portal Proveedor`, `Portal Comprador` | Aparece en la parte superior de la vista física (`vista-fisica.jpg`) y ayuda a cerrar el recorrido extremo a extremo desde el usuario. | Aporta poco valor operativo para el equipo de TI (Empresa Tecnológica), ya que el navegador del usuario final no se gestiona ni se versiona en la CMDB. |
 
+---
+---
 
 
 
@@ -29,3 +31,14 @@
 | **8** | **publica / suscribe en** | `Componente` → `Broker / Caché` | `Svc Subastas` → `ElastiCache Redis (Pub/Sub)` | Captura con exactitud el flujo en tiempo real (`WebSocket` / `TCP:6379`) de las subastas (`RF-05`). | Muy de nicho: probablemente solo se use en 1 o 2 filas de la hoja `Relaciones CI`. |
 | **9** | **autentica con** | `Componente / Gateway` → `Servicio Auth / IdP` | `API Gateway` → `Auth Service (JWT)` | Hace explícito el control de seguridad y `SSO/MFA` (`RF-01`). | Puede cubrirse con `depende de` o `integra con` para mantener un diccionario más limpio. |
 | **10** | **respalda / replica en** | `BD / Almacenamiento` → `BD / Almacenamiento` | `RDS PostgreSQL (prod)` → `Respaldo / Réplica BI` | Muy útil para auditar `RNF-09` (`RTO/RPO`) y `RNF-10` (respaldos cifrados). | Solo aplica si separas explícitamente los trabajos de respaldo o réplicas como CI independientes. |
+
+---
+---
+## Gobierno KSMS 
+| Etapa de Gobierno | Rol Responsable | Empresa / Entidad | Responsabilidad Principal en la CMDB | Evidencia / Registro en el SKMS |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Solicitud del cambio** | Dueño funcional / Solicitante | Empresa de Negocio, S.A. | Plantear el requerimiento o necesidad de negocio (ej. cambio en contrato financiero `INT-04` o ajuste funcional) que origina una RFC. | Ticket o registro inicial en la hoja `Casos ITIL` (ej. `CAS-003`). |
+| **2. Aprobación del cambio** | **Gestor de Cambios / CAB** (y ECAB para emergencias) | Empresa Tecnológica, S.A. (con representante de Empresa de Negocio, S.A. para cambios normales/emergencia) | Evaluar el impacto y las dependencias en `Vista impacto CMS`, validar el plan de reversión y aprobar la ejecución fuera de ventanas de eventos y subastas (RNF-20). | Aprobación registrada en `Casos ITIL` (ej. `RFC-2026-019` en `CAS-003`). |
+| **3. Actualización del CI** | **Responsable Técnico del CI** (ej. DevOps / Integraciones) | Empresa Tecnológica, S.A. | Ejecutar el cambio aprobado en producción y actualizar el registro del elemento en la CMDB (nueva versión, estado y observaciones), conservando la trazabilidad antes/después. | Filas actualizadas en `Elementos CI`, `Relaciones CI` y `Vínculos CMS` (ej. `CI-015` de `v2.3.0` a `v2.4.0`). |
+| **4. Verificación post-cambio** | **Gestor de Configuración** | Empresa Tecnológica, S.A. | Auditar que la versión y el estado *Operativo* coincidan con la realidad, actualizar la fecha de verificación y ejecutar las pruebas de integridad referencial en la CMDB. | Cierre en `Casos ITIL` (ej. `CAS-004`) y hoja `Validación` con **0 IDs duplicados** y **0 referencias inexistentes**. |
+| **5. Escalamiento (desviaciones)** | Gestor de Cambios / Auditoría y Riesgos | Empresa Tecnológica, S.A. y Holding Group | Intervenir ante cambios no autorizados en producción o discrepancias críticas detectadas en incidentes o auditorías periódicas. | Escalamiento a Nivel 2 (Gestor de Cambios) o Auditoría y consulta / Riesgos (JM-104-2021, RNF-01). |
