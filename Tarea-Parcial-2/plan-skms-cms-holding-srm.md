@@ -94,8 +94,8 @@ Todo debe poder rastrearse hasta RF-01…RF-08, RNF e INT del RFP.
 - [ ] **P2:** Subir a `Tarea-Parcial-2/fuentes/` el RFP, el PDF de la Fase 1 y el material de Service Management.
 - [ ] **P2:** Agregar al glosario la sección «Holding Group» con el mapeo de la tabla del §1 y los roles de servicio (dueño del servicio, gestor de cambios, gestor de configuración, mesa de servicio, gestor de conocimiento).
 - [ ] **P2:** Crear el esqueleto del informe (portada, reparto, supuestos y secciones vacías por escenario).
-- [ ] **P1:** Proponer la **lista corta de servicios** (ID + nombre + capa), que va al pizarrón común porque todos la referencian. Ver el borrador en el §6.
-- [ ] **P3:** Proponer la lista de aplicaciones (ID + nombre).
+- [x] **P1:** Proponer la **lista corta de servicios** (ID + nombre + capa), que va al pizarrón común porque todos la referencian. Ver el borrador en el §6.
+- [x] **P3:** Proponer la lista de aplicaciones (ID + nombre).
 - [ ] **P5:** Proponer las clases de CI y el **diccionario de tipos de relación**. Ver el borrador en el §6.
 - [ ] **Todos:** Revisar y congelar las tres listas. Desde este punto, nadie renombra un ID sin avisar en el grupo.
 
@@ -104,16 +104,16 @@ Todo debe poder rastrearse hasta RF-01…RF-08, RNF e INT del RFP.
 **Por qué va primero:** la CMDB, el SKMS y los casos ITIL apuntan a `SER-` y `APP-`. Si estos cambian después, se rompen todos los vínculos.
 
 - **P1 — Catálogo de servicios (25 pts)**
-  - [ ] Llenar `Servicios` con **≥12 servicios, ≥3 por capa** (meta: 16–18), con las 15 columnas completas.
-  - [ ] Escribir para cada servicio una **métrica y un objetivo medibles**, más su ventana de medición. Ejemplos: disponibilidad mensual ≥ 99,5 % y ≥ 99,9 % en ventana de evento (RNF-08), RTO ≤ 4 h / RPO ≤ 1 h (RNF-09), P95 < 3 s (RNF-11) y deriva del reloj `[≤ 1 s]` (RNF-13, valor propuesto).
-  - [ ] Cubrir el ciclo completo P1→P6: alta de proveedor → evento → adjudicación → OC → recepción → conciliación de factura.
-  - [ ] Llenar `Dependencias servicios` (negocio → aplicación → datos → plataforma) con su justificación.
-  - [ ] Justificar los casos en que un servicio agrupa varios módulos (p. ej. RF-04 + RF-05 en «Recepción de ofertas y subastas»).
-- **P3 — Catálogo de aplicaciones (15 pts)**
-  - [ ] Llenar `Aplicaciones` con **≥6 registros** (meta: 9–10): SRM y aplicaciones internas y externas. Los **módulos RF no son aplicaciones**; van en la matriz.
-  - [ ] Registrar para cada una: propietario funcional (Empresa de Negocio), responsable técnico (Empresa Tecnológica o un tercero), estado, ambientes (prod / pruebas / capacitación, RNF-17), datos gestionados e interfaces (INT-xx).
-  - [ ] Llenar `Servicio aplicación`: una **matriz RF-01…RF-08 × servicio × aplicación** en la que cada módulo aparezca al menos una vez.
-  - [ ] Cruzar la matriz con `Trazabilidad.csv` de la Fase 1 para que no haya contradicciones.
+  - [x] Llenar `Servicios` con **≥12 servicios, ≥3 por capa** (meta: 16–18), con las 15 columnas completas.
+  - [x] Escribir para cada servicio una **métrica y un objetivo medibles**, más su ventana de medición. Ejemplos: disponibilidad mensual ≥ 99,5 % y ≥ 99,9 % en ventana de evento (RNF-08), RTO ≤ 4 h / RPO ≤ 1 h (RNF-09), P95 < 3 s (RNF-11) y deriva del reloj `[≤ 1 s]` (RNF-13, valor propuesto).
+  - [x] Cubrir el ciclo completo P1→P6: alta de proveedor → evento → adjudicación → OC → recepción → conciliación de factura.
+  - [x] Llenar `Dependencias servicios` (negocio → aplicación → datos → plataforma) con su justificación.
+  - [x] Justificar los casos en que un servicio agrupa varios módulos (p. ej. RF-04 + RF-05 en «Recepción de ofertas y subastas»).
+- **P3 — Catálogo de aplicaciones (15 pts)** · Completado en el [libro maestro](SKMS_CMS_Holding_SRM.xlsx). Incluye APP-001 a APP-010 y 47 vínculos con los códigos SER de P1. Se actualizaron los marcadores APP de P4. [Anexo IA de P3](anexo-ia/pakal-p3.md).
+  - [x] Llenar `Aplicaciones` con **≥6 registros** (meta: 9–10): SRM y aplicaciones internas y externas. Los **módulos RF no son aplicaciones**; van en la matriz.
+  - [x] Registrar para cada una: propietario funcional (Empresa de Negocio), responsable técnico (Empresa Tecnológica o un tercero), estado, ambientes (prod / pruebas / capacitación, RNF-17), datos gestionados e interfaces (INT-xx).
+  - [x] Llenar `Servicio aplicación`: una **matriz RF-01…RF-08 × servicio × aplicación** en la que cada módulo aparezca al menos una vez.
+  - [x] Cruzar la matriz con `Trazabilidad.csv` de la Fase 1 para que no haya contradicciones.
 - **P2:** [ ] Revisar que los nombres de servicios y aplicaciones coincidan con el glosario y con los carriles BPMN.
 
 ### Fase 2 — CMDB y CMS
@@ -158,7 +158,7 @@ Todo debe poder rastrearse hasta RF-01…RF-08, RNF e INT del RFP.
 
 ### Fase 5 — Integración, vista de 4 capas e informe
 
-- [ ] **P1:** Crear la **vista integrada de las 4 capas** (servicios de negocio → aplicación → datos → plataforma, con los CI clave). Conviene reutilizar el modelo de Archi de la Fase 1 y agregar los servicios `SER-`; exportar PNG y fuente.
+- [x] **P1:** Crear la **vista integrada de las 4 capas** (servicios de negocio → aplicación → datos → plataforma, con los CI clave). Conviene reutilizar el modelo de Archi de la Fase 1 y agregar los servicios `SER-`; exportar PNG y fuente. → Hecho con Graphviz en `p1-servicios/vista-4-capas.png` (se regenera desde el libro).
 - [ ] **P5:** Ejecutar la hoja `Validación` con todo el libro lleno y corregir los errores hasta dejar **0 duplicados y 0 referencias rotas**.
 - [ ] **P2:** Completar el **informe breve** con: reparto de responsabilidades (tabla del §2), supuestos (mapeo del holding, valores entre corchetes, pendientes), evidencia de los dos escenarios y la vista integrada.
 - [ ] **P2:** Reunir el anexo IA (`anexo-ia/*.md`) y armar el entregable final: Excel + vista + informe PDF.

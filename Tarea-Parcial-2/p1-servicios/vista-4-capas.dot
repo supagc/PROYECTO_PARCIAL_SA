@@ -1,0 +1,158 @@
+digraph Vista4Capas {
+rankdir=TB; newrank=true; compound=true; nodesep=0.25; ranksep=0.6;
+labelloc=t; fontsize=18; fontname="Helvetica";
+label="SRM · Holding Group — Vista integrada de las 4 capas (servicios SER, aplicaciones APP y CI clave)\nProveedor: Empresa Tecnológica, S.A. · Consumidor: Empresa de Negocio, S.A. · Generado por p1-servicios/generar_p1.py";
+node [fontname="Helvetica", fontsize=10]; edge [fontname="Helvetica", fontsize=8];
+subgraph cluster_0 { label="Arquitectura de negocio"; style="filled,rounded"; fillcolor="#FDEDEC"; color="#922B21"; fontsize=14;
+node [color="#922B21", fillcolor="#FDEDEC"];
+"SER-014" [label="SER-014\nHabilitación de proveedores (P1)", shape=box, style="rounded,filled,bold"];
+"SER-015" [label="SER-015\nAbastecimiento por eventos y adjudicación (P2+P3)", shape=box, style="rounded,filled,bold"];
+"SER-016" [label="SER-016\nEmisión de órdenes de compra (P4)", shape=box, style="rounded,filled,bold"];
+"SER-017" [label="SER-017\nRecepción en bodega (P5)", shape=box, style="rounded,filled,bold"];
+"SER-018" [label="SER-018\nConciliación de facturas (P6)", shape=box, style="rounded,filled,bold"];
+}
+subgraph cluster_1 { label="Arquitectura de aplicaciones"; style="filled,rounded"; fillcolor="#E8F1FA"; color="#1B4F72"; fontsize=14;
+node [color="#1B4F72", fillcolor="#E8F1FA"];
+"SER-009" [label="SER-009\nAutenticación y acceso (SSO/MFA)", shape=box, style="rounded,filled,bold"];
+"SER-010" [label="SER-010\nRecepción de ofertas y subastas", shape=box, style="rounded,filled,bold"];
+"SER-011" [label="SER-011\nIntercambio con el ERP", shape=box, style="rounded,filled,bold"];
+"SER-012" [label="SER-012\nValidación fiscal NIT/FEL", shape=box, style="rounded,filled,bold"];
+"SER-013" [label="SER-013\nNotificaciones (correo y SMS)", shape=box, style="rounded,filled,bold"];
+"APP-BI" [shape=component, style=filled, fillcolor=white, fontsize=9];
+"APP-BPM" [shape=component, style=filled, fillcolor=white, fontsize=9];
+"APP-ENTRA" [shape=component, style=filled, fillcolor=white, fontsize=9];
+"APP-ERP" [shape=component, style=filled, fillcolor=white, fontsize=9];
+"APP-FIRMA" [shape=component, style=filled, fillcolor=white, fontsize=9];
+"APP-GOOGLE" [shape=component, style=filled, fillcolor=white, fontsize=9];
+"APP-NOTIF" [shape=component, style=filled, fillcolor=white, fontsize=9];
+"APP-SAT" [shape=component, style=filled, fillcolor=white, fontsize=9];
+"APP-SIEM" [shape=component, style=filled, fillcolor=white, fontsize=9];
+"CI-API-GW" [shape=box3d, style=filled, fillcolor=white, fontsize=9];
+"CI-INT-BPM" [shape=box3d, style=filled, fillcolor=white, fontsize=9];
+"CI-INT-ENTRA" [shape=box3d, style=filled, fillcolor=white, fontsize=9];
+"CI-INT-ERP" [shape=box3d, style=filled, fillcolor=white, fontsize=9];
+"CI-INT-FIRMA" [shape=box3d, style=filled, fillcolor=white, fontsize=9];
+"CI-INT-GOOGLE" [shape=box3d, style=filled, fillcolor=white, fontsize=9];
+"CI-INT-NOTIF" [shape=box3d, style=filled, fillcolor=white, fontsize=9];
+"CI-INT-SAT" [shape=box3d, style=filled, fillcolor=white, fontsize=9];
+"CI-PORTAL" [shape=box3d, style=filled, fillcolor=white, fontsize=9];
+"CI-SVC-AUTH" [shape=box3d, style=filled, fillcolor=white, fontsize=9];
+"CI-SVC-CAT" [shape=box3d, style=filled, fillcolor=white, fontsize=9];
+"CI-SVC-DOC" [shape=box3d, style=filled, fillcolor=white, fontsize=9];
+"CI-SVC-EVT" [shape=box3d, style=filled, fillcolor=white, fontsize=9];
+"CI-SVC-INV" [shape=box3d, style=filled, fillcolor=white, fontsize=9];
+"CI-SVC-PROV" [shape=box3d, style=filled, fillcolor=white, fontsize=9];
+"CI-SVC-REP" [shape=box3d, style=filled, fillcolor=white, fontsize=9];
+"CI-SVC-SUB" [shape=box3d, style=filled, fillcolor=white, fontsize=9];
+}
+subgraph cluster_2 { label="Arquitectura de datos"; style="filled,rounded"; fillcolor="#FEF9E7"; color="#B7950B"; fontsize=14;
+node [color="#B7950B", fillcolor="#FEF9E7"];
+"SER-005" [label="SER-005\nDatos maestros de proveedores", shape=box, style="rounded,filled,bold"];
+"SER-006" [label="SER-006\nCatálogo de categorías", shape=box, style="rounded,filled,bold"];
+"SER-007" [label="SER-007\nCustodia documental e hilo documental", shape=box, style="rounded,filled,bold"];
+"SER-008" [label="SER-008\nReportería y exportación de datos a BI", shape=box, style="rounded,filled,bold"];
+"CI-JOB-BKP" [shape=box3d, style=filled, fillcolor=white, fontsize=9];
+"CI-RDS-PROD" [shape=box3d, style=filled, fillcolor=white, fontsize=9];
+"CI-RDS-RO" [shape=box3d, style=filled, fillcolor=white, fontsize=9];
+"CI-S3" [shape=box3d, style=filled, fillcolor=white, fontsize=9];
+}
+subgraph cluster_3 { label="Plataforma tecnológica"; style="filled,rounded"; fillcolor="#EAFAF1"; color="#1E8449"; fontsize=14;
+node [color="#1E8449", fillcolor="#EAFAF1"];
+"SER-001" [label="SER-001\nDisponibilidad de la Plataforma SRM", shape=box, style="rounded,filled,bold"];
+"SER-002" [label="SER-002\nRespaldo y restauración", shape=box, style="rounded,filled,bold"];
+"SER-003" [label="SER-003\nSincronización horaria (NTP)", shape=box, style="rounded,filled,bold"];
+"SER-004" [label="SER-004\nMonitoreo y bitácora de seguridad", shape=box, style="rounded,filled,bold"];
+"CI-ALB" [shape=box3d, style=filled, fillcolor=white, fontsize=9];
+"CI-BROKER" [shape=box3d, style=filled, fillcolor=white, fontsize=9];
+"CI-EKS" [shape=box3d, style=filled, fillcolor=white, fontsize=9];
+"CI-EXP-SIEM" [shape=box3d, style=filled, fillcolor=white, fontsize=9];
+"CI-NTP" [shape=box3d, style=filled, fillcolor=white, fontsize=9];
+}
+node [style=invis, shape=point, width=0]; r0 -> r1 -> r2 -> r3 -> r4 -> r5 -> r6 -> r7 -> r8 [style=invis];
+{rank=same; r0; "SER-014"; "SER-015"; "SER-016"; "SER-017"; "SER-018"}
+{rank=same; r1; "SER-009"; "SER-010"; "SER-011"; "SER-012"; "SER-013"}
+{rank=same; r2; "CI-API-GW"; "CI-PORTAL"; "CI-SVC-AUTH"; "CI-SVC-CAT"; "CI-SVC-DOC"; "CI-SVC-EVT"; "CI-SVC-INV"; "CI-SVC-PROV"; "CI-SVC-REP"; "CI-SVC-SUB"}
+{rank=same; r3; "CI-INT-BPM"; "CI-INT-ENTRA"; "CI-INT-ERP"; "CI-INT-FIRMA"; "CI-INT-GOOGLE"; "CI-INT-NOTIF"; "CI-INT-SAT"}
+{rank=same; r4; "APP-BI"; "APP-BPM"; "APP-ENTRA"; "APP-ERP"; "APP-FIRMA"; "APP-GOOGLE"; "APP-NOTIF"; "APP-SAT"; "APP-SIEM"}
+{rank=same; r5; "SER-005"; "SER-006"; "SER-007"; "SER-008"}
+{rank=same; r6; "CI-JOB-BKP"; "CI-RDS-PROD"; "CI-RDS-RO"; "CI-S3"}
+{rank=same; r7; "SER-001"; "SER-002"; "SER-003"; "SER-004"}
+{rank=same; r8; "CI-ALB"; "CI-BROKER"; "CI-EKS"; "CI-EXP-SIEM"; "CI-NTP"}
+node [style=filled, shape=box]; edge [constraint=false];
+"SER-014" -> "SER-005" [color="#1C2833"];
+"SER-014" -> "SER-009" [color="#1C2833"];
+"SER-014" -> "SER-013" [color="#1C2833"];
+"SER-014" -> "SER-007" [color="#1C2833"];
+"SER-014" -> "SER-012" [color="#1C2833"];
+"SER-014" -> "SER-011" [color="#1C2833"];
+"SER-015" -> "SER-014" [color="#922B21", penwidth=2];
+"SER-015" -> "SER-010" [color="#1C2833"];
+"SER-015" -> "SER-006" [color="#1C2833"];
+"SER-015" -> "SER-013" [color="#1C2833"];
+"SER-016" -> "SER-015" [color="#922B21", penwidth=2];
+"SER-016" -> "SER-011" [color="#1C2833"];
+"SER-016" -> "SER-007" [color="#1C2833"];
+"SER-017" -> "SER-016" [color="#922B21", penwidth=2];
+"SER-017" -> "SER-007" [color="#1C2833"];
+"SER-018" -> "SER-017" [color="#922B21", penwidth=2];
+"SER-018" -> "SER-012" [color="#1C2833"];
+"SER-018" -> "SER-011" [color="#1C2833"];
+"SER-018" -> "SER-007" [color="#1C2833"];
+"SER-010" -> "SER-001" [color="#1C2833"];
+"SER-010" -> "SER-003" [color="#1C2833"];
+"SER-010" -> "SER-009" [color="#1C2833"];
+"SER-010" -> "SER-007" [color="#1C2833"];
+"SER-009" -> "SER-001" [color="#1C2833"];
+"SER-009" -> "SER-004" [color="#1E8449", style=dashed];
+"SER-011" -> "SER-001" [color="#1C2833"];
+"SER-012" -> "SER-001" [color="#1C2833"];
+"SER-013" -> "SER-001" [color="#1C2833"];
+"SER-005" -> "SER-001" [color="#1C2833"];
+"SER-005" -> "SER-002" [color="#1E8449", style=dashed];
+"SER-006" -> "SER-001" [color="#1C2833"];
+"SER-007" -> "SER-001" [color="#1C2833"];
+"SER-007" -> "SER-002" [color="#1E8449", style=dashed];
+"SER-008" -> "SER-001" [color="#1C2833"];
+"SER-008" -> "SER-005" [color="#1C2833"];
+"SER-004" -> "SER-003" [color="#1C2833"];
+"SER-001" -> "SER-002" [color="#1E8449", style=dashed];
+"SER-001" -> "SER-004" [color="#1E8449", style=dashed];
+"SER-001" -> "CI-ALB" [color="#7F8C8D", style=dotted, arrowhead=none];
+"SER-001" -> "CI-API-GW" [color="#7F8C8D", style=dotted, arrowhead=none];
+"SER-001" -> "CI-EKS" [color="#7F8C8D", style=dotted, arrowhead=none];
+"SER-001" -> "CI-PORTAL" [color="#7F8C8D", style=dotted, arrowhead=none];
+"SER-002" -> "CI-JOB-BKP" [color="#7F8C8D", style=dotted, arrowhead=none];
+"SER-002" -> "CI-RDS-PROD" [color="#7F8C8D", style=dotted, arrowhead=none];
+"SER-003" -> "CI-NTP" [color="#7F8C8D", style=dotted, arrowhead=none];
+"SER-004" -> "CI-EXP-SIEM" [color="#7F8C8D", style=dotted, arrowhead=none];
+"CI-EXP-SIEM" -> "APP-SIEM" [color="#7F8C8D", style=dotted, arrowhead=open];
+"SER-005" -> "CI-SVC-PROV" [color="#7F8C8D", style=dotted, arrowhead=none];
+"SER-006" -> "CI-SVC-CAT" [color="#7F8C8D", style=dotted, arrowhead=none];
+"SER-007" -> "CI-S3" [color="#7F8C8D", style=dotted, arrowhead=none];
+"SER-008" -> "CI-RDS-RO" [color="#7F8C8D", style=dotted, arrowhead=none];
+"CI-RDS-RO" -> "APP-BI" [color="#7F8C8D", style=dotted, arrowhead=open];
+"SER-008" -> "CI-SVC-REP" [color="#7F8C8D", style=dotted, arrowhead=none];
+"CI-SVC-REP" -> "APP-BI" [color="#7F8C8D", style=dotted, arrowhead=open];
+"SER-009" -> "CI-INT-ENTRA" [color="#7F8C8D", style=dotted, arrowhead=none];
+"CI-INT-ENTRA" -> "APP-ENTRA" [color="#7F8C8D", style=dotted, arrowhead=open];
+"SER-009" -> "CI-INT-GOOGLE" [color="#7F8C8D", style=dotted, arrowhead=none];
+"CI-INT-GOOGLE" -> "APP-GOOGLE" [color="#7F8C8D", style=dotted, arrowhead=open];
+"SER-009" -> "CI-SVC-AUTH" [color="#7F8C8D", style=dotted, arrowhead=none];
+"SER-010" -> "CI-BROKER" [color="#7F8C8D", style=dotted, arrowhead=none];
+"SER-010" -> "CI-SVC-EVT" [color="#7F8C8D", style=dotted, arrowhead=none];
+"SER-010" -> "CI-SVC-SUB" [color="#7F8C8D", style=dotted, arrowhead=none];
+"SER-011" -> "CI-INT-ERP" [color="#7F8C8D", style=dotted, arrowhead=none];
+"CI-INT-ERP" -> "APP-ERP" [color="#7F8C8D", style=dotted, arrowhead=open];
+"SER-012" -> "CI-INT-SAT" [color="#7F8C8D", style=dotted, arrowhead=none];
+"CI-INT-SAT" -> "APP-SAT" [color="#7F8C8D", style=dotted, arrowhead=open];
+"SER-013" -> "CI-INT-NOTIF" [color="#7F8C8D", style=dotted, arrowhead=none];
+"CI-INT-NOTIF" -> "APP-NOTIF" [color="#7F8C8D", style=dotted, arrowhead=open];
+"SER-016" -> "CI-INT-BPM" [color="#7F8C8D", style=dotted, arrowhead=none];
+"CI-INT-BPM" -> "APP-BPM" [color="#7F8C8D", style=dotted, arrowhead=open];
+"SER-016" -> "CI-INT-FIRMA" [color="#7F8C8D", style=dotted, arrowhead=none];
+"CI-INT-FIRMA" -> "APP-FIRMA" [color="#7F8C8D", style=dotted, arrowhead=open];
+"SER-016" -> "CI-SVC-DOC" [color="#7F8C8D", style=dotted, arrowhead=none];
+"SER-017" -> "CI-SVC-INV" [color="#7F8C8D", style=dotted, arrowhead=none];
+subgraph cluster_ley { label="Leyenda"; fontsize=11; style=rounded; color="#7F8C8D";
+ley [shape=plaintext, style="", fontsize=9, label=<<TABLE BORDER="0" CELLSPACING="2"><TR><TD ALIGN="LEFT">━━ negro: A depende de B</TD></TR><TR><TD ALIGN="LEFT"><FONT COLOR="#922B21">━━ rojo: A recibe entrada de B (ciclo P1→P6)</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT COLOR="#1E8449">- - verde: A es protegido por B</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">···· gris: servicio soportado por CI / CI integra APP (Vínculos CMS)</FONT></TD></TR><TR><TD ALIGN="LEFT">Caja redondeada = servicio · cubo = CI · componente = aplicación externa</TD></TR></TABLE>>]; }
+}
